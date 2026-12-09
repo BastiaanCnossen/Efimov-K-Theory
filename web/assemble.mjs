@@ -29,7 +29,7 @@ for(const chapter of chapters){
  const source=fs.readFileSync(path.join(root,chapter.source),'utf8');
  for(const match of source.matchAll(/\\label(?:\[[^\]]+\])?\{([^}]+)\}/g)){
   if(targets.has(match[1]))continue;
-  const previous=[...source.slice(0,match.index).matchAll(/\\label\[section\]\{([^}]+)\}/g)].at(-1)?.[1];
+  const previous=[...source.slice(0,match.index).matchAll(/\\label\[(?:sub)?section\]\{([^}]+)\}/g)].at(-1)?.[1];
   const section=chapter.sections.find(section=>section.label===previous);
   targets.set(match[1],section?sectionPage(section):chapterPage(chapter));
  }
@@ -62,6 +62,18 @@ const convertedFrontMatter=frontMatter.map(item=>{
 for(const chapter of chapters){
  let html=fs.readFileSync(path.join(tmp,'html',`${chapter.htmlName}.html`),'utf8').match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1];
  if(!html)throw new Error(`Missing converted body for ${chapter.id}`);
+ // A numbered diagram is an SVG with the equation number from the full PDF.
+ // TeX4ht preserves equation environments verbatim, including protected HCode.
+ html=html.replace(/\\begin\s*\{equation(\*?)\}([^]*?)\\end\s*\{equation\1\}/g,(display,star,body)=>{
+  if(!body.includes('diagram-source'))return display;
+  const sources=[...body.matchAll(/data-source="([^"]+)"/g)].map(match=>match[1]);
+  if(!sources.length||new Set(sources).size!==1)throw new Error('Ambiguous numbered diagram');
+  const label=body.match(/\\label\s*\{([^}]+)\}/)?.[1];
+  const number=label&&labels.get(label)?.number;
+  if(!star&&!number)throw new Error('A numbered diagram needs a compiled equation label');
+  const diagram='<span class="diagram-source" data-source="'+sources[0]+'"></span>';
+  return star?diagram:'<div class="numbered-diagram" data-equation-label="'+esc(label)+'" data-equation-number="'+esc(number)+'" style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem">'+diagram+'<span class="diagram-equation-number">('+esc(number)+')</span></div>';
+ });
  html=html.replace(/\\\[([^]*?)\\\]/g,(display,body)=>{
   if(!body.includes('diagram-source'))return display;
   const sources=[...body.matchAll(/data-source="([^"]+)"/g)].map(match=>match[1]);
@@ -85,7 +97,7 @@ for(const chapter of chapters){
  });
  for(const label of labels.keys())html=html.replaceAll(`id="${label.replaceAll(':','_')}"`,`id="${label}"`);
  html=html.replace(/<!--[^]*?-->/g,'');
- const headers=[...html.matchAll(/<h[23]\b[^>]*class="sectionHead"[^>]*>[^]*?<\/h[23]>/g)];
+ const headers=[...html.matchAll(/<h[234]\b[^>]*class="(?:sub)?sectionHead"[^>]*>[^]*?<\/h[234]>/g)];
  if(headers.length!==chapter.sections.length)throw new Error(`Section heading count differs in ${chapter.id}`);
  const introduction=html.slice(0,headers[0]?.index??html.length).replace(/<h2\b[^>]*class="chapterHead"[^>]*>[^]*?<\/h2>/g,'');
  const bodies=chapter.sections.map((section,index)=>({...section,html:html.slice(headers[index].index+headers[index][0].length,headers[index+1]?.index??html.length)}));
@@ -152,7 +164,7 @@ function write(page,title,kind,content,{chapter=null,section=null,entry=null,des
  if(entry)breadcrumbs.push({label:`${entry.kind[0].toUpperCase()+entry.kind.slice(1)} ${entry.number}`});
  const header=reader.renderReaderHeader({collectionHref:book.collectionPage,homeHref:kind==='work'?'':relative(page,'index.html'),workTitle:book.title,breadcrumbs,location:kind==='frontmatter'?title:'',title});
  const list=items=>`<ol class="context-entry-list">${items.map(item=>`<li>${item.page?`<a href="${relative(page,item.page)}"${item.current?' aria-current="page"':''}>`:'<span class="planned-navigation-item">'}<span class="context-entry-heading">${esc(item.heading)}</span><span class="context-entry-title">${esc(item.title)}</span>${item.page?'</a>':'</span>'}</li>`).join('')}</ol>`;
- const outline=[...frontMatter.map(item=>({page:frontMatterPage(item),title:'',heading:item.title,current:page===frontMatterPage(item)})),...chapters.filter(chapter=>!chapter.appendix).map(item=>({page:chapterPage(item),title:item.title,heading:item.heading,current:item.id===chapter?.id})),...inventory.planned.map(item=>({heading:`Chapter ${item.number}`,title:item.title})),...chapters.filter(chapter=>chapter.appendix).map(item=>({page:chapterPage(item),title:item.title,heading:item.heading,current:item.id===chapter?.id}))];
+ const outline=[...frontMatter.map(item=>({page:frontMatterPage(item),title:'',heading:item.title,current:page===frontMatterPage(item)})),...[...chapters.filter(chapter=>!chapter.appendix).map(item=>({number:item.number,page:chapterPage(item),title:item.title,heading:item.heading,current:item.id===chapter?.id})),...inventory.planned.map(item=>({number:item.number,heading:`Chapter ${item.number}`,title:item.title}))].sort((a,b)=>Number(a.number)-Number(b.number)),...chapters.filter(chapter=>chapter.appendix).map(item=>({page:chapterPage(item),title:item.title,heading:item.heading,current:item.id===chapter?.id}))];
  const ledgers=[{key:'chapters',title:'Chapters',collapsed:kind!=='work',content:list(outline)}];
  if(chapter)ledgers.push({key:'sections',title:'Sections',collapsed:kind!=='chapter',content:list(chapter.sections.map(item=>({...item,page:sectionPage(item),heading:`Section ${item.number}`,current:item.id===section?.id})))});
  if(section){const named=chapter.entries.filter(item=>item.sectionId===section.id&&item.named);if(named.length)ledgers.push({key:'named-results',title:'Named results',collapsed:false,content:list(named.map(item=>({...item,page:entryPage(item),heading:`${item.kind[0].toUpperCase()+item.kind.slice(1)} ${item.number}`})))});}
@@ -169,13 +181,24 @@ const mainChapters=chapters.filter(chapter=>!chapter.appendix),appendices=chapte
 const planned=`<section class="planned-chapters"><h2>In preparation</h2><ol class="context-entry-list">${inventory.planned.map(chapter=>`<li><span class="context-entry-heading">Chapter ${chapter.number}</span> ${esc(chapter.title)}</li>`).join('')}</ol></section>`;
 const frontMatterLinks=frontMatter.filter(item=>item.id!=='preface').map(item=>`<a href="${frontMatterPage(item)}">${esc(item.title)}</a>`).join(' · ');
 const aiUseNotice='<p>These notes have been created with extensive help of AI agents. See the <a href="preface/index.html">preface</a> for details.</p>';
-write('index.html',book.title,'work',`<div class="landing-introduction"><p>${esc(book.overview)}</p>${aiUseNotice}${frontMatterLinks?`<nav class="frontmatter-links" aria-label="Front matter">${frontMatterLinks}</nav>`:''}</div>${cards(mainChapters.map(chapter=>({...chapter,page:chapterPage(chapter)})),'chapter','index.html')}${planned}<section><h2>Appendix</h2>${cards(appendices.map(chapter=>({...chapter,page:chapterPage(chapter)})),'chapter','index.html')}</section>`);
+write('index.html',book.title,'work',`<div class="landing-introduction"><p>${esc(book.overview)}</p>${aiUseNotice}${frontMatterLinks?`<nav class="frontmatter-links" aria-label="Front matter">${frontMatterLinks}</nav>`:''}</div>${cards(mainChapters.map(chapter=>({...chapter,page:chapterPage(chapter)})),'chapter','index.html')}${planned}<section><h2>Appendices</h2>${cards(appendices.map(chapter=>({...chapter,page:chapterPage(chapter)})),'chapter','index.html')}</section>`);
 for(const item of convertedFrontMatter)write(frontMatterPage(item),item.title,'frontmatter',item.html,{description:item.description});
 for(const chapter of convertedChapters){
  const page=chapterPage(chapter);
  write(page,chapter.title,'chapter',`<div class="chapter-introduction">${chapter.introduction}</div><section class="available-sections"><h2>Sections</h2>${cards(chapter.sections.map(section=>({...section,page:sectionPage(section)})),'section',page)}</section>`,{chapter});
  for(const section of chapter.bodies)write(sectionPage(section),section.title,'section',section.html,{chapter,section});
  for(const entry of chapter.entries){const section=chapter.sections.find(section=>section.id===entry.sectionId);write(entryPage(entry),entry.title,'entry',statementBlocks.get(entry.label)+(proofBlocks.get(entry.label)||[]).map(proof=>proof.html).join(''),{chapter,section,entry});}
+}
+// Preserve former reading-page addresses when their material moves into another section.
+for(const alias of book.aliases||[]){
+ const target=targets.get(alias.targetLabel);
+ if(!target||!labels.has(alias.targetLabel))throw new Error(`Unknown alias target ${alias.targetLabel}`);
+ if(routes.some(route=>route.Path===`/${path.posix.dirname(alias.path)}/`))throw new Error(`Duplicate alias route ${alias.path}`);
+ const fragments=(alias.fragments||[]).map(Id=>({Id,Kind:'latex-label'}));
+ write(alias.path,alias.title,'alias',`${fragments.map(({Id})=>`<span id="${esc(Id)}"></span>`).join('')}<p>This material is now in <a class="source-reference" data-label="${esc(alias.targetLabel)}">Section ${esc(labels.get(alias.targetLabel).number)}</a>.</p>`);
+ Object.assign(routes.at(-1),{Target:`/${path.posix.dirname(target)}/`,Fragments:fragments});
+ const file=path.join(output,alias.path),canonical=new URL(`${path.posix.dirname(target)}/`,book.canonicalBase).href;
+ fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/<link rel="canonical" href="[^"]*">/,`<link rel="canonical" href="${esc(canonical)}">`));
 }
 write('references/index.html','References','references',`<ol class="reference-list">${[...bibliography.keys()].sort().map(key=>`<li id="bib-${key}"><span class="reference-label">[${esc(alphabeticLabel(bibliography.get(key)))}]</span><div class="reference-body">${renderReferenceHtml(bibliography.get(key))}</div></li>`).join('')}</ol>`);
 for(const name of ['style.css','proofs.js'])fs.copyFileSync(path.join(shared,'latex-web-v1',name),path.join(output,'_assets',name==='style.css'?'content.css':name));

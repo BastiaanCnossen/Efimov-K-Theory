@@ -30,7 +30,7 @@
 	\begin{proof}
 		We identify $C$ with the limit $\lim_i C_i$ in $\widehat{\Cat}$, taken along the right adjoints $F_{ij}^R$ of the transition functors $F_{ij}$. Under this identification, $F_i^R\colon C \to C_i$ is the projection. Since the transition functors $F_{ij}^R$ preserve colimits, colimits in $\lim_i C_i$ exist and are computed pointwise \cite[Remark~5.4.7.13]{lurie2009HTT}. In particular, the projections $F_i^R$ preserve colimits, which proves (1). Similarly, the right adjoint $G^R\colon D \to C \simeq \lim_i C_i$ corresponds to the compatible family of functors $F_i^RG^R \simeq (GF_i)^R$. As colimits in the limit are computed pointwise, $G^R$ preserves colimits if and only if each $(GF_i)^R$ does, which proves (2).
 
-		For the final assertion, note that $\Map_{\Pr^{\mathrm{LL}}_{\st}}(C,D) \subseteq \Map_{\PrL_{\st}}(C,D)$ is a union of path components, and similarly for the $C_i$. By (2), the equivalence $\Map_{\PrL_{\st}}(C,D) \simeq \lim_i \Map_{\PrL_{\st}}(C_i,D)$ restricts to an equivalence $\Map_{\Pr^{\mathrm{LL}}_{\st}}(C,D) \simeq \lim_i \Map_{\Pr^{\mathrm{LL}}_{\st}}(C_i,D)$, so that $C$, together with the cocone of (1), is also a colimit in $\Pr^{\mathrm{LL}}_{\st}$.
+		For the final assertion, note that $\Hom_{\Pr^{\mathrm{LL}}_{\st}}(C,D) \subseteq \Hom_{\PrL_{\st}}(C,D)$ is a union of path components, and similarly for the $C_i$. By (2), the equivalence $\Hom_{\PrL_{\st}}(C,D) \simeq \lim_i \Hom_{\PrL_{\st}}(C_i,D)$ restricts to an equivalence $\Hom_{\Pr^{\mathrm{LL}}_{\st}}(C,D) \simeq \lim_i \Hom_{\Pr^{\mathrm{LL}}_{\st}}(C_i,D)$, so that $C$, together with the cocone of (1), is also a colimit in $\Pr^{\mathrm{LL}}_{\st}$.
 	\end{proof}
 
 	\begin{proposition}[{\cite[Proposition~2.63]{Efimov_Large_Categories}}]
@@ -85,7 +85,7 @@
 		\]
 	\end{definition}
 
-	Here the identification of the quotient with the kernel comes from \Cref{prop:Localization_Sequences_PrL}: the right orthogonal of $\hat{y}(C)$ consists of those $X$ with $\Map(x,\colim X) \simeq \Map(\hat{y}x,X) \simeq *$ for all $x \in C$.
+	Here the identification of the quotient with the kernel comes from \Cref{prop:Localization_Sequences_PrL}: the right orthogonal of $\hat{y}(C)$ consists of those $X$ with $\Hom(x,\colim X) \simeq \Hom(\hat{y}x,X) \simeq *$ for all $x \in C$.
 
 	% Source: written from the literature (Efimov, Proposition 2.59); moved from the small Calkin discussion.
 	\begin{remark}
@@ -153,9 +153,9 @@
 	\begin{proof}
 		Pushouts in $\Pr^{\mathrm{LL}}_{\st}$ and $\Pr^{\dual}$ are computed in $\PrL_{\st}$ (\Cref{prop:PrLL_Colimits,prop:Prdual_Colimits}), so it suffices to treat $\PrL_{\st}$. Let $i\colon A \to B$ be fully faithful and $f\colon A \to A'$ arbitrary, and let $j\colon A' \to B' := B \sqcup_A A'$ be the induced functor. Computing the pushout along right adjoints, $B'$ is the pullback $B \times_A A'$ of $i^R$ and $f^R$, whose objects are triples $(b,a',\theta)$ with $\theta\colon i^Rb \simeq f^Ra'$, and $j^R$ is the projection $p$ to $A'$. Consider the functor $L\colon A' \to B'$, $a' \mapsto (if^Ra',a',\theta_{a'})$, where $\theta_{a'}\colon i^Rif^Ra' \simeq f^Ra'$ is the inverse of the unit. For $(b,a'',\theta) \in B'$, we have
 		\[
-			\Map_{B'}\big(La',(b,a'',\theta)\big) \simeq \Map_B(if^Ra',b) \times_{\Map_A(f^Ra',f^Ra'')} \Map_{A'}(a',a'') \simeq \Map_{A'}(a',a''),
+			\Hom_{B'}\big(La',(b,a'',\theta)\big) \simeq \Hom_B(if^Ra',b) \times_{\Hom_A(f^Ra',f^Ra'')} \Hom_{A'}(a',a'') \simeq \Hom_{A'}(a',a''),
 		\]
-		since the map $\Map_B(if^Ra',b) \simeq \Map_A(f^Ra',i^Rb) \xrightarrow{\theta} \Map_A(f^Ra',f^Ra'')$ is an equivalence. So $L$ is left adjoint to $p = j^R$, hence $L \simeq j$. As $pL \simeq \id$, the functor $j$ is fully faithful.
+		since the map $\Hom_B(if^Ra',b) \simeq \Hom_A(f^Ra',i^Rb) \xrightarrow{\theta} \Hom_A(f^Ra',f^Ra'')$ is an equivalence. So $L$ is left adjoint to $p = j^R$, hence $L \simeq j$. As $pL \simeq \id$, the functor $j$ is fully faithful.
 	\end{proof}
 
 	\begin{corollary}
@@ -303,10 +303,10 @@
 		\]
 		where the middle equivalence uses the commutation of filtered colimits with finite limits established above.
 
-		Finally, a colimit-preserving functor $\Sp \to C$ is determined by the image $x$ of $\S$, and it is strongly continuous if and only if its right adjoint $\hom_C(x,-)$ preserves colimits, i.e.\ if and only if $x$ is compact. So $\Map_{\Pr^{\dual}}(\Sp,C) \simeq (C^{\omega})^{\simeq}$. Since $(-)^{\simeq}\colon \Cat_{\perf} \to \An$ preserves filtered colimits, $\Sp$ is compact in $\Pr^{\dual}$.
+		Finally, a colimit-preserving functor $\Sp \to C$ is determined by the image $x$ of $\S$, and it is strongly continuous if and only if its right adjoint $\hom_C(x,-)$ preserves colimits, i.e.\ if and only if $x$ is compact. So $\Hom_{\Pr^{\dual}}(\Sp,C) \simeq (C^{\omega})^{\simeq}$. Since $(-)^{\simeq}\colon \Cat_{\perf} \to \An$ preserves filtered colimits, $\Sp$ is compact in $\Pr^{\dual}$.
 	\end{proof}
 
-	To see why the core functor is conservative on stable categories and exact functors, observe that $\Map_C(x,y)$ is a retract of the anima of automorphisms of $x \oplus y$: send $f$ to the shear $\left(\begin{smallmatrix}1&0\\f&1\end{smallmatrix}\right)$, and send an automorphism $u$ to $p_yui_x$. These maps are natural under exact functors. A functor inducing an isomorphism on cores therefore induces isomorphisms on these automorphism animae and hence on their retracts $\Map_C(x,y)$; it is also essentially surjective, so it is an equivalence.
+	To see why the core functor is conservative on stable categories and exact functors, observe that $\Hom_C(x,y)$ is a retract of the anima of automorphisms of $x \oplus y$: send $f$ to the shear $\left(\begin{smallmatrix}1&0\\f&1\end{smallmatrix}\right)$, and send an automorphism $u$ to $p_yui_x$. These maps are natural under exact functors. A functor inducing an isomorphism on cores therefore induces isomorphisms on these automorphism animae and hence on their retracts $\Hom_C(x,y)$; it is also essentially surjective, so it is an equivalence.
 
 	Conversely, compactness of $\Sp$ implies that $(-)^{\omega}$ preserves filtered colimits, since $(-)^{\simeq}\colon \Cat_{\perf} \to \An$ is conservative \cite[Proposition~2.70]{Efimov_Large_Categories}.
 
@@ -348,7 +348,7 @@
 		\]
 		since the maps $F(n) \to F(n+1)$ are compact. This lies in the essential image of the fully faithful functor $\Ind(E') \to \Ind(C)$. This essential image is closed under colimits, since $\Ind(E') \to \Ind(C)$ is exact and preserves filtered colimits. Since $\hat{y}_C$ preserves colimits, it follows that $\hat{y}_C$ maps $E'$ into $\Ind(E')$. For $e \in E'$ and $Z \in \Ind(E')$, we then have
 		\[
-			\Map_{\Ind(E')}(\hat{y}_Ce,Z) \simeq \Map_{\Ind(C)}(\hat{y}_Ce,Z) \simeq \Map_C(e,\colim_C Z) \simeq \Map_{E'}(e,\colim_{E'}Z),
+			\Hom_{\Ind(E')}(\hat{y}_Ce,Z) \simeq \Hom_{\Ind(C)}(\hat{y}_Ce,Z) \simeq \Hom_C(e,\colim_C Z) \simeq \Hom_{E'}(e,\colim_{E'}Z),
 		\]
 		as the inclusion $E' \hookrightarrow C$ preserves colimits. So $\colim_{E'}\colon \Ind(E') \to E'$ admits the left adjoint $\hat{y}_C|_{E'}$, i.e.\ $E'$ is compactly assembled, hence dualizable by \Cref{thm:Lurie_Dualizable_Characterization}. Moreover, the inclusion $E' \hookrightarrow C$ commutes with $\hat{y}$ by construction, so it is strongly continuous (\Cref{def:Strongly_Continuous_Compactly_Assembled} and \Cref{rem:Strongly_Continuous_Right_Adjoint}).
 
@@ -371,7 +371,7 @@
 	\end{proposition}
 	\prooffor{prop:Dualizable_Kernel}
 	\begin{proof}
-		Write $j\colon \ker^{\dual}(F) \hookrightarrow C$ for the inclusion. Let $T$ be dualizable and let $G\colon T \to C$ be strongly continuous with $FG \simeq 0$. Then $\Im(G) \subseteq \ker(F)$, and by \Cref{cor:Image_Dualizable}, $\Im(G)$ is dualizable and its inclusion into $C$ is strongly continuous. By maximality, $\Im(G) \subseteq \ker^{\dual}(F)$, so $G \simeq jG'$ for a colimit-preserving functor $G'\colon T \to \ker^{\dual}(F)$. Its right adjoint $G^Rj$ preserves colimits, so $G'$ is strongly continuous. Since $j$ is fully faithful, $j \circ -$ identifies $\Map_{\Pr^{\dual}}(T,\ker^{\dual}(F))$ with the union of those path components of $\Map_{\Pr^{\dual}}(T,C)$ which consist of functors $G$ with $FG \simeq 0$. Since a nullhomotopy of $FG$ is unique if it exists (\Cref{rem:Nullhomotopies_Property}), the latter is the fiber of $F \circ -\colon \Map_{\Pr^{\dual}}(T,C) \to \Map_{\Pr^{\dual}}(T,D)$ over the zero functor.
+		Write $j\colon \ker^{\dual}(F) \hookrightarrow C$ for the inclusion. Let $T$ be dualizable and let $G\colon T \to C$ be strongly continuous with $FG \simeq 0$. Then $\Im(G) \subseteq \ker(F)$, and by \Cref{cor:Image_Dualizable}, $\Im(G)$ is dualizable and its inclusion into $C$ is strongly continuous. By maximality, $\Im(G) \subseteq \ker^{\dual}(F)$, so $G \simeq jG'$ for a colimit-preserving functor $G'\colon T \to \ker^{\dual}(F)$. Its right adjoint $G^Rj$ preserves colimits, so $G'$ is strongly continuous. Since $j$ is fully faithful, $j \circ -$ identifies $\Hom_{\Pr^{\dual}}(T,\ker^{\dual}(F))$ with the union of those path components of $\Hom_{\Pr^{\dual}}(T,C)$ which consist of functors $G$ with $FG \simeq 0$. Since a nullhomotopy of $FG$ is unique if it exists (\Cref{rem:Nullhomotopies_Property}), the latter is the fiber of $F \circ -\colon \Hom_{\Pr^{\dual}}(T,C) \to \Hom_{\Pr^{\dual}}(T,D)$ over the zero functor.
 	\end{proof}
 
 	\begin{example}[{\cite[Example~2.84]{Efimov_Large_Categories}}]
@@ -398,9 +398,9 @@
 	\end{proposition}
 	\prooffor{prop:Dualizable_Pullbacks}
 	\begin{proof}
-		(1) Let $T$ be dualizable. By \Cref{prop:Dualizable_Kernel}, $\Map_{\Pr^{\dual}}(T,A \times^{\dual}_C B)$ is the union of the path components of $\Map_{\Pr^{\dual}}(T,L)$ consisting of functors $H$ with $\Phi H \simeq 0$, i.e.\ of strongly continuous functors $T \to L$ landing in $\ker(\Phi) = A \times_C B$. By \Cref{prop:SOD_Functor_Categories}(1), a colimit-preserving functor $H\colon T \to L$ is strongly continuous if and only if $\pi_AH$ and $\pi_BH$ are. So $\Map_{\Pr^{\dual}}(T,A \times^{\dual}_C B)$ is the union of the path components of $\Map_{\PrL_{\st}}(T,A \times_C B)$ consisting of functors whose two components are strongly continuous. As $A \times_C B$ is a pullback in $\PrL_{\st}$, this is
+		(1) Let $T$ be dualizable. By \Cref{prop:Dualizable_Kernel}, $\Hom_{\Pr^{\dual}}(T,A \times^{\dual}_C B)$ is the union of the path components of $\Hom_{\Pr^{\dual}}(T,L)$ consisting of functors $H$ with $\Phi H \simeq 0$, i.e.\ of strongly continuous functors $T \to L$ landing in $\ker(\Phi) = A \times_C B$. By \Cref{prop:SOD_Functor_Categories}(1), a colimit-preserving functor $H\colon T \to L$ is strongly continuous if and only if $\pi_AH$ and $\pi_BH$ are. So $\Hom_{\Pr^{\dual}}(T,A \times^{\dual}_C B)$ is the union of the path components of $\Hom_{\PrL_{\st}}(T,A \times_C B)$ consisting of functors whose two components are strongly continuous. As $A \times_C B$ is a pullback in $\PrL_{\st}$, this is
 		\[
-			\Map_{\Pr^{\dual}}(T,A) \times_{\Map_{\Pr^{\dual}}(T,C)} \Map_{\Pr^{\dual}}(T,B),
+			\Hom_{\Pr^{\dual}}(T,A) \times_{\Hom_{\Pr^{\dual}}(T,C)} \Hom_{\Pr^{\dual}}(T,B),
 		\]
 		naturally in $T$. This proves that $A \times^{\dual}_C B$ is a pullback in $\Pr^{\dual}$.
 
@@ -408,15 +408,15 @@
 
 		(2) Suppose that $G^R$ is fully faithful. For $c \in C$ and $(a,b,f) \in L$, we have
 		\[
-			\Map_L\big((a,b,f),(0,G^Rc,0)\big) \simeq \fib\big(\Map_B(b,G^Rc) \to \Map_C(F(a),GG^Rc)\big) \simeq \Map_C\big(\cofib(f),c\big),
+			\Hom_L\big((a,b,f),(0,G^Rc,0)\big) \simeq \fib\big(\Hom_B(b,G^Rc) \to \Hom_C(F(a),GG^Rc)\big) \simeq \Hom_C\big(\cofib(f),c\big),
 		\]
 		using $GG^R \simeq \id$. So $\Phi$ has the right adjoint $\Phi^R(c) = (0,G^Rc,0)$, which preserves colimits and satisfies $\Phi\Phi^R \simeq GG^R \simeq \id$. Hence $\Phi$ is a strongly continuous localization. By \Cref{lem:Strong_Continuity_Localization_Sequence} and \Cref{prop:Localization_Sequence_Dualizable}, its kernel $\ker(\Phi) = A \times_C B$ is dualizable and its inclusion into $L$ is strongly continuous. Hence $\ker^{\dual}(\Phi) = \ker(\Phi)$.
 
 		The functor $R\colon A \to A \times_C B$, $a \mapsto (a,G^RF(a),\theta)$, where $\theta\colon F(a) \simeq GG^RF(a)$ is the inverse of the counit, is right adjoint to the projection: for $(a',b',\theta') \in A \times_C B$, the anima of maps $(a',b',\theta') \to R(a)$ is
 		\[
-			\Map_A(a',a) \times_{\Map_C(F(a'),F(a))} \Map_B(b',G^RF(a)) \simeq \Map_A(a',a),
+			\Hom_A(a',a) \times_{\Hom_C(F(a'),F(a))} \Hom_B(b',G^RF(a)) \simeq \Hom_A(a',a),
 		\]
-		since $\Map_B(b',G^RF(a)) \simeq \Map_C(G(b'),F(a)) \simeq \Map_C(F(a'),F(a))$ via $\theta'$. The composite of $R$ with the projection is the identity, so $R$ is fully faithful and the projection is a localization.
+		since $\Hom_B(b',G^RF(a)) \simeq \Hom_C(G(b'),F(a)) \simeq \Hom_C(F(a'),F(a))$ via $\theta'$. The composite of $R$ with the projection is the identity, so $R$ is fully faithful and the projection is a localization.
 	\end{proof}
 
 	\begin{corollary}[{\cite[Corollary~2.87]{Efimov_Large_Categories}}]
@@ -468,9 +468,9 @@
 	\begin{proof}
 		\emph{Step 1: the ambient category.} Passing to $\kappa$-compact objects identifies $\PrL_{\st,\kappa}$ with the category of small idempotent complete stable categories with $\kappa$-small colimits and exact functors preserving them \cite[Propositions~5.5.7.8 and~5.5.7.10]{lurie2009HTT}. Limits in the latter category are computed in $\Cat$ \cite[Remark~5.4.7.13]{lurie2009HTT}, so $\lim_i C_i$ in $\PrL_{\st,\kappa}$ is the $\kappa$-compactly generated category with $\kappa$-compact objects $\lim_i C_i^{\kappa}$. Since right adjoints preserve limits, \Cref{prop:Dualizable_Ind_Adjunction} shows that $M := \Ind(\lim_i C_i^{\kappa})$ is a limit of the diagram $i \mapsto \Ind(C_i^{\kappa})$ in $\Pr^{\dual}$.
 
-		\emph{Step 2: the limit.} Let $T$ be dualizable. A strongly continuous functor $G\colon T \to \Ind(C_i^{\kappa})$ factors through $\hat{y}\colon C_i \hookrightarrow \Ind(C_i^{\kappa})$ if and only if its composite with $\Ind(p_i)$ vanishes, since $C_i$ is the kernel of $\Ind(p_i)$; in this case, the factorization is strongly continuous, as its right adjoint is $G^R \circ \hat{y}$. Full faithfulness of $\hat{y}$ identifies $\Map_{\Pr^{\dual}}(T,C_i)$ with the union of components cut out by this vanishing condition. Passing to the limit and using Step 1, we see that $\lim_i \Map_{\Pr^{\dual}}(T,C_i)$ consists of the components of $\Map_{\Pr^{\dual}}(T,M)$ whose projection to each $\Ind(C_i^\kappa)$ is killed by $\Ind(p_i)$.
+		\emph{Step 2: the limit.} Let $T$ be dualizable. A strongly continuous functor $G\colon T \to \Ind(C_i^{\kappa})$ factors through $\hat{y}\colon C_i \hookrightarrow \Ind(C_i^{\kappa})$ if and only if its composite with $\Ind(p_i)$ vanishes, since $C_i$ is the kernel of $\Ind(p_i)$; in this case, the factorization is strongly continuous, as its right adjoint is $G^R \circ \hat{y}$. Full faithfulness of $\hat{y}$ identifies $\Hom_{\Pr^{\dual}}(T,C_i)$ with the union of components cut out by this vanishing condition. Passing to the limit and using Step 1, we see that $\lim_i \Hom_{\Pr^{\dual}}(T,C_i)$ consists of the components of $\Hom_{\Pr^{\dual}}(T,M)$ whose projection to each $\Ind(C_i^\kappa)$ is killed by $\Ind(p_i)$.
 
-		Let $K \subseteq M$ be the full subcategory of objects whose projection to $\Ind(C_i^\kappa)$ is killed by $\Ind(p_i)$ for every $i$. It is a full stable subcategory closed under colimits, so by \Cref{lem:Largest_Dualizable_Subcategory} it has a largest full subcategory $L$ which is dualizable and whose inclusion into $M$ is strongly continuous. A strongly continuous functor $H\colon T \to M$ satisfies the above condition if and only if $\Im(H) \subseteq K$. By \Cref{cor:Image_Dualizable} and the maximality of $L$, this is the case if and only if $\Im(H) \subseteq L$, i.e.\ if and only if $H$ factors through $L$; the factorization is then strongly continuous, as in the proof of \Cref{prop:Dualizable_Kernel}. Hence $\Map_{\Pr^{\dual}}(T,L) \simeq \lim_i \Map_{\Pr^{\dual}}(T,C_i)$, naturally in $T$, and $L$ is a limit of the diagram $i \mapsto C_i$ in $\Pr^{\dual}$.
+		Let $K \subseteq M$ be the full subcategory of objects whose projection to $\Ind(C_i^\kappa)$ is killed by $\Ind(p_i)$ for every $i$. It is a full stable subcategory closed under colimits, so by \Cref{lem:Largest_Dualizable_Subcategory} it has a largest full subcategory $L$ which is dualizable and whose inclusion into $M$ is strongly continuous. A strongly continuous functor $H\colon T \to M$ satisfies the above condition if and only if $\Im(H) \subseteq K$. By \Cref{cor:Image_Dualizable} and the maximality of $L$, this is the case if and only if $\Im(H) \subseteq L$, i.e.\ if and only if $H$ factors through $L$; the factorization is then strongly continuous, as in the proof of \Cref{prop:Dualizable_Kernel}. Hence $\Hom_{\Pr^{\dual}}(T,L) \simeq \lim_i \Hom_{\Pr^{\dual}}(T,C_i)$, naturally in $T$, and $L$ is a limit of the diagram $i \mapsto C_i$ in $\Pr^{\dual}$.
 
 		\emph{Step 3: the kernel formula.} Let $\Phi\colon M \to \Ind(\lim_i \Calk^{\cont}_{\kappa}(C_i))$ be the functor induced by the $p_i$. We must show that a strongly continuous functor $H\colon T\to M$ from a dualizable category satisfies $\Phi H\simeq 0$ precisely when it satisfies the componentwise vanishing condition of Step 2.
 
@@ -666,7 +666,7 @@
 
 		So $\Phi_DF^{\vee} \simeq G^{\vee}\Phi_E$. The functor $G^{\vee}$ is the right adjoint of $\Ind(\prod_i (F_i^{\kappa})\catop)$. As in the proof of \Cref{prop:Calkin_Short_Exact}, the sequences $K_i^{\kappa} \to D_i^{\kappa} \to E_i^{\kappa}$ are short exact \cite[Proposition~A.26]{Ramzi_Dualizable_Presentable}, hence so are their opposites, and their product is short exact by \Cref{prop:Products_Small_Projections}(1). By \Cref{thm:Thomason_Neeman}(1), $\Ind(\prod_i (F_i^{\kappa})\catop)$ is a localization, so $G^{\vee}$ is fully faithful. Since $\Phi_D$ and $\Phi_E$ are fully faithful, so is $F^{\vee}$.
 
-		For (AB6), we first treat the case where all $C_{i,j}$ are compactly generated. The category $\Cat_{\perf}$ satisfies (AB6): it is compactly generated \cite[Proposition~1.4(3)]{Efimov_Large_Categories}, and every compactly generated category $\mathcal{E}$ satisfies (AB6), since mapping out of a compact object $c$ commutes with filtered colimits and products, so the comparison map induces on $\Map(c,-)$ the comparison map for (AB6) in $\An$ (\Cref{ex:AB6_Sets_And_Animae}), and the compact objects jointly detect equivalences. The functor $\Ind\colon \Cat_{\perf} \to \Pr^{\dual}$ preserves products by \Cref{cor:Products_Dualizable_Calkin} and filtered colimits by \Cref{prop:Prdual_Colimits} and the proof of \Cref{prop:Compact_Objects_Filtered_Colimits}. This proves the compactly generated case.
+		For (AB6), we first treat the case where all $C_{i,j}$ are compactly generated. The category $\Cat_{\perf}$ satisfies (AB6): it is compactly generated \cite[Proposition~1.4(3)]{Efimov_Large_Categories}, and every compactly generated category $\mathcal{E}$ satisfies (AB6), since mapping out of a compact object $c$ commutes with filtered colimits and products, so the comparison map induces on $\Hom(c,-)$ the comparison map for (AB6) in $\An$ (\Cref{ex:AB6_Sets_And_Animae}), and the compact objects jointly detect equivalences. The functor $\Ind\colon \Cat_{\perf} \to \Pr^{\dual}$ preserves products by \Cref{cor:Products_Dualizable_Calkin} and filtered colimits by \Cref{prop:Prdual_Colimits} and the proof of \Cref{prop:Compact_Objects_Filtered_Colimits}. This proves the compactly generated case.
 
 		In general, apply both sides of the comparison functor to the Calkin sequences $C_{i,j} \to \Ind(C_{i,j}^{\kappa}) \to \Ind(\Calk^{\cont}_{\kappa}(C_{i,j}))$, which are functorial by \Cref{constr:Calkin_Functoriality}. By the first part and \Cref{prop:Filtered_Colimits_Fully_Faithful}(2), both resulting sequences are short exact. The comparison functors on the middle and right terms are equivalences by the compactly generated case. Passing to kernels, so is the comparison functor on the left terms.
 	\end{proof}

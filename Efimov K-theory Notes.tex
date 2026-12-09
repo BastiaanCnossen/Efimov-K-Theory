@@ -1,7 +1,7 @@
 \documentclass[11pt]{book}
 
 \input{preamble}
-\nocite{Hoyois_Cnossen_Lectures_Topos}
+\nocite{Hoyois_Cnossen_Lectures_Topos,Cnossen_StableHomotopy}
 \input{web/proof-ownership}
 
 \usepackage{float}
@@ -39,7 +39,7 @@
 
 	\section*{Sources by chapter}
 
-	Chapters~1--7 and Appendix~A are available in this version. Chapters~8--11 are planned. The guide below identifies the lectures behind each chapter and the main additions made in preparing the notes. References for individual statements and proofs appear in the chapters.
+	Chapters~1--8 and~10 and Appendices~A--C are available in this version. Chapters~9 and~11 are planned. The guide below identifies the lectures behind each chapter and the main additions made in preparing the notes. References for individual statements and proofs appear in the chapters.
 
 	\subsection*{\Cref{chap:Introduction_And_Overview}. Overview}
 
@@ -47,7 +47,7 @@
 
 	\subsection*{\Cref{chap:Localization_Sequences}. Localization sequences}
 
-	The main lecture sources are Marc Hoyois's opening talk and Akhil Mathew's first Bonn lecture. Jacopo Mazzei's seminar talk supplied the characterization of semiorthogonal decompositions by adjoints. The accounts of Verdier and Karoubi sequences were expanded from the literature. The two arguments for Tamme's excision theorem and the explanation of the universal property of K-theory were added in preparing the notes.
+	The main lecture sources are Marc Hoyois's opening talk and Akhil Mathew's first Bonn lecture. Jacopo Mazzei's seminar talk supplied the characterization of semiorthogonal decompositions by adjoints. Marc Hoyois's eighth seminar talk supplied the recollement discussion and the sheaf and projective-line examples; the counterexample to strong continuity in \Cref{ex:Recollement_Sheaves} was added with generative AI. The accounts of Verdier and Karoubi sequences were expanded from the literature. The two arguments for Tamme's excision theorem and the explanation of the universal property of K-theory were added in preparing the notes.
 
 	\subsection*{\Cref{chap:Compactly_Assembled_Dualizable}. Compact assembly and dualizability}
 
@@ -59,7 +59,7 @@
 
 	\subsection*{\Cref{chap:Examples}. Examples and gluing}
 
-	The examples of homological epimorphisms, almost rings and continuous posets draw on Max Glaser's talk, Dustin Clausen's second lecture and Akhil Mathew's third Bonn lecture. The proof that every dualizable category is a kernel was added in preparing the notes. The gluing construction follows Jacopo Mazzei's talk, and the treatment of Tate extensions follows Alexander Efimov's fourth Bonn lecture, with proofs expanded from the literature. The description of semiorthogonal decompositions as gluings was added from Akhil Mathew's fifth Bonn lecture.
+	The examples of homological epimorphisms, almost rings and continuous posets draw on Max Glaser's talk, Dustin Clausen's second lecture and Akhil Mathew's third Bonn lecture. The proof that every dualizable category is a kernel was added in preparing the notes. The gluing construction follows Jacopo Mazzei's talk, and the treatment of Tate extensions follows Alexander Efimov's fourth Bonn lecture, with proofs expanded from the literature. The description of semiorthogonal decompositions as gluings was added from Akhil Mathew's fifth Bonn lecture. Its extension to recollements and the gluing shift convention follow Marc Hoyois's eighth seminar talk.
 
 	\subsection*{\Cref{chap:Rigidity_And_Nuclear_Objects}. Rigidity and nuclear objects}
 
@@ -69,9 +69,25 @@
 
 	Anton Zakrewski's talk and written notes cover colimits and the continuous Calkin category. Jacopo Mazzei's talk covers finite limits, and Christoph Winges's talk covers general limits and infinite products. Akhil Mathew's fifth and seventh Bonn lectures contributed the description of mapping spectra in the continuous Calkin category, the stability of short exact sequences under pushout, the computation of compact objects of limits, and the further remarks on limits. The description of generators by rational diagrams with componentwise compact transitions and the full faithfulness result for finite diagrams are recorded in \href{https://www.mpim-bonn.mpg.de/de/webfm_send/881/1}{Chowdhury's notes of Mathew's lectures}, Remarks~6.18 and~6.7, respectively. We give proofs of both statements. The proofs of the general limit and product formulas were expanded from Efimov's paper. The proof of exactness of the Calkin sequence also uses Ramzi, and the argument for products of short exact sequences of small categories follows Kasprowski--Winges.
 
+	\subsection*{\Cref{chap:Localizing_Invariants_Dualizable}. Localizing invariants of dualizable categories}
+
+	Yiming Wang's talk of 8 December 2026 and his written notes of the talk cover the continuous extension, its compatibility with filtered colimits, the extension theorem, descent along fully faithful functors and the description of the continuous extension as a right Kan extension. Akhil Mathew's fifth Bonn lecture contributed the excision theorem for pullbacks along localizations, which we use to prove Tamme's excision theorem from \Cref{chap:Localization_Sequences}. The material on cubes and Čech conerves in \Cref{sec:Cubes_Cech} follows Wang's notes. Several proofs were expanded or rewritten with generative AI.
+
+	\subsection*{\Cref{chap:Flatness}. Dualizability and flatness}
+
+	Marc Hoyois's seminar talk of 1 December 2026 explained Efimov's characterization of dualizability by flatness and the role of the (AB6) square for spectra. The proof here constructs the tensor of an accessible functor by a universal map in a comma category, and assembles these into a $2$-functor using the reflection principle of \Cref{app:Presentable_Two_Category}. This argument, its extension beyond stable categories and the identification of the (AB6) comparison as a mate were drafted with generative AI.
+
 	\subsection*{\Cref{app:Categorical_Background}. Categorical background}
 
 	Marc Hoyois's second talk supplied part of the material on idempotent completeness and tensor products of presentable categories. The rest of the appendix, including the sections on filtered categories, accessibility and mates, was added from the literature \cite{lurie2009HTT,lurie2016HA,KellyStreet1974Mates,Riehl_Verity}.
+
+	\subsection*{\Cref{app:Presentable_Two_Category}. Presentable categories as a 2-category}
+
+	This appendix supplies the $2$-categorical background for \Cref{chap:Flatness}: the $2$-category of presentable categories and accessible functors, tensoring with a presentable category as a $2$-functor on right adjoints, and a principle that assembles reflections into a $2$-functor. The treatment of adjoint objects and reflections in \Cref{sec:Universal_Arrows_Two_Functors} uses the adjunction chapter of \emph{Stable homotopy theory and higher algebra} \cite{Cnossen_StableHomotopy}, abbreviated SHT. The appendix relies on the straightening theorem for fibrations of $(\infty,2)$-categories in the form of \cite{Abellan_Gagna_Haugseng_Straightening}. The formulation of the reflection principle and its proof were drafted with generative AI, as was the exposition of the enriched adjunction defining the postcomposition $2$-functor in \Cref{sec:Two_Categories}.
+
+	\subsection*{\Cref{app:Flatness_Via_Recollements}. Tensoring via recollements}
+
+	This appendix develops the recollement construction of the normalized oplax tensor action from Marc Hoyois's eighth seminar talk, following the third arXiv version of \cite{Efimov_Large_Categories}. The proofs on cartesian restriction of flags, normalization and the two adjoint restrictions were expanded with generative AI. The comparison with the reflections of \Cref{chap:Flatness} and the internal-univalence argument in \Cref{lem:Accessible_Segal_Presentation} were also drafted with generative AI.
 
 	\titlespacing*{\chapter}{0pt}{50pt}{40pt}
 
@@ -94,11 +110,9 @@
 	\input{Chapters/07_Calkin_Limits_Colimits}
 
 	\input{Chapters/08_Localizing_Invariants}
-	\noindent\emph{This chapter is planned. No proofs are included yet.}
 	\input{Chapters/09_Sheaves}
 	\noindent\emph{This chapter is planned. No proofs are included yet.}
 	\input{Chapters/10_Flatness}
-	\noindent\emph{This chapter is planned. No proofs are included yet.}
 	\input{Chapters/11_Aleph_1_Presentability}
 	\noindent\emph{This chapter is planned. No proofs are included yet.}
 
@@ -115,6 +129,8 @@
 	\renewcommand{\thetheorem}{\Alph{chapter}.\arabic{theorem}}
 
 	\input{Chapters/A_Categorical_Background}
+	\input{Chapters/B_Presentable_Two_Category}
+	\input{Chapters/C_Flatness_Via_Recollements}
 
 	\addtocontents{toc}{\vskip 10pt}
 %	\addcontentsline{toc}{chapter}{Bibliography}

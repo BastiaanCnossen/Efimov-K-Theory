@@ -69,7 +69,7 @@ validateReaderShell(output);
 const tamme=fs.readFileSync(path.join(output,'entry/tammes-excision-theorem/index.html'),'utf8');
 const warning=fs.readFileSync(path.join(output,'entry/localization-after-ind-completion/index.html'),'utf8');
 const laxPullback=fs.readFileSync(path.join(output,'entry/tammes-lax-pullback-proof/index.html'),'utf8');
-if (tamme.includes('<details class="proof"') || warning.includes('<details class="proof"') || !laxPullback.includes('lax pullback')) throw new Error('The Tamme proof discussion must appear in its own remark');
+if ((tamme.match(/<details class="proof"/g)||[]).length!==1 || warning.includes('<details class="proof"') || !laxPullback.includes('lax pullback')) throw new Error('Tamme’s theorem must include its Chapter 8 proof; the lax-pullback discussion belongs in its own remark');
 const theorem=fs.readFileSync(path.join(output,'entry/omega-one-presentability-of-compactly-assembled-categories/index.html'),'utf8');
 if((theorem.match(/<details class="proof"/g)||[]).length!==2)throw new Error('The omega-one presentability theorem must contain both proofs');
 const counts={frontmatter:(inventory.frontMatter||[]).length,chapter:inventory.chapters.length,section:inventory.chapters.flatMap(chapter=>chapter.sections).length,entry:inventory.entries.length};
@@ -81,7 +81,7 @@ for(const chapter of inventory.chapters){
   const source=fs.readFileSync(path.join(root,chapter.source),'utf8');
   for(const match of source.matchAll(/\\label\{([^}]+)\}/g)){
     const label=compiledLabels.get(match[1]);
-    if(label?.kind==='equation'&&!rendered.includes(`\\tag{${label.number}}`))throw new Error(`Equation number not pinned to the PDF: ${match[1]}`);
+    if(label?.kind==='equation'&&!rendered.includes(`\\tag{${label.number}}`)&&!rendered.includes(`data-equation-label="${match[1]}" data-equation-number="${label.number}"`))throw new Error(`Equation number not pinned to the PDF: ${match[1]}`);
   }
 }
 const sources={};

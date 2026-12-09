@@ -214,9 +214,29 @@
       "Recognizing semiorthogonal decompositions by adjoints"
     ],
     [
+      "def:Recollement",
+      "recollements",
+      "Recollements"
+    ],
+    [
+      "lem:Recollement_Strong_Continuity",
+      "strong-continuity-in-recollements",
+      "Strong continuity in recollements"
+    ],
+    [
+      "ex:Recollement_Sheaves",
+      "recollement-of-sheaves",
+      "The recollement of sheaves along a closed subspace"
+    ],
+    [
       "rem:SOD_Small",
       "small-semiorthogonal-decompositions",
       "Semiorthogonal decompositions of small categories"
+    ],
+    [
+      "ex:Beilinson_P1",
+      "projective-line",
+      "The projective line"
     ],
     [
       "prop:SOD_From_Short_Exact",
@@ -1212,6 +1232,286 @@
       "rem:Dualizable_Limits_Further",
       "further-remarks-on-dualizable-limits",
       "Further remarks on limits of dualizable categories"
+    ],
+    [
+      "def:Flat_Stable_Category",
+      "flat-presentable-stable-categories",
+      "Flat presentable stable categories"
+    ],
+    [
+      "thm:Dualizability_And_Flatness",
+      "dualizability-and-flatness-theorem",
+      "Efimov’s flatness theorem"
+    ],
+    [
+      "rem:Flatness_Unstable",
+      "flatness-without-stability",
+      "Flatness without stability"
+    ],
+    [
+      "ex:Pointed_Tensor_Obstruction",
+      "pointed-tensor-obstruction",
+      "The pointed obstruction to extending tensoring"
+    ],
+    [
+      "lem:Marked_Recollement_Maps",
+      "maps-of-marked-recollements",
+      "Maps of marked recollements"
+    ],
+    [
+      "def:Marked_Recollement_Flag",
+      "marked-recollement-flags",
+      "Marked flags of recollements"
+    ],
+    [
+      "lem:Cartesian_Restriction_Of_Flags",
+      "cartesian-restriction-of-flags",
+      "Cartesian restriction of flags"
+    ],
+    [
+      "prop:Free_Flags_Present_Accessible_Functors",
+      "free-flags-and-accessible-functors",
+      "The free-flag presentation"
+    ],
+    [
+      "lem:Normalization_Of_Tensor_On_Flags",
+      "normalization-of-the-tensor-on-flags",
+      "Normalization of tensoring free flags"
+    ],
+    [
+      "prop:Accessible_Tensor_Restrictions",
+      "tensor-actions-on-adjoint-strings",
+      "The tensor actions on left and right adjoints"
+    ],
+    [
+      "prop:Flatness_Binary_Compositors",
+      "flatness-and-binary-compositors",
+      "Flatness and binary compositors"
+    ],
+    [
+      "lem:Flatness_AB6_Mate",
+      "the-ab6-comparison-as-a-mate",
+      "The (AB6) comparison as a mate"
+    ],
+    [
+      "def:Accessible_Strings",
+      "accessible-strings",
+      "Accessible strings"
+    ],
+    [
+      "lem:Accessible_Segal_Presentation",
+      "the-accessible-segal-object",
+      "The Segal object of accessible exact functors"
+    ],
+    [
+      "constr:Tensor_On_Adjoint_Strings",
+      "tensor-on-strings-of-adjoints",
+      "Tensoring left adjoints as a 2-functor"
+    ],
+    [
+      "lem:Right_Tensor_As_Postcomposition",
+      "right-tensor-action-as-postcomposition",
+      "The right adjoint of a tensored left adjoint is postcomposition"
+    ],
+    [
+      "lem:Tensor_Adjoint_Compatibility",
+      "compatibility-of-tensor-actions",
+      "The two tensor actions agree as 2-functors on functors preserving limits and colimits"
+    ],
+    [
+      "lem:Canonical_Flag_Truncations",
+      "canonical-truncations-of-flags",
+      "Canonical truncations of flags"
+    ],
+    [
+      "lem:Free_Flag_Tuples",
+      "tuples-in-a-free-flag",
+      "The tuple description of free flags"
+    ],
+    [
+      "lem:Free_Flag_Spine_Adjunction",
+      "restriction-to-consecutive-recollements",
+      "The adjunction for consecutive recollements"
+    ],
+    [
+      "lem:Accessible_Functor_Comma_Category",
+      "comma-category-of-an-accessible-functor",
+      "The presentable comma category of an accessible functor and its adjoint projections"
+    ],
+    [
+      "prop:Accessible_Tensor_Universal_Arrow",
+      "tensoring-an-accessible-functor-by-a-universal-arrow",
+      "Tensoring an individual accessible functor by a universal arrow into limit-preserving diagrams"
+    ],
+    [
+      "rem:Tensor_Accessible_Examples",
+      "examples-of-tensoring-accessible-functors",
+      "Examples of tensoring accessible functors"
+    ],
+    [
+      "lem:Flat_Tensor_Comma_Comparison",
+      "flat-tensor-and-the-comma-category-of-a-composite",
+      "The composition comparison for flat coefficients"
+    ],
+    [
+      "lem:Tensor_Of_AB6_Square",
+      "tensoring-the-ab6-square",
+      "Tensoring the square for (AB6)"
+    ],
+    [
+      "lem:Cartesian_String_Cylinders",
+      "cartesian-fibrations-as-glued-cylinders",
+      "Cartesian fibrations over ordinals"
+    ],
+    [
+      "lem:Tensor_Diagrams_And_Evaluation",
+      "tensor-products-and-diagram-categories",
+      "Tensor products, restriction and left Kan extension"
+    ],
+    [
+      "lem:Two_Functors_And_Adjunction_Data",
+      "two-functors-and-mates",
+      "Preservation of adjunctions and mates"
+    ],
+    [
+      "def:Pr_Acc",
+      "the-2-category-of-presentable-categories",
+      "The 2-category of presentable categories and accessible functors"
+    ],
+    [
+      "def:Two_Cocartesian_Morphism",
+      "cocartesian-fibrations-of-2-categories",
+      "Cocartesian 1-cells and fibrations of 2-categories"
+    ],
+    [
+      "thm:Two_Straightening",
+      "straightening-for-2-categories",
+      "Straightening for fibrations of 2-categories"
+    ],
+    [
+      "lem:Two_Subfunctors",
+      "sub-2-functors",
+      "Sub-2-functors given by full subcategories"
+    ],
+    [
+      "constr:Right_Tensor_Two_Functor",
+      "tensoring-right-adjoints-as-a-2-functor",
+      "Tensoring right adjoints as a 2-functor"
+    ],
+    [
+      "def:Universal_Arrow",
+      "universal-arrows",
+      "Adjoint objects and reflections"
+    ],
+    [
+      "lem:Universal_Arrows_In_Functor_Categories",
+      "universal-arrows-in-functor-categories",
+      "Reflections in functor categories"
+    ],
+    [
+      "thm:Universal_Arrows_Two_Functor",
+      "universal-arrows-and-2-functors",
+      "Reflections closed under pasting give a 2-functor"
+    ],
+    [
+      "prop:Flatness_Universal_Extension",
+      "tensoring-via-universal-squares",
+      "Tensoring accessible functors via universal squares"
+    ],
+    [
+      "def:Localizing_Invariant_Dualizable",
+      "localizing-invariants-of-dualizable-categories-definition",
+      "Localizing invariants of dualizable categories"
+    ],
+    [
+      "lem:Eilenberg_Swindle",
+      "eilenberg-swindle",
+      "Eilenberg swindle"
+    ],
+    [
+      "prop:Continuous_Extension_Localizing",
+      "continuous-extension-is-localizing",
+      "The continuous extension is a localizing invariant"
+    ],
+    [
+      "prop:Continuous_Extension_Filtered_Colimits",
+      "continuous-extension-filtered-colimits",
+      "The continuous extension preserves filtered colimits"
+    ],
+    [
+      "thm:Continuous_Extension_Equivalence",
+      "extension-of-localizing-invariants",
+      "Extension of localizing invariants to dualizable categories"
+    ],
+    [
+      "rem:Continuous_Extension_Accessible",
+      "accessible-continuous-extensions",
+      "Accessibility and filtered colimits"
+    ],
+    [
+      "prop:Localizing_Pushout_Fully_Faithful",
+      "pushouts-along-fully-faithful-functors",
+      "Localizing invariants and pushouts along fully faithful functors"
+    ],
+    [
+      "prop:Localizing_Excision_Dualizable",
+      "excision-along-localizations",
+      "Excision along localizations"
+    ],
+    [
+      "lem:Pushout_Fully_Faithful_Cartesian",
+      "pushouts-along-fully-faithful-functors-are-cartesian",
+      "Pushouts along fully faithful functors are cartesian"
+    ],
+    [
+      "cor:Fully_Faithful_Tot",
+      "fully-faithful-functors-and-totalizations",
+      "Fully faithful functors and totalizations"
+    ],
+    [
+      "constr:Fully_Faithful_Topology",
+      "the-fully-faithful-topology",
+      "Descent along fully faithful functors"
+    ],
+    [
+      "prop:Localizing_Invariants_Descent",
+      "localizing-invariants-satisfy-descent",
+      "Localizing invariants satisfy descent"
+    ],
+    [
+      "thm:Dualizable_Kappa_Compact",
+      "kappa-compact-dualizable-categories",
+      "κ-compact dualizable categories"
+    ],
+    [
+      "lem:Ind_Kappa_Compact",
+      "ind-and-kappa-compact-objects",
+      "Ind preserves and reflects κ-compact objects"
+    ],
+    [
+      "thm:Continuous_Extension_Right_Kan",
+      "continuous-extension-as-right-kan-extension",
+      "The continuous extension is a right Kan extension"
+    ],
+    [
+      "rem:Continuous_Extension_Kan_Hypotheses",
+      "hypotheses-of-the-kan-extension-theorem",
+      "On the hypotheses of the Kan extension theorem"
+    ],
+    [
+      "def:Cube",
+      "cubes",
+      "Cubes"
+    ],
+    [
+      "lem:Cartesian_Cube_Faces",
+      "cartesian-faces",
+      "Cartesian faces"
+    ],
+    [
+      "lem:Cech_Conerve_Tot",
+      "cech-conerves-and-totalizations",
+      "Čech conerves and totalizations"
     ]
   ],
   "overview": "These notes study dualizable categories and Efimov’s extension of algebraic K-theory to large stable categories. They grew out of the research seminar at the University of Regensburg in the winter term 2026/27, with further material from lectures by Dustin Clausen and the Bonn workshop on dualizable categories and continuous K-theory.",
@@ -1452,6 +1752,73 @@
       "title": "Calkin categories, colimits and limits of dualizable categories"
     },
     {
+      "id": "localizing-invariants-of-dualizable-categories",
+      "label": "chap:Localizing_Invariants_Dualizable",
+      "source": "Chapters/08_Localizing_Invariants.tex",
+      "title": "Localizing invariants of dualizable categories",
+      "description": "The continuous extension of a localizing invariant, Efimov’s extension theorem, excision, descent along fully faithful functors and the right Kan extension property.",
+      "sections": [
+        [
+          "sec:Continuous_Extension",
+          "the-continuous-extension",
+          "The continuous extension is a localizing invariant extending F, compatible with filtered colimits."
+        ],
+        [
+          "sec:Excision_Dualizable",
+          "excision-for-dualizable-categories",
+          "Pushouts along fully faithful functors, pullbacks along localizations, and Tamme’s excision theorem."
+        ],
+        [
+          "sec:Localizing_Invariants_Sheaves",
+          "localizing-invariants-as-sheaves",
+          "Descent along fully faithful functors."
+        ],
+        [
+          "sec:Continuous_Extension_Kan",
+          "the-continuous-extension-as-a-right-kan-extension",
+          "The continuous extension is the right Kan extension along Ind."
+        ]
+      ]
+    },
+    {
+      "id": "dualizability-and-flatness",
+      "label": "chap:Flatness",
+      "source": "Chapters/10_Flatness.tex",
+      "title": "Dualizability and flatness",
+      "description": "Reflections extend tensoring to accessible functors; for flat coefficients they form a 2-functor, which carries the (AB6) mate from spectra.",
+      "sections": [
+        [
+          "sec:Flat_Stable_Categories",
+          "flatness-of-stable-categories",
+          "The flatness theorem, its easy half and the reduction to (AB6)."
+        ],
+        [
+          "sec:Flatness_Universal_Arrows",
+          "tensoring-accessible-functors",
+          "Constructing reflections and proving their compatibility with composition to extend tensoring to accessible functors."
+        ],
+        [
+          "subsec:Flatness_Individual_Reflections",
+          "reflections-for-an-individual-functor",
+          "The comma category constructs the reflection defining the tensor of an accessible functor.",
+          "Reflections for an individual functor",
+          "subsection"
+        ],
+        [
+          "sec:Flatness_Composition",
+          "compatibility-with-composition",
+          "Flatness makes reflections closed under pasting, giving a 2-functor on accessible functors.",
+          "Compatibility with composition",
+          "subsection"
+        ],
+        [
+          "sec:Flatness_AB6_Mate",
+          "the-proof-of-the-theorem",
+          "The (AB6) comparison is a mate of a square of right adjoints, which tensoring carries from spectra to D."
+        ]
+      ]
+    },
+    {
       "id": "categorical-background",
       "label": "app:Categorical_Background",
       "source": "Chapters/A_Categorical_Background.tex",
@@ -1484,30 +1851,106 @@
           "sec:PrL_Tensor_Products",
           "tensor-products-of-presentable-categories",
           "Lurie’s tensor product and duality for compactly generated stable categories."
+        ],
+        [
+          "sec:Cartesian_Strings_And_Tensors",
+          "tensor-products-of-diagram-categories",
+          "Tensoring diagram categories commutes with restriction and left Kan extension."
+        ],
+        [
+          "sec:Cubes_Cech",
+          "cubes-and-cech-conerves",
+          "Cartesian cubes and totalizations of Čech conerves.",
+          "Cubes and Čech conerves"
+        ]
+      ]
+    },
+    {
+      "id": "presentable-categories-as-a-2-category",
+      "label": "app:Presentable_Two_Category",
+      "source": "Chapters/B_Presentable_Two_Category.tex",
+      "appendix": true,
+      "title": "Presentable categories as a 2-category",
+      "description": "The 2-category of presentable categories, tensoring right adjoints by postcomposition, straightening, and universal arrows assembling into a 2-functor.",
+      "sections": [
+        [
+          "sec:Two_Categories",
+          "two-categories-and-adjunctions",
+          "Conventions for 2-categories, the 2-categories of presentable categories, and adjunctions."
+        ],
+        [
+          "sec:Two_Category_Fibrations",
+          "fibrations-of-2-categories",
+          "Cocartesian fibrations in categories over a 2-category and their straightening."
+        ],
+        [
+          "sec:Tensoring_Two_Functor",
+          "tensoring-with-a-presentable-category",
+          "Tensoring with a presentable category as postcomposition on right adjoints."
+        ],
+        [
+          "sec:Universal_Arrows_Two_Functors",
+          "universal-arrows-and-2-functors",
+          "Reflections closed under pasting assemble into a 2-functor."
+        ]
+      ]
+    },
+    {
+      "id": "flatness-via-recollements",
+      "label": "app:Flatness_Via_Recollements",
+      "source": "Chapters/C_Flatness_Via_Recollements.tex",
+      "appendix": true,
+      "title": "Tensoring via recollements",
+      "description": "Recollements and flags organize tensoring with any presentable stable category into a normalized oplax action.",
+      "sections": [
+        [
+          "sec:Recollement_Strings",
+          "recollements-and-strings-of-functors",
+          "Marked recollements represent functors and their transformations."
+        ],
+        [
+          "sec:Accessible_Two_Category",
+          "the-2-category-of-accessible-functors",
+          "Cartesian cylinders and the presentation of accessible exact functors by strings."
+        ],
+        [
+          "sec:Free_Flags_And_Composition",
+          "free-flags-and-composition",
+          "Pushouts of consecutive recollements encode composition."
+        ],
+        [
+          "sec:Flatness_Tensor_Actions",
+          "tensoring-left-adjoints-as-a-2-functor",
+          "Tensoring left adjoints by passing to adjoints, and its comparison with postcomposition."
+        ],
+        [
+          "sec:Tensoring_Free_Flags",
+          "tensoring-free-flags",
+          "Normalization, restrictions to adjoints and recognition of flatness by binary compositors."
         ]
       ]
     }
   ],
   "plannedChapters": [
     [
-      "chap:Localizing_Invariants_Dualizable",
-      "Localizing invariants of dualizable categories",
-      "Chapters/08_Localizing_Invariants.tex"
-    ],
-    [
       "chap:Sheaves",
       "Sheaves on continuous posets and locally compact Hausdorff spaces",
       "Chapters/09_Sheaves.tex"
-    ],
-    [
-      "chap:Flatness",
-      "Dualizability and flatness",
-      "Chapters/10_Flatness.tex"
     ],
     [
       "chap:Aleph_1_Presentability",
       "ℵ₁-presentability of Prᵈᵘᵃˡ",
       "Chapters/11_Aleph_1_Presentability.tex"
     ]
+  ],
+  "aliases": [
+    {
+      "path": "section/dualizability-and-flatness/tensoring-accessible-functors-without-stability/index.html",
+      "targetLabel": "sec:Flatness_Composition",
+      "title": "Flatness without stability",
+      "fragments": [
+        "sec:Flatness_Without_Stability"
+      ]
+    }
   ]
 }

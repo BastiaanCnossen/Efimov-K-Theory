@@ -1,0 +1,224 @@
+	\chapter{Presentable categories as a 2-category}
+	\label[appendix]{app:Presentable_Two_Category}
+
+	% Source: written by Claude (09.12.2026) to make Chapter 10 independent of the in-progress higher categories notes. The proof of the reflection principle via straightening is AI-drafted (Claude) and awaits author review.
+	In \Cref{chap:Flatness} we extend tensoring with a presentable category $D$ from right adjoints to all accessible functors, as a functor of $(\infty,2)$-categories. This appendix collects the $2$-categorical background for this construction. The $2$-categorical inputs from the literature are the $2$-category of large categories, adjunctions in $2$-categories, and straightening for fibrations of $2$-categories. In particular, we never need a symmetric monoidal structure on $\bbPrL$ as a $2$-category. On right adjoints, tensoring with $D$ is postcomposition on limit-preserving diagrams, and the reflection principle of \Cref{sec:Universal_Arrows_Two_Functors} extends it to all accessible functors.
+
+	\section{2-categories and adjunctions}
+	\label[section]{sec:Two_Categories}
+
+	We begin by fixing conventions and introducing the $2$-categories of presentable categories that appear in \Cref{chap:Flatness}.
+
+	Throughout, a \emph{$2$-category} is an $(\infty,2)$-category, and a \emph{$2$-functor} is a functor of $(\infty,2)$-categories. We follow the conventions of \cite[Section~2]{Abellan_Gagna_Haugseng_Straightening}, which treats the $2$-categorical constructions used below. A $2$-category $\mathbb{A}$ has an anima of objects, a category $\mathbb{A}(a,b)$ of morphisms for every pair of objects, and composition functors which are associative and unital up to coherent isomorphism. We call the objects of $\mathbb{A}(a,b)$ the \emph{$1$-cells} from $a$ to $b$ and its morphisms the \emph{$2$-cells}. A $2$-functor $\Phi\colon\mathbb{A}\to\mathbb{B}$ induces functors $\mathbb{A}(a,b)\to\mathbb{B}(\Phi a,\Phi b)$ together with coherent isomorphisms $\Phi(g)\circ\Phi(f)\simeq\Phi(g\circ f)$ and $\Phi(\id_a)\simeq\id_{\Phi a}$. In particular, $\Phi$ carries every pasting diagram of $2$-cells in $\mathbb{A}$ to the corresponding pasting diagram of the image $2$-cells, up to these isomorphisms.
+
+	% Source: the cartesian closed self-enrichment of categories (Gepner--Haugseng, Section 7). The enriched-adjunction formulation follows Bastiaan's explanation (09.12.2026).
+	The category of large categories is cartesian closed, and hence enriched over itself \cite[Section~7]{GepnerHaugseng2015Enriched}. We write $\bbCat$ for the $2$-category of small categories and $\widehat{\bbCat}$ for that of large categories, formed in a larger universe. In either case, the category of morphisms from $A$ to $B$ is $\Fun(A,B)$.
+
+	For every category $K$, the product functor $K\times-$ is $\Cat$-enriched. The induced lax $\Cat$-enrichment on its right adjoint $\Fun(K,-)$ has invertible unit and composition constraints: the exponential equivalences
+	\[
+		\Fun(K\times A,B)\simeq\Fun(A,\Fun(K,B))
+	\]
+	identify the induced action on morphism categories with postcomposition, and its unit and composition constraints with those of composition in $\widehat{\bbCat}$. Thus the adjunction
+	\[
+		K\times-\colon\widehat{\bbCat}\rightleftarrows\widehat{\bbCat}:\Fun(K,-)
+	\]
+	is a $2$-categorical adjunction. In particular, $\Fun(K,-)$ is a $2$-functor, acting on functors and natural transformations by postcomposition.
+
+	A \emph{sub-$2$-category} of a $2$-category is given by a collection of objects, closed under isomorphism, and for every pair of these objects a subcategory of the category of morphisms, such that the identities are contained and the subcategories are closed under composition. It is \emph{locally full} if each of these subcategories is a full subcategory, so that it is determined by its $1$-cells.
+
+	\begin{definition}
+		\label[definition]{def:Pr_Acc}
+		We write $\bbPr^{\acc}$ for the locally full sub-$2$-category of $\widehat{\bbCat}$ whose objects are the presentable categories and whose $1$-cells are the accessible functors. Its locally full sub-$2$-categories $\bbPrL$ and $\bbPrR$ have as $1$-cells the colimit-preserving functors and the accessible limit-preserving functors, respectively. Similarly, $\bbPr^{\acc}_{\st}$ is the locally full sub-$2$-category of $\bbPr^{\acc}$ whose objects are the presentable stable categories and whose $1$-cells are the accessible exact functors, and $\bbPrL_{\st}$ and $\bbPrR_{\st}$ are defined in the same way.
+	\end{definition}
+
+	By the adjoint functor theorem (\Cref{thm:Adjoint_Functor_Theorem}), the $1$-cells of $\bbPrL$ are precisely the left adjoints between presentable categories, and those of $\bbPrR$ are precisely the right adjoints. Their underlying categories are the categories $\PrL$ and $\PrR$ of \Cref{sec:PrL_Tensor_Products}. All $2$-categories in this definition contain all natural transformations between their $1$-cells.
+
+	An \emph{adjunction} in a $2$-category consists of $1$-cells $l\colon a\to b$ and $r\colon b\to a$ together with $2$-cells $\id_a\to rl$ and $lr\to\id_b$, the unit and the counit, which satisfy the two triangle identities up to invertible $3$-cells. In $\widehat{\bbCat}$ these are the adjunctions of categories. Since the sub-$2$-categories of \Cref{def:Pr_Acc} are locally full, an adjunction between accessible functors is also an adjunction in $\bbPr^{\acc}$, and similarly in the stable case.
+
+	\begin{lemma}
+		\label[lemma]{lem:Two_Functors_And_Adjunction_Data}
+		A $2$-functor sends adjunctions to adjunctions, with unit and counit the images of the original unit and counit (up to the composition and identity isomorphisms of the $2$-functor). In particular, it preserves invertibility of units and counits, and it sends the mate of a $2$-cell to the mate of its image with respect to the image adjunctions.
+	\end{lemma}
+	\prooffor{lem:Two_Functors_And_Adjunction_Data}
+	\begin{proof}
+		Apply the $2$-functor to the unit and the counit. Using its isomorphisms for composites and identities, the images have the required sources and targets. Each triangle identity asserts that a pasting of a unit and a counit is isomorphic to an identity $2$-cell, and the $2$-functor carries pastings to pastings and identities to identities. This gives the image adjunction, and in particular invertibility of the unit or counit is preserved. The mate of a $2$-cell is the pasting of whiskerings of the unit, the $2$-cell and the counit (\Cref{constr:Mates}), and the same compatibilities show that the $2$-functor sends this pasting to the corresponding pasting for the images. Recall finally that in categories, a left adjoint is fully faithful if and only if its unit is invertible, and a right adjoint is fully faithful if and only if its counit is invertible.
+	\end{proof}
+
+	\section{Fibrations of 2-categories}
+	\label[section]{sec:Two_Category_Fibrations}
+
+	% Source: Abellán--Gagna--Haugseng, arXiv v2, Section 3.2, who attribute the straightening equivalence to Nuiten and Abellán--Stern. Numbering checked by Codex (09.12.2026) in arXiv v2 and the published Selecta version (Definition 3.2.1, pp. 41--42; Observation 3.2.2, p. 42; Theorem 3.2.8, p. 44; Propositions 3.2.14--3.2.15, p. 47).
+	A diagram of categories indexed by a category is encoded by its unstraightening, a cocartesian fibration. We recall the analogue for diagrams of categories indexed by a $2$-category, following \cite[Section~3.2]{Abellan_Gagna_Haugseng_Straightening}.
+
+	\begin{definition}[{\cite[Definition~3.2.1]{Abellan_Gagna_Haugseng_Straightening}}]
+		\label[definition]{def:Two_Cocartesian_Morphism}
+		Let $\pi\colon\mathbb{X}\to\mathbb{A}$ be a $2$-functor. A $1$-cell $f\colon x\to y$ of $\mathbb{X}$ is \emph{$\pi$-cocartesian} if for every object $z$ of $\mathbb{X}$ the square
+		\[
+			\begin{tikzcd}
+				\mathbb{X}(y,z) \rar["-\circ f"] \dar & \mathbb{X}(x,z) \dar\\
+				\mathbb{A}(\pi y,\pi z) \rar["-\circ\pi f"'] & \mathbb{A}(\pi x,\pi z)
+			\end{tikzcd}
+		\]
+		is a pullback of categories. We say that $\pi$ is a \emph{cocartesian fibration in categories} if for all objects $x$ and $y$ the functor $\mathbb{X}(x,y)\to\mathbb{A}(\pi x,\pi y)$ is a right fibration, and every $1$-cell of $\mathbb{A}$ with source $\pi x$ admits a $\pi$-cocartesian lift with source $x$.
+	\end{definition}
+
+	For an object $a$ of $\mathbb{A}$, the fiber $\mathbb{X}_a$ of a cocartesian fibration in categories is a category, since its categories of morphisms are fibers of right fibrations over a point. A $1$-cell $p\colon a\to b$ induces a transport functor $p_!\colon\mathbb{X}_a\to\mathbb{X}_b$, which sends $x$ to the target of a cocartesian lift $x\to p_!x$ of $p$; on morphisms of the fiber it is determined by the universal property of cocartesian $1$-cells.
+
+	We write $\bbCocart(\bbA)$ for the locally full sub-$2$-category of $2$-categories over $\bbA$ whose objects are cocartesian fibrations with small categorical fibers and whose $1$-cells are $2$-functors over $\bbA$ preserving cocartesian $1$-cells. Its $2$-cells are natural transformations over $\bbA$. We write $\Fun(\bbA,\bbCat)$ for the $2$-category of $2$-functors, natural transformations and modifications.
+
+	\begin{theorem}[{\cite[Theorem~3.2.8 and Propositions~3.2.14 and~3.2.15]{Abellan_Gagna_Haugseng_Straightening}}]
+		\label[theorem]{thm:Two_Straightening}
+		Let $\bbA$ be a $2$-category. Straightening and unstraightening give an equivalence of $2$-categories
+		\[
+			\Fun(\bbA,\bbCat)\simeq\bbCocart(\bbA),
+		\]
+		natural in $\bbA$ with respect to restriction of $2$-functors and pullback of fibrations. A cocartesian fibration $\pi\colon\mathbb{X}\to\bbA$ corresponds to the $2$-functor whose value at $a$ is the fiber $\mathbb{X}_a$ and whose value at a $1$-cell $p$ is the transport functor $p_!$.
+	\end{theorem}
+
+	Here $\bbCat$ is the $2$-category of small categories. We apply the theorem in a larger universe, in which $\bbPr^{\acc}$ is small and $\widehat{\bbCat}$ plays the role of $\bbCat$.
+
+	Let $V\colon\mathbb{A}\to\bbCat$ be a $2$-functor with unstraightening $\pi\colon\mathbb{X}\to\mathbb{A}$, and identify $\mathbb{X}_a$ with $V(a)$. For $x\in V(a)$, $y\in V(b)$ and a $1$-cell $p\colon a\to b$, write ${\mathbb{X}(x,y)}_p$ for the fiber of $\mathbb{X}(x,y)\to\mathbb{A}(a,b)$ over $p$. Composition with a cocartesian lift $x\to V(p)x$ gives an isomorphism
+	\begin{equation}
+		\label{eq:Unstraightening_Hom}
+		\mathbb{X}(x,y)_p\simeq\Hom_{V(b)}(V(p)x,y).
+	\end{equation}
+	Indeed, every $1$-cell $x\to y$ over $p$ factors uniquely as this cocartesian lift followed by a morphism $V(p)x\to y$ in the fiber $V(b)$.
+
+	We can also describe composition under this identification. Let $p\colon a\to b$ and $q\colon b\to c$ be composable $1$-cells. Suppose that $x\to u$ over $p$ corresponds to $\eta\colon V(p)x\to u$ in $V(b)$, and that $u\to z$ over $q$ corresponds to $\mu\colon V(q)u\to z$ in $V(c)$. Their composite $x\to z$ over $qp$ corresponds to
+	\[
+		V(qp)x\simeq V(q)V(p)x\xrightarrow{\;V(q)\eta\;}V(q)u\xrightarrow{\;\mu\;}z.
+	\]
+	This follows from naturality of cocartesian transport in $\eta$ and the fact that composites of cocartesian $1$-cells are cocartesian. In particular, precomposition with $x\to u$ gives a map $\mathbb{X}(u,z)_q\to\mathbb{X}(x,z)_{qp}$ which, under \eqref{eq:Unstraightening_Hom}, is precomposition with $V(q)\eta$.
+
+	\begin{lemma}
+		\label[lemma]{lem:Two_Subfunctors}
+		Let $V\colon\mathbb{A}\to\bbCat$ be a $2$-functor, and for every object $a$ let $U_a\subseteq V(a)$ be a full subcategory closed under isomorphisms, such that $V(p)$ carries $U_a$ into $U_b$ for every $1$-cell $p\colon a\to b$. Then there is a $2$-functor $U\colon\mathbb{A}\to\bbCat$ together with a natural transformation $U\to V$ whose components are the inclusions $U_a\subseteq V(a)$.
+	\end{lemma}
+	\prooffor{lem:Two_Subfunctors}
+	\begin{proof}
+		Let $\pi\colon\mathbb{X}\to\mathbb{A}$ be the unstraightening of $V$, and let $\mathbb{U}\subseteq\mathbb{X}$ be the full sub-$2$-category on the objects $x\in V(a)$ with $x\in U_a$. These objects are closed under isomorphism in $\mathbb{X}$: an isomorphism in $\mathbb{X}$ lies over an isomorphism $e$ of $\mathbb{A}$ and is the composite of a cocartesian lift with an isomorphism in a fiber, and $V(e)$ preserves the subcategories by assumption. The categories of morphisms of $\mathbb{U}$ are those of $\mathbb{X}$, so the restriction of $\pi$ to $\mathbb{U}$ has right fibrations on morphisms. For $x\in U_a$ and $p\colon a\to b$, the cocartesian lift $x\to V(p)x$ lies in $\mathbb{U}$, and it is cocartesian for the restriction of $\pi$, since the pullback condition of \Cref{def:Two_Cocartesian_Morphism} is now only imposed for objects $z$ of $\mathbb{U}$. Thus $\mathbb{U}\to\mathbb{A}$ is a cocartesian fibration in categories with fibers $U_a$, and the inclusion $\mathbb{U}\subseteq\mathbb{X}$ preserves cocartesian $1$-cells. The claim follows by straightening (\Cref{thm:Two_Straightening}).
+	\end{proof}
+
+	\section{Tensoring with a presentable category}
+	\label[section]{sec:Tensoring_Two_Functor}
+
+	% Source: Lurie, Higher Algebra, Section 4.8.1; Haine, published version, Recollection 1.14. Exposition and proof of the lemma drafted with generative AI (Claude).
+	Fix a presentable category $D$. We describe tensoring with $D$ in terms of limit-preserving diagrams. In this description, tensoring with $D$ acts on right adjoints by postcomposition, which gives a $2$-functor on $\bbPrR$.
+
+	By \Cref{thm:Lurie_Tensor_Product}, we may identify $D\otimes C$ with the full subcategory $\Fun^{\lim}(D\catop,C)$ of $\Fun(D\catop,C)$ on the functors preserving small limits. We write
+	\[
+		j_C\colon D\otimes C\hookrightarrow\Fun(D\catop,C)
+	\]
+	for the inclusion. Under this identification, the elementary tensor $d\otimes x$ is characterized by natural isomorphisms
+	\begin{equation}
+		\label{eq:Elementary_Tensor_Hom}
+		\Hom_{D\otimes C}(d\otimes x,Y)\simeq\Hom_C(x,Y(d))
+	\end{equation}
+	for $Y\in D\otimes C$; in other words, evaluation at $d$ is right adjoint to $d\otimes-\colon C\to D\otimes C$ \cite[Proposition~4.8.1.17]{lurie2016HA}. If $C$ is stable, then so is $D\otimes C$: limit-preserving functors into $C$ are closed under pointwise zero objects, fibers and cofibers, since limits in a stable category preserve finite colimits.
+
+	\begin{lemma}
+		\label[lemma]{lem:Right_Tensor_As_Postcomposition}
+		Let $L\colon C\to E$ be a colimit-preserving functor between presentable categories, with right adjoint $R$. Then postcomposition with $R$ restricts to a functor $D\otimes E\to D\otimes C$, which is right adjoint to $D\otimes L$. In particular, it is accessible and preserves limits.
+	\end{lemma}
+	\prooffor{lem:Right_Tensor_As_Postcomposition}
+	\begin{proof}
+		Since $R$ preserves limits, postcomposition with $R$ preserves limit-preserving functors. Let $G$ be the right adjoint of $D\otimes L$. For $d\in D$, $x\in C$ and $Y\in D\otimes E$, we obtain isomorphisms
+		\[
+			\begin{aligned}
+				\Hom_C(x,(GY)(d))
+				&\simeq\Hom_{D\otimes C}(d\otimes x,GY)
+				\simeq\Hom_{D\otimes E}(d\otimes Lx,Y)\\
+				&\simeq\Hom_E(Lx,Y(d))
+				\simeq\Hom_C(x,RY(d)),
+			\end{aligned}
+		\]
+		using \eqref{eq:Elementary_Tensor_Hom} twice and the formula $(D\otimes L)(d\otimes x)\simeq d\otimes Lx$. These isomorphisms are natural in $d$, $x$ and $Y$. By the Yoneda lemma in $x$, applied pointwise in $d$, they come from an isomorphism $GY\simeq R\circ Y$ of functors $D\catop\to C$, natural in $Y$. Hence postcomposition with $R$ is right adjoint to $D\otimes L$. A right adjoint between presentable categories is accessible and preserves limits.
+	\end{proof}
+
+	\begin{construction}
+		\label[construction]{constr:Right_Tensor_Two_Functor}
+		By \Cref{lem:Right_Tensor_As_Postcomposition}, the $2$-functor $\Fun(D\catop,-)$ restricted to $\bbPrR$ carries the full subcategories $D\otimes C\subseteq\Fun(D\catop,C)$ into each other, and the functors it induces between them are again accessible and limit-preserving. \Cref{lem:Two_Subfunctors} therefore gives a $2$-functor
+		\[
+			D\otimes^{\mathrm R}-\colon\bbPrR\longrightarrow\bbPrR,
+		\]
+		which sends $C$ to $D\otimes C$ and acts on right adjoints and natural transformations by postcomposition, together with the natural transformation $j$ to $\Fun(D\catop,-)$ with components $j_C$. Since $D\otimes C$ is stable for stable $C$, it restricts to a $2$-functor $\bbPrR_{\st}\to\bbPrR_{\st}$.
+	\end{construction}
+
+	By \Cref{lem:Right_Tensor_As_Postcomposition}, for an adjunction $L\dashv R$ between presentable categories we have $D\otimes L\dashv D\otimes^{\mathrm R}R$. The tensor product is also functorial in natural transformations between left adjoints, and \Cref{app:Flatness_Via_Recollements} uses a $2$-functor $D\otimes-\colon\bbPrL\to\bbPrL$ obtained from $D\otimes^{\mathrm R}-$ by passing to adjoints. In \Cref{chap:Flatness} we only need $D\otimes^{\mathrm R}-$ and the values of $D\otimes-$ on individual left adjoints.
+
+	\section{Reflections and 2-functors}
+	\label[section]{sec:Universal_Arrows_Two_Functors}
+
+	% Source: the statement abstracts the construction in Efimov, arXiv v3 and v4, Section 5; the formulation and proof by straightening were drafted with generative AI (Claude, 09.12.2026), replacing an earlier AI-drafted argument via oplax functors.
+	Let $V\colon\mathbb{A}\to\bbCat$ be a $2$-functor, and choose a full subcategory $U_a\subseteq V(a)$ for each object $a$. We extend \Cref{lem:Two_Subfunctors} to the case where a functor $V(p)\colon V(a)\to V(b)$ need not carry $U_a$ into $U_b$. Instead, for each $x\in U_a$ we require a reflection of $V(p)x$ into $U_b$. We show that these reflections define a $2$-functor if they are closed under pasting.
+
+	Recall the notion of an adjoint object from \href{https://animarium.org/tag/019B/}{[SHT, Definition~22.1.3]}.
+
+	\begin{definition}
+		\label[definition]{def:Universal_Arrow}
+		Let $j\colon B\to C$ be a functor, and let $c\in C$. A \emph{left adjoint object to $c$ under $j$} is an object $b\in B$ equipped with a morphism $\eta\colon c\to jb$ such that applying $j$ and composing with $\eta$ induces an isomorphism
+		\[
+			\Hom_B(b,b')\xrightarrow{\;\simeq\;}\Hom_C(c,jb')
+		\]
+		for every $b'\in B$. When $j$ is fully faithful, we call $(b,\eta)$ a \emph{reflection of $c$ into $B$}, and say that $\eta$ \emph{exhibits $b$ as a reflection of $c$}.
+	\end{definition}
+
+	A left adjoint object, if it exists, is unique. The objects $c$ admitting a left adjoint object form a full subcategory of $C$ on which the left adjoint of $j$ is defined; the maps $\eta$ form its unit. In particular, a reflection includes both the object $b$ and its unit $\eta$.
+
+	% Source: SHT, Remark 22.1.5 and Lemma 22.1.8. Proof rewritten with generative AI (Codex, 09.12.2026) using partial adjoints and postcomposition, following Bastiaan's suggestion.
+	\begin{lemma}
+		\label[lemma]{lem:Universal_Arrows_In_Functor_Categories}
+		Let $j\colon B\hookrightarrow C$ be fully faithful, and let $H\colon T\to C$ be a functor such that each $H(t)$ admits a reflection into $B$. Then there is a functor $f\colon T\to B$ together with a natural transformation $\eta\colon H\to jf$ such that $\eta_t$ exhibits $f(t)$ as a reflection of $H(t)$ for every $t\in T$, and the pair $(f,\eta)$ is unique. Moreover, for every functor $g\colon T\to B$, composition with $\eta$ induces an isomorphism
+		\[
+			\Hom_{\Fun(T,B)}(f,g)\xrightarrow{\;\simeq\;}\Hom_{\Fun(T,C)}(H,jg).
+		\]
+	\end{lemma}
+	\prooffor{lem:Universal_Arrows_In_Functor_Categories}
+	\begin{proof}
+		Let $C'\subseteq C$ be the full subcategory on the objects admitting a reflection into $B$. The construction of partially defined adjoints in \href{https://animarium.org/tag/01EP/}{[SHT, Remark~22.1.5]} gives a functor $\ell\colon C'\to B$ with its unit. The image of $j$ lies in $C'$, since $\id_{jb}$ exhibits $b$ as a reflection of $jb$. Thus $\ell$ is left adjoint to the corestriction $j\colon B\hookrightarrow C'$.
+
+		By \href{https://animarium.org/tag/019E/}{[SHT, Lemma~22.1.8]}, postcomposition gives an adjunction between $\Fun(T,C')$ and $\Fun(T,B)$. The functor $H$ factors through $C'$, and the unit of this adjunction at $H$ exhibits $f=\ell\circ H$ as a pointwise reflection of $H$. Since $C'\subseteq C$ is full, the adjunction gives the asserted isomorphism of Hom animae.
+
+		Under this adjunction, a pair $(f',\eta')$ is a pointwise reflection of $H$ if and only if its adjunct $\ell H\to f'$ is an isomorphism. This is also the condition that $\eta'$ exhibit $f'$ as a left adjoint object to $H$ under $\Fun(T,B)\to\Fun(T,C')$. Uniqueness of left adjoint objects therefore proves uniqueness of $(f,\eta)$.
+	\end{proof}
+
+	Now let $V\colon\mathbb{A}\to\bbCat$ be a $2$-functor, and for every object $a$ of $\mathbb{A}$ let $j_a\colon U_a\hookrightarrow V(a)$ be the inclusion of a full subcategory closed under isomorphisms. We assume that $V(e)$ carries $U_a$ into $U_b$ for every isomorphism $e\colon a\to b$ in $\mathbb{A}$.
+
+	For a $1$-cell $p\colon a\to b$ and $x\in U_a$, a reflection of $V(p)x$ into $U_b$ is called a \emph{reflection over $p$}.
+
+	The condition needed for composition is that applying the next functor and reflecting again gives a reflection for the composite. More precisely, let $p\colon a\to b$ and $q\colon b\to c$ be composable $1$-cells, and let $x\in U_a$. Suppose that $\eta\colon V(p)x\to u$ exhibits $u$ as a reflection over $p$, and $\nu\colon V(q)u\to v$ exhibits $v$ as a reflection over $q$. We say that \emph{reflections are closed under pasting} if, for every such choice, the composite
+	\[
+		V(qp)x\simeq V(q)V(p)x\xrightarrow{\;V(q)\eta\;}V(q)u\xrightarrow{\;\nu\;}v
+	\]
+	exhibits $v$ as a reflection over $qp$.
+
+	\begin{theorem}
+		\label[theorem]{thm:Universal_Arrows_Two_Functor}
+		In this situation, suppose that reflections over every $1$-cell exist for all objects of the subcategories $U_a$, and that reflections are closed under pasting. Then there is a $2$-functor $U\colon\mathbb{A}\to\bbCat$ with $U(a)=U_a$ for every object $a$, and for every $1$-cell $p\colon a\to b$ a pointwise reflection
+		\[
+			\eta_p\colon V(p)\circ j_a\longrightarrow j_b\circ U(p).
+		\]
+		Thus the component at $x\in U_a$ exhibits $U(p)x$ as a reflection of $V(p)x$ into $U_b$.
+
+		Moreover, let $\mathbb{B}\subseteq\mathbb{A}$ be a sub-$2$-category such that $V(p)$ carries $U_a$ into $U_b$ for every $1$-cell $p\colon a\to b$ of $\mathbb{B}$. Then the restriction of $U$ to $\mathbb{B}$ is isomorphic to the $2$-functor of \Cref{lem:Two_Subfunctors} for the restriction of $V$ to $\mathbb{B}$, compatibly with the identification of the values.
+	\end{theorem}
+	\prooffor{thm:Universal_Arrows_Two_Functor}
+	\begin{proof}
+		For every $1$-cell $p\colon a\to b$, \Cref{lem:Universal_Arrows_In_Functor_Categories} gives a functor $L_p\colon U_a\to U_b$ and a pointwise reflection $\eta_p\colon V(p)j_a\to j_{b}L_p$.
+
+		Let $\pi\colon\mathbb{X}\to\mathbb{A}$ be the unstraightening of $V$, and let $\mathbb{U}\subseteq\mathbb{X}$ be the full sub-$2$-category on the objects of the subcategories $U_a$. As in the proof of \Cref{lem:Two_Subfunctors}, these objects are closed under isomorphism in $\mathbb{X}$, and the restriction of $\pi$ to $\mathbb{U}$ has right fibrations on categories of morphisms. For $x\in U_a$, form the composite
+		\[
+			\bar p_x\colon x\longrightarrow V(p)x\xrightarrow{\;\eta_{p,x}\;}L_{p}x
+		\]
+		of a cocartesian lift in $\mathbb{X}$ with the reflection unit. These composites lie in $\mathbb{U}$ and are natural in $x$.
+
+		We claim that $\bar p_x$ is cocartesian for $\mathbb{U}\to\mathbb{A}$. Since the categories of morphisms are right fibrations, the condition can be checked on fibers. By \eqref{eq:Unstraightening_Hom} and the composition formula following it, we must show that for every $q\colon b\to c$ and $z\in U_c$ the map
+		\[
+			\Hom_{V(c)}(V(q)L_{p}x,z)\xrightarrow{\;-\circ V(q)\eta_{p,x}\;}\Hom_{V(c)}(V(qp)x,z)
+		\]
+		is an isomorphism. Choose a reflection $v$ of $V(q)L_{p}x$ into $U_c$, with unit $\nu$. Precomposition with $\nu$ identifies the source with $\Hom_{U_c}(v,z)$. By closure under pasting, precomposition with $\nu\circ V(q)\eta_{p,x}$ identifies the target with the same anima. Thus the displayed map is an isomorphism.
+
+		Consequently, $\mathbb{U}\to\mathbb{A}$ is a cocartesian fibration in categories. Its straightening $U\colon\mathbb{A}\to\bbCat$ satisfies $U(a)=U_a$ (\Cref{thm:Two_Straightening}). The natural family of cocartesian lifts $\bar p_x$ identifies its transport $U(p)$ with $L_p$, so $\eta_p$ gives the required pointwise reflection.
+
+		If $V(p)$ preserves the chosen subcategories, the reflection units can be taken to be identities, and $\bar p_x$ is a cocartesian lift in $\mathbb{X}$. Over $\mathbb{B}$, the construction is therefore precisely that of \Cref{lem:Two_Subfunctors}. Naturality of straightening in the base gives the final assertion.
+	\end{proof}

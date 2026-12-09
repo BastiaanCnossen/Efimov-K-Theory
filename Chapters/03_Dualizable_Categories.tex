@@ -11,7 +11,7 @@
 	\]
 	and its usefulness comes from the fact that it maps into every other presentation: since every map $c \to \colim_j z_j$ from a compact object factors through some stage $z_j$, we have
 	\[
-		\Map_C\big(x,\colim_j z_j\big) \simeq \Map_{\Ind(C)}\big(\hat{y}(x), \quotcolim_j z_j\big)
+		\Hom_C\big(x,\colim_j z_j\big) \simeq \Hom_{\Ind(C)}\big(\hat{y}(x), \quotcolim_j z_j\big)
 	\]
 	for every filtered diagram $(z_j)_j$ in $C$. In other words, $\hat{y}(x)$ is the \emph{initial}, or finest, presentation of $x$. This formula says that maps out of $x$ into filtered colimits are computed by the formal object $\hat{y}(x)$, even if $x$ itself is not compact.
 
@@ -45,11 +45,11 @@
 	\begin{proof}
 		Consider the natural transformation
 		\[
-			\Map_{\Ind(C)}(y(x),-) \to \Map_C(x,\colim(-))
+			\Hom_{\Ind(C)}(y(x),-) \to \Hom_C(x,\colim(-))
 		\]
-		of functors $\Ind(C) \to \An$ given by applying $\colim$ and using $\colim y(x) \simeq x$. Composing with the adjunction equivalence $\Map_C(x,\colim(-)) \simeq \Map_{\Ind(C)}(\hat{y}(x),-)$, it corresponds by the Yoneda lemma to the map $\hat{y}(x) \to y(x)$, by the description of this map given above. Hence $\hat{y}(x) \to y(x)$ is an equivalence if and only if this transformation is an equivalence. Evaluated at $\quotcolim_j z_j$, it is the canonical map
+		of functors $\Ind(C) \to \An$ given by applying $\colim$ and using $\colim y(x) \simeq x$. Composing with the adjunction equivalence $\Hom_C(x,\colim(-)) \simeq \Hom_{\Ind(C)}(\hat{y}(x),-)$, it corresponds by the Yoneda lemma to the map $\hat{y}(x) \to y(x)$, by the description of this map given above. Hence $\hat{y}(x) \to y(x)$ is an equivalence if and only if this transformation is an equivalence. Evaluated at $\quotcolim_j z_j$, it is the canonical map
 		\[
-			\colim_j \Map_C(x,z_j) \simeq \Map_{\Ind(C)}\big(y(x),\quotcolim_j z_j\big) \to \Map_C\big(x,\colim_j z_j\big),
+			\colim_j \Hom_C(x,z_j) \simeq \Hom_{\Ind(C)}\big(y(x),\quotcolim_j z_j\big) \to \Hom_C\big(x,\colim_j z_j\big),
 		\]
 		where the first equivalence holds as $y(x)$ is compact in $\Ind(C)$. This is an equivalence for all filtered diagrams $(z_j)$ if and only if $x$ is compact.
 	\end{proof}
@@ -61,20 +61,20 @@
 		\label[definition]{def:Compact_Morphism}
 		Let $C$ be a category with filtered colimits. A morphism $f\colon x \to x'$ in $C$ is called \emph{compact} if the natural transformation
 		\[
-			f^*\colon \Map_C\big(x',\colim(-)\big) \to \Map_C\big(x,\colim(-)\big)
+			f^*\colon \Hom_C\big(x',\colim(-)\big) \to \Hom_C\big(x,\colim(-)\big)
 		\]
 		of functors $\Ind(C) \to \An$ factors through the natural transformation
 		\[
-			\Map_{\Ind(C)}\big(y(x),-\big) \to \Map_C\big(x,\colim(-)\big)
+			\Hom_{\Ind(C)}\big(y(x),-\big) \to \Hom_C\big(x,\colim(-)\big)
 		\]
 		given by applying $\colim$ and using $\colim y(x) \simeq x$.
 	\end{definition}
 
-	Evaluated at an ind-object $Z = \quotcolim_j z_j$, the second transformation is the canonical map $\colim_j \Map_C(x,z_j) \to \Map_C(x,\colim_j z_j)$. So informally, $f$ is compact if for every map $g\colon x' \to \colim_j z_j$ the composite $gf$ factors through some stage $z_j$, in a way which is natural in the filtered diagram $(z_j)_j$. By definition, $x$ is compact if and only if the second transformation is an equivalence; in that case every morphism $x \to x'$ and every morphism $x'' \to x$ is compact.
+	Evaluated at an ind-object $Z = \quotcolim_j z_j$, the second transformation is the canonical map $\colim_j \Hom_C(x,z_j) \to \Hom_C(x,\colim_j z_j)$. So informally, $f$ is compact if for every map $g\colon x' \to \colim_j z_j$ the composite $gf$ factors through some stage $z_j$, in a way which is natural in the filtered diagram $(z_j)_j$. By definition, $x$ is compact if and only if the second transformation is an equivalence; in that case every morphism $x \to x'$ and every morphism $x'' \to x$ is compact.
 
 	\begin{remark}
 		\label[remark]{rem:Compact_Morphisms_Ideal}
-		Compact morphisms form a two-sided ideal: if $f\colon x \to x'$ is compact and $k\colon w \to x$ and $h\colon x' \to x''$ are arbitrary, then $hfk$ is compact. Indeed, given a factorization $\theta\colon \Map_C(x',\colim(-)) \to \Map_{\Ind(C)}(y(x),-)$ of $f^*$, the composite $y(k)^* \circ \theta \circ h^*$ is a factorization of $(hfk)^* = k^*f^*h^*$.
+		Compact morphisms form a two-sided ideal: if $f\colon x \to x'$ is compact and $k\colon w \to x$ and $h\colon x' \to x''$ are arbitrary, then $hfk$ is compact. Indeed, given a factorization $\theta\colon \Hom_C(x',\colim(-)) \to \Hom_{\Ind(C)}(y(x),-)$ of $f^*$, the composite $y(k)^* \circ \theta \circ h^*$ is a factorization of $(hfk)^* = k^*f^*h^*$.
 	\end{remark}
 
 	\begin{lemma}
@@ -87,7 +87,7 @@
 	\end{lemma}
 	\prooffor{lem:Compact_Morphisms_Yhat}
 	\begin{proof}
-		(1) Write $\varepsilon\colon \hat{y}(x') \to y(x')$, and recall that $\colim(\varepsilon)$ is the identity of $x'$. By the adjunction $\hat{y} \dashv \colim$, we have $\Map_C(x',\colim(-)) \simeq \Map_{\Ind(C)}(\hat{y}(x'),-)$, so by the Yoneda lemma, natural transformations $\theta\colon \Map_C(x',\colim(-)) \to \Map_{\Ind(C)}(y(x),-)$ correspond to maps $g\colon y(x) \to \hat{y}(x')$, via $\theta = g^*$. The composite of $g^*$ with the transformation $\Map_{\Ind(C)}(y(x),-) \to \Map_C(x,\colim(-))$ is precomposition with $\colim(g)\colon x \to x'$. Hence $f$ is compact if and only if there is a map $g\colon y(x) \to \hat{y}(x')$ with $\colim(g) \simeq f$. If $\varepsilon g \simeq y(f)$, then $\colim(g) \simeq \colim(\varepsilon g) \simeq f$. Conversely, if $\colim(g) \simeq f$, then $\varepsilon g$ and $y(f)$ are maps $y(x) \to y(x')$ with the same image under $\colim$; since $\colim\colon \Map_{\Ind(C)}(y(x),y(x')) \to \Map_C(x,x')$ is inverse to the equivalence induced by the fully faithful functor $y$, we get $\varepsilon g \simeq y(f)$.
+		(1) Write $\varepsilon\colon \hat{y}(x') \to y(x')$, and recall that $\colim(\varepsilon)$ is the identity of $x'$. By the adjunction $\hat{y} \dashv \colim$, we have $\Hom_C(x',\colim(-)) \simeq \Hom_{\Ind(C)}(\hat{y}(x'),-)$, so by the Yoneda lemma, natural transformations $\theta\colon \Hom_C(x',\colim(-)) \to \Hom_{\Ind(C)}(y(x),-)$ correspond to maps $g\colon y(x) \to \hat{y}(x')$, via $\theta = g^*$. The composite of $g^*$ with the transformation $\Hom_{\Ind(C)}(y(x),-) \to \Hom_C(x,\colim(-))$ is precomposition with $\colim(g)\colon x \to x'$. Hence $f$ is compact if and only if there is a map $g\colon y(x) \to \hat{y}(x')$ with $\colim(g) \simeq f$. If $\varepsilon g \simeq y(f)$, then $\colim(g) \simeq \colim(\varepsilon g) \simeq f$. Conversely, if $\colim(g) \simeq f$, then $\varepsilon g$ and $y(f)$ are maps $y(x) \to y(x')$ with the same image under $\colim$; since $\colim\colon \Hom_{\Ind(C)}(y(x),y(x')) \to \Hom_C(x,x')$ is inverse to the equivalence induced by the fully faithful functor $y$, we get $\varepsilon g \simeq y(f)$.
 
 		(2) By (1), $\id_x$ is compact if and only if $\varepsilon\colon \hat{y}(x) \to y(x)$ admits a section $g$. In that case, $g\varepsilon\colon \hat{y}(x) \to \hat{y}(x)$ corresponds under the adjunction to $\colim(g)\colon x \to x$, which is the identity since $\colim(\varepsilon g) = \id_x$ and $\colim(\varepsilon) = \id_x$. Hence $g\varepsilon \simeq \id$, so $\varepsilon$ is an equivalence and $x$ is compact by \Cref{lem:Compact_Iff_Yhat_Is_Y}. The converse is clear.
 	\end{proof}
@@ -295,11 +295,11 @@
 	\begin{proof}
 		(1) $\implies$ (2): By \Cref{thm:Lurie_Dualizable_Characterization}, $\colim$ admits a left adjoint $\hat{y}$, hence preserves all limits.
 
-		(2) $\implies$ (3): Let $\kappa$ be such that $C$ is $\kappa$-compactly generated, let $j\colon C^{\kappa} \hookrightarrow C$ be the inclusion and $F = \Ind(j)\colon \Ind(C^{\kappa}) \hookrightarrow \Ind(C)$. The functor $F$ is fully faithful. Its right adjoint is restriction of presheaves along $j$: for $X \in \Ind(C)$, the presheaf $d \mapsto \Map_{\Ind(C)}(y(d),X)$ on $C^{\kappa}$ preserves finite limits, so belongs to $\Ind(C^{\kappa})$. Here we use the description of the Ind-completion of a category with finite colimits as finite-limit-preserving presheaves. This constructs $F^R$ without a presentability assumption on the large category $\Ind(C)$. Since representables are compact, this restriction functor preserves filtered colimits. We claim that
+		(2) $\implies$ (3): Let $\kappa$ be such that $C$ is $\kappa$-compactly generated, let $j\colon C^{\kappa} \hookrightarrow C$ be the inclusion and $F = \Ind(j)\colon \Ind(C^{\kappa}) \hookrightarrow \Ind(C)$. The functor $F$ is fully faithful. Its right adjoint is restriction of presheaves along $j$: for $X \in \Ind(C)$, the presheaf $d \mapsto \Hom_{\Ind(C)}(y(d),X)$ on $C^{\kappa}$ preserves finite limits, so belongs to $\Ind(C^{\kappa})$. Here we use the description of the Ind-completion of a category with finite colimits as finite-limit-preserving presheaves. This constructs $F^R$ without a presentability assumption on the large category $\Ind(C)$. Since representables are compact, this restriction functor preserves filtered colimits. We claim that
 		\[
 			\colim_C \simeq \colim_{\kappa} \circ F^R,
 		\]
-		where $\colim_{\kappa}\colon \Ind(C^{\kappa}) \to C$ denotes the colimit functor. Both sides preserve filtered colimits, so it suffices to compare them on objects $y(c)$ with $c \in C$, naturally in $c$. For $d \in C^{\kappa}$ we have $\Map(y(d),F^Ry(c)) \simeq \Map_C(d,c)$, so $F^Ry(c)$ is the ind-object $\quotcolim_{(d \to c) \in (C^{\kappa})_{/c}} d$; note that $(C^{\kappa})_{/c}$ is $\kappa$-filtered with colimit $c$, as $C \simeq \Ind_{\kappa}(C^{\kappa})$. Hence $\colim_{\kappa}F^Ry(c) \simeq c \simeq \colim_C y(c)$, naturally in $c$.
+		where $\colim_{\kappa}\colon \Ind(C^{\kappa}) \to C$ denotes the colimit functor. Both sides preserve filtered colimits, so it suffices to compare them on objects $y(c)$ with $c \in C$, naturally in $c$. For $d \in C^{\kappa}$ we have $\Hom(y(d),F^Ry(c)) \simeq \Hom_C(d,c)$, so $F^Ry(c)$ is the ind-object $\quotcolim_{(d \to c) \in (C^{\kappa})_{/c}} d$; note that $(C^{\kappa})_{/c}$ is $\kappa$-filtered with colimit $c$, as $C \simeq \Ind_{\kappa}(C^{\kappa})$. Hence $\colim_{\kappa}F^Ry(c) \simeq c \simeq \colim_C y(c)$, naturally in $c$.
 
 		Now let $(X_s)_{s \in S}$ be a family of objects of $\Ind(C^{\kappa})$. Since $F^R$ preserves products and $F^RF \simeq \id$, we have $\prod_s X_s \simeq F^R(\prod_s FX_s)$, and hence
 		\[
@@ -311,7 +311,7 @@
 
 		(4) $\implies$ (5): Let $\hat{y}\colon C \to \Ind(C^{\kappa})$ be the left adjoint of $\colim_{\kappa}$, and let $F$ be as in the proof of (2) $\implies$ (3). Since $\colim_C \circ F$ preserves filtered colimits and restricts to the inclusion on $C^{\kappa}$, we have $\colim_C \circ F \simeq \colim_{\kappa}$, and hence
 		\[
-			\Map_{\Ind(C^{\kappa})}(X,F^Ry(c)) \simeq \Map_{\Ind(C)}(FX,y(c)) \simeq \Map_C(\colim_C FX,c) \simeq \Map_C(\colim_{\kappa}X,c).
+			\Hom_{\Ind(C^{\kappa})}(X,F^Ry(c)) \simeq \Hom_{\Ind(C)}(FX,y(c)) \simeq \Hom_C(\colim_C FX,c) \simeq \Hom_C(\colim_{\kappa}X,c).
 		\]
 		So $\colim_{\kappa}$ admits the right adjoint $F^R \circ y$, which is fully faithful since $\colim_{\kappa}F^Ry(c) \simeq c$ as shown above. Hence $\hat{y}$ is fully faithful by \Cref{lem:Adjoint_Triples}. Its right adjoint $\colim_{\kappa}$ preserves colimits, so $\hat{y}$ is strongly continuous, and $\Ind(C^{\kappa})$ is compactly generated.
 
@@ -409,7 +409,7 @@
 		\[
 			x \simeq \colim_{Q \in \Sigma'} x_Q, \qquad x_Q := \colim_{q \in Q} d_q.
 		\]
-		For $Q \in \Sigma'$ we claim that $L(x_Q) \simeq \colim_{q \in Q} L(d_q)$ vanishes, so that $x_Q \in C$. Since $E$ is compactly generated and its compact objects are closed under shifts, it suffices to show that $\pi_0\Map_E(c,L(x_Q)) = 0$ for every compact object $c \in E$. As $c$ is compact and $Q$ is filtered, $\pi_0\Map_E(c,L(x_Q)) \cong \colim_{q \in Q} \pi_0\Map_E(c,L(d_q))$. An element of this colimit is represented by some $f\colon c \to L(d_q)$, and choosing $q' \geq q$ in $Q$ with $L(d_q) \to L(d_{q'})$ nullhomotopic shows that its image in $\pi_0\Map_E(c,L(d_{q'}))$ vanishes. Hence the colimit is zero. Moreover, $x_Q$ is a countable colimit of compact objects, hence $\omega_1$-compact in $D$ (\Cref{cor:Kappa_Small_Colimits_Of_Kappa_Compacts}), and hence in $C$. So every object of $C$ is an $\omega_1$-filtered colimit of $\omega_1$-compact objects.
+		For $Q \in \Sigma'$ we claim that $L(x_Q) \simeq \colim_{q \in Q} L(d_q)$ vanishes, so that $x_Q \in C$. Since $E$ is compactly generated and its compact objects are closed under shifts, it suffices to show that $\pi_0\Hom_E(c,L(x_Q)) = 0$ for every compact object $c \in E$. As $c$ is compact and $Q$ is filtered, $\pi_0\Hom_E(c,L(x_Q)) \cong \colim_{q \in Q} \pi_0\Hom_E(c,L(d_q))$. An element of this colimit is represented by some $f\colon c \to L(d_q)$, and choosing $q' \geq q$ in $Q$ with $L(d_q) \to L(d_{q'})$ nullhomotopic shows that its image in $\pi_0\Hom_E(c,L(d_{q'}))$ vanishes. Hence the colimit is zero. Moreover, $x_Q$ is a countable colimit of compact objects, hence $\omega_1$-compact in $D$ (\Cref{cor:Kappa_Small_Colimits_Of_Kappa_Compacts}), and hence in $C$. So every object of $C$ is an $\omega_1$-filtered colimit of $\omega_1$-compact objects.
 	\end{proof}
 
 	% Source: Clausen, Lecture 2 (18.07.2023)

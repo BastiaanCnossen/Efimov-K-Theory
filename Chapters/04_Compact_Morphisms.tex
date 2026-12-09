@@ -29,7 +29,7 @@
 		\]
 		admits a dashed arrow making the square commute. Here $\eta_Z$ is the unit of the adjunction $\colim \dashv y$ of \Cref{constr:Ind_Large}, and a map $y(x') \to y(\colim Z)$ is the same as a map $x' \to \colim Z$, since $y$ is fully faithful.
 
-		A compact morphism in the sense of \Cref{def:Compact_Morphism} is weakly compact: the factorization of $f^*$ through $\Map_{\Ind(C)}(y(x),-)$ provides, in particular, a lift of each point. In the terminology of \cite[Definition~2.2.4]{Krause_Nikolaus_Putzstuck_Sheaves}, compact morphisms in our sense are called \emph{strongly compact}.
+		A compact morphism in the sense of \Cref{def:Compact_Morphism} is weakly compact: the factorization of $f^*$ through $\Hom_{\Ind(C)}(y(x),-)$ provides, in particular, a lift of each point. In the terminology of \cite[Definition~2.2.4]{Krause_Nikolaus_Putzstuck_Sheaves}, compact morphisms in our sense are called \emph{strongly compact}.
 	\end{remark}
 
 	\begin{example}
@@ -130,7 +130,7 @@
 		\label[proposition]{prop:Compact_Morphisms_Stable}
 		Let $C$ be a stable category with filtered colimits (e.g.\ $C \in \PrL_{\st}$), and let $f\colon x \to x'$ be a morphism in $C$. Then $f$ is weakly compact if and only if for every $Z \in \Ind(C)$ with $\colim Z \simeq 0$, the map
 		\[
-			f^*\colon \pi_0\Map_{\Ind(C)}(y(x'),Z) \to \pi_0\Map_{\Ind(C)}(y(x),Z)
+			f^*\colon \pi_0\Hom_{\Ind(C)}(y(x'),Z) \to \pi_0\Hom_{\Ind(C)}(y(x),Z)
 		\]
 		is zero. Explicitly, this means: for every filtered diagram $(z_i)_{i \in I}$ with $\colim_i z_i \simeq 0$ and every map $g\colon x' \to z_i$, there is $i' \geq i$ such that the composite $x \xrightarrow{f} x' \xrightarrow{g} z_i \to z_{i'}$ is nullhomotopic.
 	\end{proposition}
@@ -146,7 +146,7 @@
 
 		Conversely, suppose the condition holds, and let $g\colon x' \to \colim_i z_i$. Put $Z = \quotcolim_i z_i$, let $\eta_Z\colon Z \to y(\colim Z)$ be the unit of $\colim \dashv y$, and let $W = \cofib(\eta_Z)$. Then $\colim W \simeq \cofib(\colim(\eta_Z)) \simeq 0$, since $\colim(\eta_Z)$ is an equivalence. In the exact sequence of abelian groups
 		\[
-			\pi_0\Map(y(x),Z) \xrightarrow{(\eta_Z)_*} \pi_0\Map(y(x),y(\colim Z)) \to \pi_0\Map(y(x),W),
+			\pi_0\Hom(y(x),Z) \xrightarrow{(\eta_Z)_*} \pi_0\Hom(y(x),y(\colim Z)) \to \pi_0\Hom(y(x),W),
 		\]
 		the class of $y(gf) = y(g)y(f)$ maps to the image under $f^*$ of the class of the composite $y(x') \xrightarrow{y(g)} y(\colim Z) \to W$, which vanishes by assumption. Hence $y(gf) \simeq \eta_Z\psi$ for some $\psi\colon y(x) \to Z$. Since $y(x)$ is compact, $\psi$ is represented by a map $\psi_0\colon x \to z_i$ for some $i$, and $\eta_Z\psi$ is then $y$ of the composite $x \xrightarrow{\psi_0} z_i \to \colim_i z_i$. As $y$ is fully faithful, $gf$ is homotopic to this composite.
 	\end{proof}
@@ -167,7 +167,7 @@
 	\end{corollary}
 	\prooffor{cor:Compact_Iff_Identity_Weakly_Compact}
 	\begin{proof}
-		Suppose that $\id_x$ is weakly compact. By \Cref{prop:Compact_Morphisms_Stable}, we have $\pi_0\Map_{\Ind(C)}(y(x),W) = 0$ for every $W \in \Ind(C)$ with $\colim W \simeq 0$. Applying this to all shifts of $W$, we get $\hom_{\Ind(C)}(y(x),W) \simeq 0$. For $Z = \quotcolim_i z_i$, applying this to the fiber $W$ of the unit $\eta_Z\colon Z \to y(\colim Z)$ shows that
+		Suppose that $\id_x$ is weakly compact. By \Cref{prop:Compact_Morphisms_Stable}, we have $\pi_0\Hom_{\Ind(C)}(y(x),W) = 0$ for every $W \in \Ind(C)$ with $\colim W \simeq 0$. Applying this to all shifts of $W$, we get $\hom_{\Ind(C)}(y(x),W) \simeq 0$. For $Z = \quotcolim_i z_i$, applying this to the fiber $W$ of the unit $\eta_Z\colon Z \to y(\colim Z)$ shows that
 		\begin{align*}
 			\colim_i \hom_C(x,z_i) &\simeq \hom_{\Ind(C)}(y(x),Z) \\
 			&\to \hom_{\Ind(C)}(y(x),y(\colim Z)) \simeq \hom_C(x,\colim_i z_i)
@@ -193,22 +193,22 @@
 	\begin{proof}
 		If $C$ is dualizable, then $C$ is generated under colimits by its $\omega_1$-compact objects, which are compactly exhaustible by \Cref{thm:Compactly_Assembled_Omega_1} together with \Cref{prop:Compact_Morphism_Characterizations}.
 
-		Conversely, assume that $C$ is generated under colimits by compactly exhaustible objects. By \Cref{thm:Lurie_Dualizable_Characterization}, it suffices to show that $\colim\colon \Ind(C) \to C$ admits a left adjoint, i.e.\ that for every $x \in C$ the functor $\Map_C(x,\colim(-))\colon \Ind(C) \to \An$ is corepresentable. The category $\Ind(C)$ is stable and admits small colimits (any small diagram lies in some $\Ind(C^{\lambda})$, and the inclusions $\Ind(C^{\lambda}) \subseteq \Ind(C^{\mu})$ are exact and preserve filtered colimits, see \Cref{constr:Ind_Large}). Hence the class of $x$ for which $\Map_C(x,\colim(-))$ is corepresentable is closed under small colimits: if $x \simeq \colim_a x_a$ and $\Map_C(x_a,\colim(-)) \simeq \Map_{\Ind(C)}(X_a,-)$ naturally, then
+		Conversely, assume that $C$ is generated under colimits by compactly exhaustible objects. By \Cref{thm:Lurie_Dualizable_Characterization}, it suffices to show that $\colim\colon \Ind(C) \to C$ admits a left adjoint, i.e.\ that for every $x \in C$ the functor $\Hom_C(x,\colim(-))\colon \Ind(C) \to \An$ is corepresentable. The category $\Ind(C)$ is stable and admits small colimits (any small diagram lies in some $\Ind(C^{\lambda})$, and the inclusions $\Ind(C^{\lambda}) \subseteq \Ind(C^{\mu})$ are exact and preserve filtered colimits, see \Cref{constr:Ind_Large}). Hence the class of $x$ for which $\Hom_C(x,\colim(-))$ is corepresentable is closed under small colimits: if $x \simeq \colim_a x_a$ and $\Hom_C(x_a,\colim(-)) \simeq \Hom_{\Ind(C)}(X_a,-)$ naturally, then
 		\begin{align*}
-			\Map_C(x,\colim(-)) &\simeq \lim_a \Map_C(x_a,\colim(-)) \\
-			&\simeq \lim_a \Map_{\Ind(C)}(X_a,-) \simeq \Map_{\Ind(C)}(\colim_a X_a,-).
+			\Hom_C(x,\colim(-)) &\simeq \lim_a \Hom_C(x_a,\colim(-)) \\
+			&\simeq \lim_a \Hom_{\Ind(C)}(X_a,-) \simeq \Hom_{\Ind(C)}(\colim_a X_a,-).
 		\end{align*}
 		So it suffices to treat a compactly exhaustible object $x \simeq \colim_n x_n$, with $x_n \to x_{n+1}$ weakly compact. Put $X := \colim_n y(x_n) \in \Ind(C)$, the colimit being taken in $\Ind(C)$. Then $\colim X \simeq \colim_n x_n \simeq x$, as $\colim$ is a left adjoint and $\colim \circ y \simeq \id$. We claim that the map
 		\[
-			\Map_{\Ind(C)}(X,Z) \to \Map_C(\colim X, \colim Z) \simeq \Map_C(x,\colim Z)
+			\Hom_{\Ind(C)}(X,Z) \to \Hom_C(\colim X, \colim Z) \simeq \Hom_C(x,\colim Z)
 		\]
-		induced by $\colim$ is an equivalence, naturally in $Z \in \Ind(C)$. Under the adjunction $\colim \dashv y$, it is identified with the map $(\eta_Z)_*\colon \Map(X,Z) \to \Map(X,y(\colim Z))$. Since everything is stable, it suffices to show that $\hom_{\Ind(C)}(X,W) \simeq 0$ for $W = \fib(\eta_Z)$, which satisfies $\colim W \simeq 0$ (as $\colim(\eta_Z)$ is an equivalence).
+		induced by $\colim$ is an equivalence, naturally in $Z \in \Ind(C)$. Under the adjunction $\colim \dashv y$, it is identified with the map $(\eta_Z)_*\colon \Hom(X,Z) \to \Hom(X,y(\colim Z))$. Since everything is stable, it suffices to show that $\hom_{\Ind(C)}(X,W) \simeq 0$ for $W = \fib(\eta_Z)$, which satisfies $\colim W \simeq 0$ (as $\colim(\eta_Z)$ is an equivalence).
 
 		Put $h_n := \hom_{\Ind(C)}(y(x_n),W)$. We have $\hom(X,W) \simeq \lim_n h_n$, so there are Milnor short exact sequences
 		\[
 			0 \to {\lim_n}^1 \pi_{m+1}h_n \to \pi_m\hom(X,W) \to \lim_n \pi_m h_n \to 0.
 		\]
-		Now $\pi_m h_n \simeq \pi_0\Map(y(x_n),\Omega^mW)$, and $\colim \Omega^mW \simeq 0$. Since $x_n \to x_{n+1}$ is weakly compact, \Cref{prop:Compact_Morphisms_Stable} shows that all transition maps in the tower $(\pi_m h_n)_n$ are zero, for every $m \in \Z$. A tower of abelian groups with zero transition maps has vanishing $\lim$ and $\lim^1$, so $\pi_m\hom(X,W) = 0$ for all $m$, as desired.
+		Now $\pi_m h_n \simeq \pi_0\Hom(y(x_n),\Omega^mW)$, and $\colim \Omega^mW \simeq 0$. Since $x_n \to x_{n+1}$ is weakly compact, \Cref{prop:Compact_Morphisms_Stable} shows that all transition maps in the tower $(\pi_m h_n)_n$ are zero, for every $m \in \Z$. A tower of abelian groups with zero transition maps has vanishing $\lim$ and $\lim^1$, so $\pi_m\hom(X,W) = 0$ for all $m$, as desired.
 	\end{proof}
 
 	% Source: written from the literature (Krause--Nikolaus--P\"utzst\"uck)
@@ -220,7 +220,7 @@
 	\section{A universal property of \texorpdfstring{$\hat{y}$}{y-hat}}
 	\label[section]{sec:Universal_Property_Yhat}
 
-	For an object $x$ of a compactly assembled category $C$, the functor $\Map_{\Ind(C)}(y(x),\hat{y}(-))$ is a ``filtered-colimit-preserving approximation'' of $\Map_C(x,-)$: if $x$ is compact, the two agree, and in general the former is the best approximation of the latter by a functor that preserves filtered colimits. To make this precise, for categories $C$ and $D$ with filtered colimits we write $\Fun^{\mathrm{filt}}(C,D) \subseteq \Fun(C,D)$ for the full subcategory of functors preserving filtered colimits.
+	For an object $x$ of a compactly assembled category $C$, the functor $\Hom_{\Ind(C)}(y(x),\hat{y}(-))$ is a ``filtered-colimit-preserving approximation'' of $\Hom_C(x,-)$: if $x$ is compact, the two agree, and in general the former is the best approximation of the latter by a functor that preserves filtered colimits. To make this precise, for categories $C$ and $D$ with filtered colimits we write $\Fun^{\mathrm{filt}}(C,D) \subseteq \Fun(C,D)$ for the full subcategory of functors preserving filtered colimits.
 
 	\begin{proposition}[{\cite[Proposition~2.4.8]{Krause_Nikolaus_Putzstuck_Sheaves}}]
 		\label[proposition]{prop:Filtered_Coreflection}
@@ -243,17 +243,17 @@
 		\label[corollary]{cor:Yhat_Universal_Property}
 		Let $C$ be compactly assembled and $x \in C$. Then the natural transformation
 		\[
-			\Map_{\Ind(C)}\big(y(x),\hat{y}(-)\big) \xrightarrow{(\varepsilon)_*} \Map_{\Ind(C)}\big(y(x),y(-)\big) \simeq \Map_C(x,-)
+			\Hom_{\Ind(C)}\big(y(x),\hat{y}(-)\big) \xrightarrow{(\varepsilon)_*} \Hom_{\Ind(C)}\big(y(x),y(-)\big) \simeq \Hom_C(x,-)
 		\]
-		exhibits $\Map_{\Ind(C)}(y(x),\hat{y}(-))$ as the terminal object of $\Fun^{\mathrm{filt}}(C,\An)_{/\Map_C(x,-)}$. If $C$ is moreover stable, the same holds for the mapping spectra $\hom_{\Ind(C)}(y(x),\hat{y}(-)) \to \hom_C(x,-)$ in $\Fun^{\mathrm{filt}}(C,\Sp)_{/\hom_C(x,-)}$.
+		exhibits $\Hom_{\Ind(C)}(y(x),\hat{y}(-))$ as the terminal object of $\Fun^{\mathrm{filt}}(C,\An)_{/\Hom_C(x,-)}$. If $C$ is moreover stable, the same holds for the mapping spectra $\hom_{\Ind(C)}(y(x),\hat{y}(-)) \to \hom_C(x,-)$ in $\Fun^{\mathrm{filt}}(C,\Sp)_{/\hom_C(x,-)}$.
 	\end{corollary}
 	\prooffor{cor:Yhat_Universal_Property}
 	\begin{proof}
-		For a right adjoint $R$ of a fully faithful inclusion $i$, the counit $iR(F) \to F$ is a terminal object of the slice over $F$, since $\Map(G,R(F)) \simeq \Map(iG,F)$. Apply this to \Cref{prop:Filtered_Coreflection} with $D = \An$ and $F = \Map_C(x,-)$. For $Z = \quotcolim_j z_j \in \Ind(C)$ we have
+		For a right adjoint $R$ of a fully faithful inclusion $i$, the counit $iR(F) \to F$ is a terminal object of the slice over $F$, since $\Hom(G,R(F)) \simeq \Hom(iG,F)$. Apply this to \Cref{prop:Filtered_Coreflection} with $D = \An$ and $F = \Hom_C(x,-)$. For $Z = \quotcolim_j z_j \in \Ind(C)$ we have
 		\[
-			\colim_{\An}\Ind(F)(Z) \simeq \colim_j \Map_C(x,z_j) \simeq \Map_{\Ind(C)}(y(x),Z),
+			\colim_{\An}\Ind(F)(Z) \simeq \colim_j \Hom_C(x,z_j) \simeq \Hom_{\Ind(C)}(y(x),Z),
 		\]
-		as $y(x)$ is compact in $\Ind(C)$. Hence the right adjoint sends $F$ to $\Map_{\Ind(C)}(y(x),\hat{y}(-))$. To identify the counit, write $\tilde{F} = \colim_{\An} \circ \Ind(F)$. By construction, the counit at $F$ is obtained by restricting the counit $\tilde{F}\hat{y}\colim \to \tilde{F}$ of the precomposition adjunction along $y$, and the latter is $\tilde{F}$ applied to the counit $\hat{y}\colim \to \id$ of $\hat{y} \dashv \colim$. At $y(c)$, this counit is the map $\hat{y}(c) \simeq \hat{y}(\colim y(c)) \to y(c)$, which is $\varepsilon_c$ by definition of $\varepsilon$. So the counit is $\tilde{F}(\varepsilon)$, i.e.\ the map induced by $\varepsilon$. The stable case is identical, with $D = \Sp$.
+		as $y(x)$ is compact in $\Ind(C)$. Hence the right adjoint sends $F$ to $\Hom_{\Ind(C)}(y(x),\hat{y}(-))$. To identify the counit, write $\tilde{F} = \colim_{\An} \circ \Ind(F)$. By construction, the counit at $F$ is obtained by restricting the counit $\tilde{F}\hat{y}\colim \to \tilde{F}$ of the precomposition adjunction along $y$, and the latter is $\tilde{F}$ applied to the counit $\hat{y}\colim \to \id$ of $\hat{y} \dashv \colim$. At $y(c)$, this counit is the map $\hat{y}(c) \simeq \hat{y}(\colim y(c)) \to y(c)$, which is $\varepsilon_c$ by definition of $\varepsilon$. So the counit is $\tilde{F}(\varepsilon)$, i.e.\ the map induced by $\varepsilon$. The stable case is identical, with $D = \Sp$.
 	\end{proof}
 
 	\section{The axiom (AB6)}
@@ -279,7 +279,7 @@
 	\begin{proof}
 		For sets, surjectivity follows by choosing, for each $s$, a stage $j_s$ representing the given element of $\colim_{J_s}F_s$. For injectivity, two representatives which agree in each colimit agree at a later stage in each coordinate. Choosing these stages gives equality in the colimit over $\prod_s J_s$. Here we use the axiom of choice.
 
-		For animae, we may replace each $J_s$ by a cofinal directed poset, by \Cref{thm:Filtered_Posets_Cofinal}. The product of these cofinal functors is cofinal. Indeed, if $u\colon P\to J$ is such a functor and $j\in J$, the comma category $P\times_J J_{j/}$ is filtered: any finite diagram in it has an underlying cone in $P$, and the finitely many compatibility data in the animae $\Map_J(j,u(p))$ can be extended at a later stage, since their filtered colimit is contractible by cofinality. Here we use that filtered colimits of animae commute with finite limits. Thus the comma categories for the product functor are products of nonempty filtered categories, which are again nonempty and filtered (using choice), and hence contractible. The set calculation proves that the comparison map induces a bijection on $\pi_0$, since $\pi_0$ commutes with products and filtered colimits of animae.
+		For animae, we may replace each $J_s$ by a cofinal directed poset, by \Cref{thm:Filtered_Posets_Cofinal}. The product of these cofinal functors is cofinal. Indeed, if $u\colon P\to J$ is such a functor and $j\in J$, the comma category $P\times_J J_{j/}$ is filtered: any finite diagram in it has an underlying cone in $P$, and the finitely many compatibility data in the animae $\Hom_J(j,u(p))$ can be extended at a later stage, since their filtered colimit is contractible by cofinality. Here we use that filtered colimits of animae commute with finite limits. Thus the comma categories for the product functor are products of nonempty filtered categories, which are again nonempty and filtered (using choice), and hence contractible. The set calculation proves that the comparison map induces a bijection on $\pi_0$, since $\pi_0$ commutes with products and filtered colimits of animae.
 
 		Fix a point in the source, represented by points $x_s \in F_s(j_s)$. Restrict to the cofinal product of the tails $J_{s,\geq j_s}$, so that all diagrams are pointed by the images of $x_s$. For $n \geq 1$, homotopy groups commute with products and filtered colimits of pointed animae. Applying the set calculation to these homotopy groups therefore gives
 		\[
@@ -320,9 +320,9 @@
 	\begin{proof}
 		We show that the right-hand side has the universal property of the product. Since every object of $\Ind(C)$ is a filtered colimit of representables, it suffices to test against $y(c)$, $c \in C$. As $y(c)$ is compact, and using (AB6) in $\An$, we get natural equivalences
 		\begin{align*}
-			\Map\Big(y(c),\quotcolim_{(j_s)_s} \prod_s x_{j_s}\Big) &\simeq \colim_{(j_s)_s} \prod_s \Map_C(c,x_{j_s}) \\
-			&\simeq \prod_s \colim_{j \in J_s} \Map_C(c,x_j) \\
-			&\simeq \prod_s \Map\Big(y(c),\quotcolim_{j \in J_s} x_j\Big). \qedhere
+			\Hom\Big(y(c),\quotcolim_{(j_s)_s} \prod_s x_{j_s}\Big) &\simeq \colim_{(j_s)_s} \prod_s \Hom_C(c,x_{j_s}) \\
+			&\simeq \prod_s \colim_{j \in J_s} \Hom_C(c,x_j) \\
+			&\simeq \prod_s \Hom\Big(y(c),\quotcolim_{j \in J_s} x_j\Big). \qedhere
 		\end{align*}
 	\end{proof}
 

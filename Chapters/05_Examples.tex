@@ -163,7 +163,7 @@
 		\[
 			\D((A,I)^a\text{-}\Mod) \simeq \D(A)/\D_{(A/I)\text{-}\Mod}(A).
 		\]
-		Indeed, the quotient functor $A\text{-}\Mod \to (A,I)^a\text{-}\Mod$ is exact and has a fully faithful right adjoint, and for such functors this identification is proved in \cite[Section~7.7]{Krause_Localization}; see also \cite[Example~2.26]{Efimov_Large_Categories}. It thus remains to identify the Verdier quotient $\D(A)/\D_{(A/I)\text{-}\Mod}(A)$ with $\ker(L)$. Consider the functor $q := I \otimes^{\bL}_A -\colon \D(A) \to \ker(L)$, which lands in $\ker(L)$ by \Cref{lem:Almost_Essential_Image}. For $K \in \ker(L)$ and $X \in \D(A)$, applying $\Map(K,-)$ to the cofiber sequence $I \otimes^{\bL}_A X \to X \to \res L(X)$ and using $\Map(K,\res L X) \simeq \Map(LK,LX) \simeq *$ shows that $\Map(K,qX) \iso \Map(K,X)$. So $q$ is right adjoint to the fully faithful inclusion $\ker(L) \hookrightarrow \D(A)$, and hence $q$ exhibits $\ker(L)$ as the localization of $\D(A)$ at the morphisms inverted by $q$ \cite[Proposition~5.2.7.12]{lurie2009HTT}. Since $q$ is exact, these are the morphisms whose cofiber lies in $\ker(q)$, which is $\D_{(A/I)\text{-}\Mod}(A)$ by \Cref{lem:Almost_Essential_Image}. Hence $\ker(L) \simeq \D(A)/\D_{(A/I)\text{-}\Mod}(A)$.
+		Indeed, the quotient functor $A\text{-}\Mod \to (A,I)^a\text{-}\Mod$ is exact and has a fully faithful right adjoint, and for such functors this identification is proved in \cite[Section~7.7]{Krause_Localization}; see also \cite[Example~2.26]{Efimov_Large_Categories}. It thus remains to identify the Verdier quotient $\D(A)/\D_{(A/I)\text{-}\Mod}(A)$ with $\ker(L)$. Consider the functor $q := I \otimes^{\bL}_A -\colon \D(A) \to \ker(L)$, which lands in $\ker(L)$ by \Cref{lem:Almost_Essential_Image}. For $K \in \ker(L)$ and $X \in \D(A)$, applying $\Hom(K,-)$ to the cofiber sequence $I \otimes^{\bL}_A X \to X \to \res L(X)$ and using $\Hom(K,\res L X) \simeq \Hom(LK,LX) \simeq *$ shows that $\Hom(K,qX) \iso \Hom(K,X)$. So $q$ is right adjoint to the fully faithful inclusion $\ker(L) \hookrightarrow \D(A)$, and hence $q$ exhibits $\ker(L)$ as the localization of $\D(A)$ at the morphisms inverted by $q$ \cite[Proposition~5.2.7.12]{lurie2009HTT}. Since $q$ is exact, these are the morphisms whose cofiber lies in $\ker(q)$, which is $\D_{(A/I)\text{-}\Mod}(A)$ by \Cref{lem:Almost_Essential_Image}. Hence $\ker(L) \simeq \D(A)/\D_{(A/I)\text{-}\Mod}(A)$.
 
 		By \Cref{prop:Kernel_Homological_Epi} and \Cref{lem:Almost_Restriction_FF}, $\ker(L)$ is dualizable and its inclusion into $\D(A)$ is strongly continuous; explicitly, its right adjoint is $X \mapsto I \otimes^{\bL}_A X$ by \Cref{lem:Almost_Essential_Image}. To see that $\ker(L)$ is also the kernel in $\Pr^{\dual}$, let $E$ be dualizable and $F\colon E \to \D(A)$ strongly continuous with $LF \simeq 0$. Then $F$ factors uniquely through a colimit-preserving functor $F'\colon E \to \ker(L)$, and $F'$ is strongly continuous since its right adjoint is the composite of the colimit-preserving functors $\ker(L) \hookrightarrow \D(A) \xrightarrow{F^R} E$.
 	\end{proof}
@@ -207,14 +207,14 @@
 		\label[lemma]{lem:Ind_Of_Poset}
 		The category $\Ind(P)$ is (equivalent to) a partially ordered set. Explicitly, every object of $\Ind(P)$ is of the form $\quotcolim_{s \in S} s$ for a directed subset $S \subseteq P$, and for directed subsets $S,T \subseteq P$ we have
 		\begin{align*}
-			\Map_{\Ind(P)}\Big(\quotcolim_{s \in S} s, \quotcolim_{t \in T} t\Big) &= \lim_{s \in S\catop}\colim_{t \in T}\Map_P(s,t) \\
+			\Hom_{\Ind(P)}\Big(\quotcolim_{s \in S} s, \quotcolim_{t \in T} t\Big) &= \lim_{s \in S\catop}\colim_{t \in T}\Hom_P(s,t) \\
 			&\simeq \begin{cases} * & \text{if for all } s \in S \text{ there is } t \in T \text{ with } s \leq t, \\ \emptyset & \text{otherwise.}\end{cases}
 		\end{align*}
 		Hence $\Ind(P)$ is equivalent to the poset of \emph{ideals} of $P$, i.e.\ non-empty, directed, downward closed subsets $J \subseteq P$, ordered by inclusion, via $S \mapsto {\downarrow}S := \{p \in P \mid p \leq s \text{ for some } s \in S\}$.
 	\end{lemma}
 	\prooffor{lem:Ind_Of_Poset}
 	\begin{proof}
-		By \Cref{thm:Filtered_Posets_Cofinal}, every object of $\Ind(P)$ is a colimit of representables indexed by a filtered poset $I$, i.e.\ of the form $\quotcolim_{i \in I} p_i$ for a functor $p\colon I \to P$. The image $S = p(I)$ is a directed subset, and the map $I \to S$ is cofinal by \Cref{lem:Cofinality_Posets} (for $s \in S$, the set $\{i \mid s \leq p_i\}$ is non-empty and upward closed in the filtered poset $I$, hence filtered). This proves the first claim. The formula for mapping spaces follows from \Cref{constr:Ind_Large}: each $\Map_P(s,t)$ is either empty or contractible, filtered colimits of such spaces are again empty or contractible (and contractible if and only if one of the terms is), and a limit of such spaces is contractible if and only if all terms are. In particular, all mapping spaces in $\Ind(P)$ are empty or contractible, so $\Ind(P)$ is a poset. Finally, the condition in the formula only depends on ${\downarrow}S$ and ${\downarrow}T$: it says precisely that ${\downarrow}S \subseteq {\downarrow}T$.
+		By \Cref{thm:Filtered_Posets_Cofinal}, every object of $\Ind(P)$ is a colimit of representables indexed by a filtered poset $I$, i.e.\ of the form $\quotcolim_{i \in I} p_i$ for a functor $p\colon I \to P$. The image $S = p(I)$ is a directed subset, and the map $I \to S$ is cofinal by \Cref{lem:Cofinality_Posets} (for $s \in S$, the set $\{i \mid s \leq p_i\}$ is non-empty and upward closed in the filtered poset $I$, hence filtered). This proves the first claim. The formula for mapping spaces follows from \Cref{constr:Ind_Large}: each $\Hom_P(s,t)$ is either empty or contractible, filtered colimits of such spaces are again empty or contractible (and contractible if and only if one of the terms is), and a limit of such spaces is contractible if and only if all terms are. In particular, all mapping spaces in $\Ind(P)$ are empty or contractible, so $\Ind(P)$ is a poset. Finally, the condition in the formula only depends on ${\downarrow}S$ and ${\downarrow}T$: it says precisely that ${\downarrow}S \subseteq {\downarrow}T$.
 	\end{proof}
 
 	Suppose now that $P$ admits directed suprema. Then the colimit functor $\colim\colon \Ind(P) \to P$ sends a directed subset $S$ to $\sup S$, and the Yoneda embedding sends $b$ to ${\downarrow}b$.
@@ -253,7 +253,7 @@
 		\begin{enumerate}
 			\item If $a \ll b$, then $a \leq b$: apply the definition to $T = \{b\}$.
 			\item If $a' \leq a \ll b \leq b'$, then $a' \ll b'$.
-			\item An element $b$ is compact in $P$ (i.e.\ $\Map_P(b,-)$ preserves filtered colimits) if and only if $b \ll b$.
+			\item An element $b$ is compact in $P$ (i.e.\ $\Hom_P(b,-)$ preserves filtered colimits) if and only if $b \ll b$.
 			\item If $P$ is continuous, then $\hat{y}(b) \subseteq P_{\ll b}$ for every $b$. Indeed, let $s \in \hat{y}(b)$ and let $T$ be directed with $b \leq \sup T$. By \eqref{eq:Yhat_Poset}, there exists $t \in T$ with $s \leq t$, so $s \ll b$.
 		\end{enumerate}
 	\end{remark}
@@ -319,22 +319,22 @@
 		\[
 			\begin{tikzcd}
 				C \oplus_F D \rar \dar & \operatorname{Ar}(C) \dar["\mathrm{ev}_1"] \\
-				D \rar["F"'] & C
+				D \rar["\Sigma F"'] & C
 			\end{tikzcd}
 		\]
-		Thus an object of $C\oplus_F D$ is a triple $(x,y,u)$ with $x\in C$, $y\in D$, and $u\colon x\to F(y)$. The two maps out of the pullback remember the arrow $u$ and the object $y$. The same comma category occurs in the construction of a recollement in \href{https://animarium.org/tag/026K/}{[Topos, Construction~5.48]}. This is a presentable stable category \cite[Proposition~1.2]{Efimov_Large_Categories}; colimits are computed on $x$ and $y$, using the natural maps $\colim F(y_j) \to F(\colim y_j)$.
+		Thus an object of $C\oplus_F D$ is a triple $(x,y,u)$ with $x\in C$, $y\in D$, and $u\colon x\to \Sigma F(y)$. The two maps out of the pullback remember the arrow $u$ and the object $y$. A comma category of this kind also occurs in the construction of a recollement in \href{https://animarium.org/tag/026K/}{[Topos, Construction~5.48]}. This is a presentable stable category \cite[Proposition~1.2]{Efimov_Large_Categories}; colimits are computed on $x$ and $y$, using the natural maps $\colim \Sigma F(y_j) \to \Sigma F(\colim y_j)$.
 
 		The fully faithful colimit-preserving functors
 		\[
 			i_C(c) = (c,0,0), \qquad i_D(d) = (0,d,0)
 		\]
-		have right adjoints $i_C^R(x,y,u) = \fib(u)$ and $i_D^R(x,y,u) = y$. Moreover, $i_C^L(x,y,u) = x$ is left adjoint to $i_C$, and every object fits into a cofiber sequence
+		have right adjoints $i_C^R(x,y,u) = \fib(u)$ and $i_D^R(x,y,u) = y$. In particular $i_C^Ri_D \simeq F$. Moreover, $i_C^L(x,y,u) = x$ is left adjoint to $i_C$, and every object fits into a cofiber sequence
 		\[
 			i_D(y) \to (x,y,u) \to i_C(x).
 		\]
 		We have $\hom_{C\oplus_F D}(i_D(d),i_C(c)) \simeq 0$. The functor $i_D$ is always strongly continuous, since its right adjoint $(x,y,u) \mapsto y$ preserves colimits.
 
-		In \cite[Definition~1.1]{Efimov_Large_Categories}, the inclusion of $C$ is instead defined as $c \mapsto (c[-1],0,0)$. Its right adjoint is then $(x,y,u) \mapsto \cofib(u)$, and its composite with $i_D$ is $F$ itself, while in our convention $i_C^Ri_D \simeq \Omega F$. This shift plays no role in what follows.
+		In \cite[Definition~1.1]{Efimov_Large_Categories}, the gluing is instead defined using arrows $x' \to F(y)$, and the inclusion of $C$ is $c \mapsto (c[-1],0,0)$. The functor $(x,y,u) \mapsto (\Omega x, y, \Omega u)$ identifies the two constructions, compatibly with the inclusions of $C$ and $D$; in both conventions $i_C^Ri_D \simeq F$. We place the shift in the arrow $u$, so that the inclusions involve no shift.
 	\end{construction}
 
 	% Source: Talk 6 (Jacopo Mazzei, 17.11.2026); Efimov, Proposition 2.77
@@ -349,27 +349,27 @@
 	\end{proposition}
 	\prooffor{prop:Gluing_Dualizable}
 	\begin{proof}
-		(2) $\implies$ (1): If $i_C$ is strongly continuous, then $i_C^R$ preserves colimits, and hence so does $i_C^Ri_D \simeq \Omega F$. So $F$ preserves colimits. This does not use the dualizability of $E$.
+		(2) $\implies$ (1): If $i_C$ is strongly continuous, then $i_C^R$ preserves colimits, and hence so does $i_C^Ri_D \simeq F$. This does not use the dualizability of $E$.
 
-		(1) $\implies$ (2): If $F$ preserves colimits, then $i_C^R(x,y,u) = \fib(u\colon x \to F(y))$ preserves colimits, so $i_C$ is strongly continuous. The functor $i_D$ is always strongly continuous. The functors $i_C$ and $i_D$ are fully faithful, we have $\hom_E(i_D(d),i_C(c)) \simeq 0$, and every object of $E$ is an extension of an object of $i_C(C)$ by one of $i_D(D)$. So we obtain a semiorthogonal decomposition $E = \lra{C,D}$ in the sense of \Cref{def:Semiorthogonal_Decomposition}, and $E$ is dualizable by \Cref{prop:SOD_Dualizable}.
+		(1) $\implies$ (2): If $F$ preserves colimits, then $i_C^R(x,y,u) = \fib(u\colon x \to \Sigma F(y))$ preserves colimits, so $i_C$ is strongly continuous. The functor $i_D$ is always strongly continuous. The functors $i_C$ and $i_D$ are fully faithful, we have $\hom_E(i_D(d),i_C(c)) \simeq 0$, and every object of $E$ is an extension of an object of $i_C(C)$ by one of $i_D(D)$. So we obtain a semiorthogonal decomposition $E = \lra{C,D}$ in the sense of \Cref{def:Semiorthogonal_Decomposition}, and $E$ is dualizable by \Cref{prop:SOD_Dualizable}.
 	\end{proof}
 
 	The strong continuity condition in \Cref{prop:Gluing_Dualizable} is essential: a general strongly continuous localization sequence with dualizable outer terms need not have dualizable middle term (\Cref{ex:Extension_Not_Dualizable}).
 
-	% Source: Mathew, Lecture 5 (MPIM Bonn, 11.09.2024); proof drafted with generative AI (Claude)
-	Conversely, every semiorthogonal decomposition arises from a gluing \cite[Propositions~2.2.11(1a) and~2.3.3(a)]{DKSS_Spherical}.
+	% Source: Mathew, Lecture 5 (MPIM Bonn, 11.09.2024); Talk 8 (Marc Hoyois, 01.12.2026); proof drafted with generative AI (Claude)
+	Conversely, every recollement, and in particular every semiorthogonal decomposition, arises from a gluing; cf.\ \cite[Propositions~2.2.11(1a) and~2.3.3(a)]{DKSS_Spherical}.
 
 	\begin{proposition}
 		\label[proposition]{prop:SOD_As_Gluing}
-		Let $E = \lra{i_C(C),i_D(D)}$ be a semiorthogonal decomposition of a presentable stable category in the sense of \Cref{def:Semiorthogonal_Decomposition}, and put $F := \Sigma i_C^Ri_D\colon D \to C$, which preserves colimits. Then there is an equivalence $E \simeq C \oplus_F D$ under which $i_C$ and $i_D$ correspond to the inclusions of \Cref{constr:Semiorthogonal_Gluing}. In particular, if $C$ and $D$ are dualizable, then $E$ is the dualizable gluing of \Cref{prop:Gluing_Dualizable}.
+		Let $E = \lra{C,D}$ be a recollement (\Cref{def:Recollement}) with inclusions $i_C$ and $i_D$, and put $F := i_C^Ri_D\colon D \to C$, an accessible exact functor. Then there is an equivalence $E \simeq C \oplus_F D$ under which $i_C$ and $i_D$ correspond to the inclusions of \Cref{constr:Semiorthogonal_Gluing}. The functor $F$ preserves colimits if and only if $E = \lra{C,D}$ is a semiorthogonal decomposition (\Cref{lem:Recollement_Strong_Continuity}); in this case, if $C$ and $D$ are dualizable, then $E$ is the dualizable gluing of \Cref{prop:Gluing_Dualizable}.
 	\end{proposition}
 	\prooffor{prop:SOD_As_Gluing}
 	\begin{proof}[Proof sketch]
-		By \Cref{prop:SOD_Characterization}, the projections $\pi_C := i_C^L$ and $\pi_D := i_D^R$ are strongly continuous, and there is a natural cofiber sequence $i_D\pi_D \to \id_E \to i_C\pi_C$. Its boundary map is a natural transformation $i_C\pi_C \to \Sigma i_D\pi_D$, which by the adjunction $i_C \dashv i_C^R$ corresponds to a natural transformation $u\colon \pi_C \to F\pi_D$. By the definition of $C \oplus_F D$ as a pullback, the pair $(u,\pi_D)$ defines a colimit-preserving functor
+		By \Cref{prop:Two_Term_SOD}(2), which holds for recollements, and \Cref{lem:Recollement_Strong_Continuity}, the projections $\pi_C := i_C^L$ and $\pi_D := i_D^R$ preserve colimits, and there is a natural cofiber sequence $i_D\pi_D \to \id_E \to i_C\pi_C$. Its boundary map is a natural transformation $i_C\pi_C \to \Sigma i_D\pi_D$, which by the adjunction $i_C \dashv i_C^R$ corresponds to a natural transformation $u\colon \pi_C \to \Sigma F\pi_D$. By the definition of $C \oplus_F D$ as a pullback, the pair $(u,\pi_D)$ defines an exact functor
 		\[
 			\Phi\colon E \to C \oplus_F D, \qquad e \mapsto (\pi_Ce,\pi_De,u_e).
 		\]
-		Since $\pi_Ci_C \simeq \id$, $\pi_Di_C \simeq 0$, $\pi_Ci_D \simeq 0$ and $\pi_Di_D \simeq \id$, we have $\Phi i_C(c) \simeq (c,0,0)$ and $\Phi i_D(d) \simeq (0,d,0)$. The functor $\Phi$ induces equivalences on mapping spectra between objects of $i_C(C) \cup i_D(D)$: both sides give $\hom(c,c')$, $\hom(d,d')$ and $0$ for maps from the image of $D$ to the image of $C$, while for maps from the image of $C$ to the image of $D$ both sides are identified with $\hom_C(c,\Omega Fd) \simeq \hom_E(i_Cc,i_Dd)$, and a direct check shows that $\Phi$ induces this identification. Since every object on either side is an extension of an object of the image of $C$ by one of the image of $D$, and $\Phi$ is exact, it follows that $\Phi$ is fully faithful and essentially surjective.
+		Since $\pi_Ci_C \simeq \id$, $\pi_Di_C \simeq 0$, $\pi_Ci_D \simeq 0$ and $\pi_Di_D \simeq \id$, we have $\Phi i_C(c) \simeq (c,0,0)$ and $\Phi i_D(d) \simeq (0,d,0)$. The functor $\Phi$ induces equivalences on mapping spectra between objects of $i_C(C) \cup i_D(D)$: both sides give $\hom(c,c')$, $\hom(d,d')$ and $0$ for maps from the image of $D$ to the image of $C$, while for maps from the image of $C$ to the image of $D$ both sides are identified with $\hom_C(c,Fd) \simeq \hom_E(i_Cc,i_Dd)$, and a direct check shows that $\Phi$ induces this identification. Since every object on either side is an extension of an object of the image of $C$ by one of the image of $D$, and $\Phi$ is exact, it follows that $\Phi$ is fully faithful and essentially surjective.
 	\end{proof}
 
 	% Source: Talk 6 (Jacopo Mazzei, 17.11.2026); Efimov, Proposition 2.78; proof completed with generative AI (Claude)
@@ -395,13 +395,13 @@
 
 		(1) If $G$ is strongly continuous, then so are $\pi_1G$ and $\pi_2G$. Conversely, if $\pi_1G$ and $\pi_2G$ are strongly continuous, then so are $i_1\pi_1G$ and $i_2\pi_2G$, and hence so is $G$, by the cofiber sequence $i_2\pi_2G \to G \to i_1\pi_1G$ and the stability of $\Fun^{\mathrm{LL}}(T,E)$. Let $j_1 := i_1 \circ -$ and $j_2 := i_2 \circ -$. The pointwise adjunctions $\pi_1 \dashv i_1$ and $i_2 \dashv \pi_2$ show that $\pi_1 \circ -$ is left adjoint to $j_1$ and that $\pi_2 \circ -$ is right adjoint to $j_2$. Hence $j_1$ and $j_2$ are fully faithful, since $\pi_1i_1 \simeq \id$ and $\pi_2i_2 \simeq \id$, and
 		\[
-			\Map(j_2(H'),j_1(H)) \simeq \Map(\pi_1i_2H',H) \simeq *
+			\Hom(j_2(H'),j_1(H)) \simeq \Hom(\pi_1i_2H',H) \simeq *
 		\]
 		for $H \in \Fun^{\mathrm{LL}}(T,C)$ and $H' \in \Fun^{\mathrm{LL}}(T,D)$. Finally, every $G$ is an extension $i_2\pi_2G \to G \to i_1\pi_1G$ of an object in the image of $j_1$ by one in the image of $j_2$.
 
 		(2) The criterion for strong continuity follows from \Cref{lem:Automatic_Strong_Continuity}, applied to the functors $i_1$ and $i_2$, whose essential images generate $E$; the converse holds since $i_1$ and $i_2$ are strongly continuous. Let $j_1' := - \circ \pi_1$ and $j_2' := - \circ \pi_2$. For an adjunction $L \dashv R$, precomposition with $R$ is left adjoint to precomposition with $L$. Hence $j_1'$ has the left adjoint $- \circ i_1$, and $j_2'$ has the right adjoint $- \circ i_2$. Again $j_1'$ and $j_2'$ are fully faithful, as $\pi_1i_1 \simeq \id$ and $\pi_2i_2 \simeq \id$. Moreover,
 		\[
-			\Map(j_2'(H'),j_1'(H)) \simeq \Map(H',H\pi_1i_2) \simeq *
+			\Hom(j_2'(H'),j_1'(H)) \simeq \Hom(H',H\pi_1i_2) \simeq *
 		\]
 		for $H \in \Fun^{\mathrm{LL}}(C,T)$ and $H' \in \Fun^{\mathrm{LL}}(D,T)$. Finally, precomposing $G$ with the cofiber sequence $i_2\pi_2 \to \id_E \to i_1\pi_1$ gives a cofiber sequence $j_2'(Gi_2) \to G \to j_1'(Gi_1)$.
 	\end{proof}

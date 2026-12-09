@@ -189,7 +189,7 @@
 		for $\kappa = \omega_1$. When $F$ is K-theory, $K^{\cont}(C)$ is called the \emph{continuous K-theory} of $C$.
 	\end{definition}
 
-	For many localizing invariants, such as K-theory, the category $C^{\omega_1}$ is invisible: it admits countable coproducts, so by an Eilenberg swindle we have $K(C^{\omega_1}) = 0$, and hence
+	For every localizing invariant, the category $C^{\omega_1}$ is invisible: it admits countable coproducts, so by an Eilenberg swindle (\Cref{lem:Eilenberg_Swindle}) we have $F(C^{\omega_1}) = 0$. For K-theory this gives
 	\[
 		K^{\cont}(C) \simeq \Omega K(\Calk^{\cont}_{\omega_1}(C)).
 	\]
@@ -205,7 +205,7 @@
 		between the categories of accessible localizing invariants commuting with $\lambda$-filtered colimits, with inverse given by $F \mapsto F^{\cont}$.
 	\end{theorem}
 
-	Every accessible functor commutes with $\lambda$-filtered colimits for some $\lambda$, so the theorem applies to every accessible localizing invariant, for instance K-theory. Taking $\lambda = \omega$, we see that $F$ commutes with filtered colimits if and only if $F^{\cont}$ does. Here, on the left-hand side, a localizing invariant is a functor $\Pr^{\dual} \to \Sp$ that sends short exact sequences of dualizable categories, i.e.\ localization sequences in $\PrLst$ whose functors are strongly continuous, to fiber sequences. The key input in the proof is that the construction $C \mapsto \Calk^{\cont}_{\omega_1}(C)$ sends short exact sequences of dualizable categories to short exact sequences of small categories. In particular, $K^{\cont}$ is the \emph{unique} localizing invariant of dualizable categories extending K-theory, which makes the definition independent of all choices involved. A treatment of this theorem is planned for \Cref{chap:Localizing_Invariants_Dualizable}; for now we use the cited external result.
+	Every accessible functor commutes with $\lambda$-filtered colimits for some $\lambda$, so the theorem applies to every accessible localizing invariant, for instance K-theory. Taking $\lambda = \omega$, we see that $F$ commutes with filtered colimits if and only if $F^{\cont}$ does. Here, on the left-hand side, a localizing invariant is a functor $\Pr^{\dual} \to \Sp$ that sends short exact sequences of dualizable categories, i.e.\ localization sequences in $\PrLst$ whose functors are strongly continuous, to fiber sequences. The key input in the proof is that the construction $C \mapsto \Calk^{\cont}_{\omega_1}(C)$ sends short exact sequences of dualizable categories to short exact sequences of small categories. In particular, $K^{\cont}$ is the \emph{unique} localizing invariant of dualizable categories extending K-theory, which makes the definition independent of all choices involved. We prove this theorem in \Cref{chap:Localizing_Invariants_Dualizable} (\Cref{thm:Continuous_Extension_Equivalence,rem:Continuous_Extension_Accessible}), where we also show that $F^{\cont}$ is the right Kan extension of $F$ along $\Ind$ (\Cref{thm:Continuous_Extension_Right_Kan}).
 
 	\begin{example}
 		\label[example]{ex:THH_Categorical_Trace}
@@ -310,6 +310,6 @@
 		\item \Cref{chap:Rigidity_And_Nuclear_Objects} develops rigidity, trace-class morphisms and nuclear categories, including the solid and liquid examples.
 		\item \Cref{chap:Calkin_Limits_Colimits} uses continuous Calkin categories to compute limits in $\Pr^{\dual}$ and studies colimits, exactness of products, and (AB6).
 	\end{enumerate}
-	The remaining chapters are planned: \Cref{chap:Localizing_Invariants_Dualizable} will construct continuous invariants; \Cref{chap:Sheaves} will treat sheaf applications; and \Cref{chap:Flatness,chap:Aleph_1_Presentability} will develop the further structural results. Statements quoted above from these subjects currently rely on the cited literature.
+	\Cref{chap:Flatness} proves that a presentable stable category is dualizable if and only if it is flat. \Cref{chap:Localizing_Invariants_Dualizable} proves Efimov's extension theorem for localizing invariants, excision, descent along fully faithful functors, and the description of $F^{\cont}$ as a right Kan extension. The planned chapters on sheaf applications and $\aleph_1$-presentability are \Cref{chap:Sheaves,chap:Aleph_1_Presentability}. Statements quoted above from these two subjects rely on the cited literature.
 
 	\Cref{app:Categorical_Background} is a reference appendix. For a first reading, the main prerequisites are the universal property of Ind, the adjoint functor theorem, and the tensor product of presentable categories. The countable-indexing and mates arguments can be consulted when they are used.

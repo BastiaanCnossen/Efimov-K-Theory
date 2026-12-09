@@ -1,7 +1,7 @@
 # Efimov K-theory web edition
 
-The local web edition converts the preface, the written material in Chapters
-1–7, and Appendix A. Chapters 8–11 currently contain headings only: they remain visible
+The local web edition converts the preface, Chapters 1–8 and 10, and
+Appendices A–C. Chapters 9 and 11 currently contain headings only and remain visible
 in the outline as material in preparation, without empty reading pages.
 The work ID is `efimov-k-theory`. The Animarium draft is prepared at
 `/efimov-k-theory/`, with a single sibling PDF at `/efimov-k-theory.pdf`.
@@ -57,7 +57,8 @@ when the mathematical sources have not changed since their compilation.
 3. Every proof environment has `\prooffor{result-label}` immediately before it.
    The optional argument identifies a variant, for example
    `\prooffor{thm:Compactly_Assembled_Omega_1}[kernel-proof]`. A result's entry
-   includes all its proof variants. The no-op definition in
+   includes all its proof variants, even when a proof is in another chapter.
+   The no-op definition in
    `proof-ownership.tex` keeps this metadata invisible in the PDF.
 4. Previously unlabelled results receive typed labels when they are converted.
    These annotations leave mathematical prose unchanged. No `proofdetail`
@@ -69,6 +70,14 @@ when the mathematical sources have not changed since their compilation.
 
 The generated `_meta/source-build.json` records source hashes for each build,
 so the converted edition can be checked against the current manuscript.
+
+Numbered subsections can also have reading pages: register them in `sections` with
+a fifth tuple field `"subsection"` (after the display title). Their existing IDs and
+URLs remain stable when a section becomes a subsection.
+
+Removed section pages can be kept as `aliases` in `book.json`, with their old
+path and fragments pointing to a current labelled reading context. These pages
+are omitted from the section outline.
 
 When a new result or section is added, the strict registry check asks for an
 explicit ID and description. When a planned chapter acquires content, register
@@ -86,8 +95,8 @@ the pinned MathJax runtime. These are build-time dependencies; the generated
 bundle is self-contained. The other editions retain their own source adapters.
 
 The work-specific adapter prepares a complete chapter per TeX4ht conversion,
-then splits its HTML into chapter, section and result pages. The appendix is
-converted in appendix mode, with its A-prefixed counters. Authored chapter
+then splits its HTML into chapter, section and result pages. The appendices are
+converted in appendix mode with the letter from the full PDF's AUX file. Authored chapter
 introductions remain on chapter pages. The manuscript's MathJax-safe
 `preamble.sty` supplies mathematical macros; there is no second handwritten
 copy of the macro list in the converter.

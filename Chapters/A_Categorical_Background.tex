@@ -17,7 +17,7 @@
 
 	\begin{definition}
 		\label[definition]{def:Kappa_Compact}
-		Let $C$ be a category which admits $\kappa$-filtered colimits. An object $x \in C$ is called \emph{$\kappa$-compact} if the functor $\Map_C(x,-)\colon C \to \An$ preserves $\kappa$-filtered colimits. We write $C^{\kappa} \subseteq C$ for the full subcategory of $\kappa$-compact objects, and say \emph{compact} for $\omega$-compact.
+		Let $C$ be a category which admits $\kappa$-filtered colimits. An object $x \in C$ is called \emph{$\kappa$-compact} if the functor $\Hom_C(x,-)\colon C \to \An$ preserves $\kappa$-filtered colimits. We write $C^{\kappa} \subseteq C$ for the full subcategory of $\kappa$-compact objects, and say \emph{compact} for $\omega$-compact.
 	\end{definition}
 
 	We will freely use the following fundamental fact.
@@ -36,14 +36,14 @@
 		\begin{enumerate}
 			\item If $\kappa \leq \lambda$, then every $\kappa$-compact object of $C$ is $\lambda$-compact.
 			\item If $C$ admits $\kappa$-small colimits, then $C^{\kappa} \subseteq C$ is closed under $\kappa$-small colimits.
-			\item Let $x \in C$ and let $u\colon \Map_C(x,-) \to \Map_C(x',-)$ exhibit $\Map_C(x,-)$ as a retract of $\Map_C(x',-)$ in $\Fun(C,\An)$. If $x'$ is $\kappa$-compact, then so is $x$. In particular, $C^{\kappa}$ is closed under retracts.
+			\item Let $x \in C$ and let $u\colon \Hom_C(x,-) \to \Hom_C(x',-)$ exhibit $\Hom_C(x,-)$ as a retract of $\Hom_C(x',-)$ in $\Fun(C,\An)$. If $x'$ is $\kappa$-compact, then so is $x$. In particular, $C^{\kappa}$ is closed under retracts.
 		\end{enumerate}
 	\end{corollary}
 	\prooffor{cor:Kappa_Small_Colimits_Of_Kappa_Compacts}
 	\begin{proof}
 		(1) A $\lambda$-filtered category is $\kappa$-filtered.
 
-		(2) If $x = \colim_{k \in K} x_k$ with $K$ $\kappa$-small and each $x_k$ $\kappa$-compact, then $\Map_C(x,-) = \lim_{k \in K\catop} \Map_C(x_k,-)$ is a $\kappa$-small limit of functors preserving $\kappa$-filtered colimits, hence preserves $\kappa$-filtered colimits by \Cref{thm:Filtered_Colimits_Commute_With_Small_Limits}.
+		(2) If $x = \colim_{k \in K} x_k$ with $K$ $\kappa$-small and each $x_k$ $\kappa$-compact, then $\Hom_C(x,-) = \lim_{k \in K\catop} \Hom_C(x_k,-)$ is a $\kappa$-small limit of functors preserving $\kappa$-filtered colimits, hence preserves $\kappa$-filtered colimits by \Cref{thm:Filtered_Colimits_Commute_With_Small_Limits}.
 
 		(3) A retract of a functor preserving $\kappa$-filtered colimits again preserves them, since a retract of an equivalence in $\An$ (namely the comparison map from the colimit) is an equivalence.
 	\end{proof}
@@ -143,15 +143,15 @@
 	\end{lemma}
 	\prooffor{lem:Strictification_Sequential_Maps}
 	\begin{proof}
-		Denote by $\alpha_n\colon a_n \to a_{n+1}$ and $\beta_{m,m'}\colon b_m \to b_{m'}$ the transition maps, and by $\iota_m\colon b_m \to Z$ the canonical maps. Since $\Map(Y,Z) \simeq \lim_n \Map(a_n,Z)$, the map $g$ amounts to maps $g_n\colon a_n \to Z$ together with paths $\gamma_n\colon g_{n+1}\alpha_n \simeq g_n$ in $\Map(a_n,Z)$. Since $a_n$ is compact in $\Ind(C)$, we have $\Map(a_n,Z) \simeq \colim_m \Map(a_n,b_m)$. By \Cref{thm:Filtered_Colimits_Commute_With_Small_Limits}, path spaces in this filtered colimit are computed as filtered colimits of path spaces; in particular every point and every path in $\Map(a_n,Z)$ between images of points of $\Map(a_n,b_m)$ lifts, up to homotopy, to some stage $m' \geq m$.
+		Denote by $\alpha_n\colon a_n \to a_{n+1}$ and $\beta_{m,m'}\colon b_m \to b_{m'}$ the transition maps, and by $\iota_m\colon b_m \to Z$ the canonical maps. Since $\Hom(Y,Z) \simeq \lim_n \Hom(a_n,Z)$, the map $g$ amounts to maps $g_n\colon a_n \to Z$ together with paths $\gamma_n\colon g_{n+1}\alpha_n \simeq g_n$ in $\Hom(a_n,Z)$. Since $a_n$ is compact in $\Ind(C)$, we have $\Hom(a_n,Z) \simeq \colim_m \Hom(a_n,b_m)$. By \Cref{thm:Filtered_Colimits_Commute_With_Small_Limits}, path spaces in this filtered colimit are computed as filtered colimits of path spaces; in particular every point and every path in $\Hom(a_n,Z)$ between images of points of $\Hom(a_n,b_m)$ lifts, up to homotopy, to some stage $m' \geq m$.
 
-		By \Cref{rem:Sequential_Diagrams}, the data of $f$ and $\eta$ amount to maps $\eta_n\colon a_n \to b_{f(n)}$ and homotopies $\theta_n\colon \eta_{n+1}\alpha_n \simeq \beta_{f(n),f(n+1)}\eta_n$. The induced map $\colim \eta$ corresponds to the point $(\iota_{f(n)}\eta_n)_n$ of $\lim_n \Map(a_n,Z)$, with the paths $\iota_{f(n+1)}\eta_{n+1}\alpha_n \simeq \iota_{f(n+1)}\beta_{f(n),f(n+1)}\eta_n \simeq \iota_{f(n)}\eta_n$ induced by $\theta_n$. To exhibit a homotopy $\colim\eta \simeq g$, it therefore suffices to choose paths $\sigma_n\colon \iota_{f(n)}\eta_n \simeq g_n$ in $\Map(a_n,Z)$ such that for each $n$ the two resulting paths from $\iota_{f(n+1)}\eta_{n+1}\alpha_n$ to $g_n$, namely $\sigma_n \circ \iota\theta_n$ and $\gamma_n \circ \sigma_{n+1}\alpha_n$, are homotopic.
+		By \Cref{rem:Sequential_Diagrams}, the data of $f$ and $\eta$ amount to maps $\eta_n\colon a_n \to b_{f(n)}$ and homotopies $\theta_n\colon \eta_{n+1}\alpha_n \simeq \beta_{f(n),f(n+1)}\eta_n$. The induced map $\colim \eta$ corresponds to the point $(\iota_{f(n)}\eta_n)_n$ of $\lim_n \Hom(a_n,Z)$, with the paths $\iota_{f(n+1)}\eta_{n+1}\alpha_n \simeq \iota_{f(n+1)}\beta_{f(n),f(n+1)}\eta_n \simeq \iota_{f(n)}\eta_n$ induced by $\theta_n$. To exhibit a homotopy $\colim\eta \simeq g$, it therefore suffices to choose paths $\sigma_n\colon \iota_{f(n)}\eta_n \simeq g_n$ in $\Hom(a_n,Z)$ such that for each $n$ the two resulting paths from $\iota_{f(n+1)}\eta_{n+1}\alpha_n$ to $g_n$, namely $\sigma_n \circ \iota\theta_n$ and $\gamma_n \circ \sigma_{n+1}\alpha_n$, are homotopic.
 
-		We construct these data inductively. First choose $f(0)$, $\eta_0\colon a_0 \to b_{f(0)}$ and $\sigma_0\colon \iota_{f(0)}\eta_0 \simeq g_0$. Suppose $f(0),\dots,f(n)$, $\eta_0,\dots,\eta_n$, $\theta_0,\dots,\theta_{n-1}$ and $\sigma_0,\dots,\sigma_n$ have been constructed. Choose $m > f(n)$, a map $\eta'\colon a_{n+1} \to b_m$ and a path $\sigma'\colon \iota_m\eta' \simeq g_{n+1}$. The maps $\eta'\alpha_n$ and $\beta_{f(n),m}\eta_n$ in $\Map(a_n,b_m)$ have images in $\Map(a_n,Z)$ connected by the path
+		We construct these data inductively. First choose $f(0)$, $\eta_0\colon a_0 \to b_{f(0)}$ and $\sigma_0\colon \iota_{f(0)}\eta_0 \simeq g_0$. Suppose $f(0),\dots,f(n)$, $\eta_0,\dots,\eta_n$, $\theta_0,\dots,\theta_{n-1}$ and $\sigma_0,\dots,\sigma_n$ have been constructed. Choose $m > f(n)$, a map $\eta'\colon a_{n+1} \to b_m$ and a path $\sigma'\colon \iota_m\eta' \simeq g_{n+1}$. The maps $\eta'\alpha_n$ and $\beta_{f(n),m}\eta_n$ in $\Hom(a_n,b_m)$ have images in $\Hom(a_n,Z)$ connected by the path
 		\[
 			\iota_m\eta'\alpha_n \overset{\sigma'\alpha_n}{\simeq} g_{n+1}\alpha_n \overset{\gamma_n}{\simeq} g_n \overset{\sigma_n^{-1}}{\simeq} \iota_{f(n)}\eta_n.
 		\]
-		Hence there exist $m' \geq m$ and a path $\theta$ from $\beta_{m,m'}\eta'\alpha_n$ to $\beta_{f(n),m'}\eta_n$ in $\Map(a_n,b_{m'})$ whose image in $\Map(a_n,Z)$ is homotopic to this path. Put $f(n+1) = \max(m',n+1)$, $\eta_{n+1} = \beta_{m,f(n+1)}\eta'$, let $\theta_n$ be the image of $\theta$, and let $\sigma_{n+1}$ be the path $\iota_{f(n+1)}\eta_{n+1} \simeq \iota_m\eta' \overset{\sigma'}{\simeq} g_{n+1}$. By construction, the compatibility condition above holds. This completes the induction.
+		Hence there exist $m' \geq m$ and a path $\theta$ from $\beta_{m,m'}\eta'\alpha_n$ to $\beta_{f(n),m'}\eta_n$ in $\Hom(a_n,b_{m'})$ whose image in $\Hom(a_n,Z)$ is homotopic to this path. Put $f(n+1) = \max(m',n+1)$, $\eta_{n+1} = \beta_{m,f(n+1)}\eta'$, let $\theta_n$ be the image of $\theta$, and let $\sigma_{n+1}$ be the path $\iota_{f(n+1)}\eta_{n+1} \simeq \iota_m\eta' \overset{\sigma'}{\simeq} g_{n+1}$. By construction, the compatibility condition above holds. This completes the induction.
 	\end{proof}
 
 	\begin{proposition}
@@ -162,7 +162,7 @@
 	\begin{proof}
 		If $X$ is a sequential colimit of representables, then $X$ is a countable colimit of compact objects, hence $\omega_1$-compact by \Cref{cor:Kappa_Small_Colimits_Of_Kappa_Compacts}.
 
-		Conversely, let $X$ be $\omega_1$-compact. By definition of $\Ind(C)$ and \Cref{thm:Filtered_Posets_Cofinal}, we may write $X = \colim_{p \in P} y(c_p)$ for a filtered partially ordered set $P$. By \Cref{prop:Colimits_Over_Countable_Subposets}, we have $X \simeq \colim_{Q \in \Sigma} X_Q$ with $X_Q = \colim_{q \in Q} y(c_q)$ and $\Sigma$ $\omega_1$-filtered. As $X$ is $\omega_1$-compact, $\Map(X,X) \simeq \colim_{Q} \Map(X,X_Q)$, so the identity of $X$ factors as $X \xrightarrow{s} X_Q \xrightarrow{r} X$ for some $Q \in \Sigma$. By \Cref{lem:Cofinality_Posets}(2), $X_Q$ is a sequential colimit $Y = \colim_n y(a_n)$ of representables. By \Cref{lem:Retract_As_Telescope}, $X \simeq \colim(Y \xrightarrow{e} Y \xrightarrow{e} \dots)$ with $e = sr$.
+		Conversely, let $X$ be $\omega_1$-compact. By definition of $\Ind(C)$ and \Cref{thm:Filtered_Posets_Cofinal}, we may write $X = \colim_{p \in P} y(c_p)$ for a filtered partially ordered set $P$. By \Cref{prop:Colimits_Over_Countable_Subposets}, we have $X \simeq \colim_{Q \in \Sigma} X_Q$ with $X_Q = \colim_{q \in Q} y(c_q)$ and $\Sigma$ $\omega_1$-filtered. As $X$ is $\omega_1$-compact, $\Hom(X,X) \simeq \colim_{Q} \Hom(X,X_Q)$, so the identity of $X$ factors as $X \xrightarrow{s} X_Q \xrightarrow{r} X$ for some $Q \in \Sigma$. By \Cref{lem:Cofinality_Posets}(2), $X_Q$ is a sequential colimit $Y = \colim_n y(a_n)$ of representables. By \Cref{lem:Retract_As_Telescope}, $X \simeq \colim(Y \xrightarrow{e} Y \xrightarrow{e} \dots)$ with $e = sr$.
 
 		By \Cref{lem:Strictification_Sequential_Maps}, there exist $f\colon \N \to \N$ with $f(n) \geq n$ and a natural transformation $\eta\colon a_{\bullet} \to a_{f(\bullet)}$ inducing $e$ on colimits. Define a functor $\Phi\colon \N \times \N \to C$ by $\Phi(k,n) = a_{f^k(n)}$, with horizontal maps the transition maps of $a_{\bullet}$ and vertical maps $\eta_{f^k(n)}\colon a_{f^k(n)} \to a_{f^{k+1}(n)}$; by \Cref{rem:Sequential_Diagrams} this is the functor $\N \to \Fun(\N,C)$ given by the sequence $a_{\bullet} \to a_{f(\bullet)} \to a_{f^2(\bullet)} \to \dots$ of whiskerings of $\eta$. Since each $f^k$ is cofinal, $\colim_n y\Phi(k,n) \simeq Y$, and under these identifications the induced map in the $k$-direction is $\colim\eta \simeq e$. Hence
 		\[
@@ -227,14 +227,14 @@
 	\end{lemma}
 	\prooffor{lem:Accessible_Objects_Lambda_Compact}
 	\begin{proof}
-		Let $C$ be $\kappa$-accessible and $x \in C$. Write $x = \colim_{i \in I} x_i$ with $I$ small and $\kappa$-filtered and each $x_i$ $\kappa$-compact. Choose a regular cardinal $\lambda \geq \kappa$ such that $I$ is $\lambda$-small. Each $x_i$ is $\lambda$-compact by \Cref{cor:Kappa_Small_Colimits_Of_Kappa_Compacts}(1). Moreover $\Map(x,-) \simeq \lim_{i \in I\catop}\Map(x_i,-)$ is a $\lambda$-small limit of functors preserving $\lambda$-filtered colimits, hence preserves them by \Cref{thm:Filtered_Colimits_Commute_With_Small_Limits}. The last statement follows from \Cref{thm:Accessible_Recollections}(2).
+		Let $C$ be $\kappa$-accessible and $x \in C$. Write $x = \colim_{i \in I} x_i$ with $I$ small and $\kappa$-filtered and each $x_i$ $\kappa$-compact. Choose a regular cardinal $\lambda \geq \kappa$ such that $I$ is $\lambda$-small. Each $x_i$ is $\lambda$-compact by \Cref{cor:Kappa_Small_Colimits_Of_Kappa_Compacts}(1). Moreover $\Hom(x,-) \simeq \lim_{i \in I\catop}\Hom(x_i,-)$ is a $\lambda$-small limit of functors preserving $\lambda$-filtered colimits, hence preserves them by \Cref{thm:Filtered_Colimits_Commute_With_Small_Limits}. The last statement follows from \Cref{thm:Accessible_Recollections}(2).
 	\end{proof}
 
 	\begin{construction}
 		\label[construction]{constr:Ind_Large}
 		Let $C$ be a locally small, possibly large, category. We let $\Ind(C) \subseteq \Fun(C\catop,\widehat{\An})$ denote the full subcategory spanned by the small filtered colimits of representable functors, where $\widehat{\An}$ denotes the category of large animae. If $C' \subseteq C$ is a small full subcategory, then left Kan extension along $C' \subseteq C$ restricts to a fully faithful functor $\Ind(C') \hookrightarrow \Ind(C)$ which preserves filtered colimits: indeed, for filtered diagrams $(c_i)$ and $(d_j)$ in $C'$ both categories compute
 		\[
-			\Map(\quotcolim_i c_i, \quotcolim_j d_j) \simeq \lim_i \colim_j \Map_C(c_i,d_j).
+			\Hom(\quotcolim_i c_i, \quotcolim_j d_j) \simeq \lim_i \colim_j \Hom_C(c_i,d_j).
 		\]
 		If $C$ is accessible, then \Cref{lem:Accessible_Objects_Lambda_Compact} shows that
 		\[
@@ -244,7 +244,7 @@
 
 		If $C$ admits filtered colimits, then the functor $\colim\colon \Ind(C) \to C$ sending $\quotcolim_i c_i$ to $\colim_i c_i$ (the unique filtered-colimit-preserving extension of $\id_C$, by the analogue of \Cref{thm:Ind_Kappa_Universal_Property}(2)) is left adjoint to the Yoneda embedding $y\colon C \hookrightarrow \Ind(C)$, since
 		\[
-			\Map_C(\colim_i c_i, c) \simeq \lim_i \Map_C(c_i,c) \simeq \Map_{\Ind(C)}(\quotcolim_i c_i, y(c)).
+			\Hom_C(\colim_i c_i, c) \simeq \lim_i \Hom_C(c_i,c) \simeq \Hom_{\Ind(C)}(\quotcolim_i c_i, y(c)).
 		\]
 	\end{construction}
 
@@ -275,9 +275,9 @@
 				D \rar["\hat{u}"] & D' \rar["\hat{v}"] & D,
 			\end{tikzcd}
 		\]
-		with $vu \simeq \id_C$ and $\hat{v}\hat{u} \simeq \id_D$, compatibly with the squares. By \cite[Proposition~5.2.4.2]{lurie2009HTT}, it suffices to show that for every $d \in D$ the functor $F_d = \Map_D(d,g(-))\colon C \to \An$ is corepresentable. Since $C$ is idempotent complete, it suffices to exhibit $F_d$ as a retract of the corepresentable functor $\Map_C(x,-)$, where $x = vf'\hat{u}(d)$. Denote by $\eta$ the unit of the adjunction $f' \dashv g'$ and by $\phi \mapsto \phi^{\flat}$ the adjunction bijection $\Map_{D'}(e,g'(c')) \simeq \Map_{C'}(f'(e),c')$. We define natural transformations
+		with $vu \simeq \id_C$ and $\hat{v}\hat{u} \simeq \id_D$, compatibly with the squares. By \cite[Proposition~5.2.4.2]{lurie2009HTT}, it suffices to show that for every $d \in D$ the functor $F_d = \Hom_D(d,g(-))\colon C \to \An$ is corepresentable. Since $C$ is idempotent complete, it suffices to exhibit $F_d$ as a retract of the corepresentable functor $\Hom_C(x,-)$, where $x = vf'\hat{u}(d)$. Denote by $\eta$ the unit of the adjunction $f' \dashv g'$ and by $\phi \mapsto \phi^{\flat}$ the adjunction bijection $\Hom_{D'}(e,g'(c')) \simeq \Hom_{C'}(f'(e),c')$. We define natural transformations
 		\[
-			F_d \xrightarrow{\;i\;} \Map_C(x,-) \xrightarrow{\;p\;} F_d
+			F_d \xrightarrow{\;i\;} \Hom_C(x,-) \xrightarrow{\;p\;} F_d
 		\]
 		as follows. For $c \in C$ and $\phi\colon d \to g(c)$, let $i(\phi)$ be the composite
 		\[
@@ -291,7 +291,7 @@
 		\[
 			p(i(\phi)) = gv((\hat u\phi)^{\flat}) \circ \hat{v}(\eta_{\hat u d}) \simeq \hat{v}\big(g'((\hat u\phi)^{\flat})\circ \eta_{\hat u d}\big) = \hat{v}\hat{u}(\phi) \simeq \phi,
 		\]
-		so $pi \simeq \id$. Hence $F_d$ is a retract of $\Map_C(x,-)$, as desired.
+		so $pi \simeq \id$. Hence $F_d$ is a retract of $\Hom_C(x,-)$, as desired.
 	\end{proof}
 
 	\section{Mates}
@@ -326,15 +326,15 @@
 		Let $F_1 \dashv G_1$ and $F_2 \dashv G_2$ be adjunctions between categories $A$ and $B$, with $F_i\colon A \to B$. For every natural transformation $\phi\colon F_1 \to F_2$ there is a unique natural transformation $\phi^{\vee}\colon G_2 \to G_1$, its \emph{conjugate}, such that the square
 		\[
 			\begin{tikzcd}
-				\Map_B(F_2a,b) \rar["\phi^*"] \dar["\simeq"'] & \Map_B(F_1a,b) \dar["\simeq"] \\
-				\Map_A(a,G_2b) \rar["(\phi^{\vee})_*"] & \Map_A(a,G_1b)
+				\Hom_B(F_2a,b) \rar["\phi^*"] \dar["\simeq"'] & \Hom_B(F_1a,b) \dar["\simeq"] \\
+				\Hom_A(a,G_2b) \rar["(\phi^{\vee})_*"] & \Hom_A(a,G_1b)
 			\end{tikzcd}
 		\]
 		commutes naturally in $a$ and $b$. Moreover, $\phi$ is an isomorphism if and only if $\phi^{\vee}$ is.
 	\end{lemma}
 	\prooffor{lem:Conjugate_Transformations}
 	\begin{proof}
-		The composite of the top map with the vertical isomorphisms is a natural transformation $\Map_A(-,G_2(-)) \to \Map_A(-,G_1(-))$, which by the Yoneda lemma is induced by a unique natural transformation $\phi^{\vee}\colon G_2 \to G_1$. Again by the Yoneda lemma, $\phi$ is an isomorphism if and only if $\phi^*$ is an isomorphism for all $a,b$, if and only if $(\phi^{\vee})_*$ is an isomorphism for all $a,b$, if and only if $\phi^{\vee}$ is an isomorphism.
+		The composite of the top map with the vertical isomorphisms is a natural transformation $\Hom_A(-,G_2(-)) \to \Hom_A(-,G_1(-))$, which by the Yoneda lemma is induced by a unique natural transformation $\phi^{\vee}\colon G_2 \to G_1$. Again by the Yoneda lemma, $\phi$ is an isomorphism if and only if $\phi^*$ is an isomorphism for all $a,b$, if and only if $(\phi^{\vee})_*$ is an isomorphism for all $a,b$, if and only if $\phi^{\vee}$ is an isomorphism.
 	\end{proof}
 
 	\begin{lemma}[{\cite[Section~2.2, Propositions~2.1 and~2.2]{KellyStreet1974Mates}}]
@@ -348,7 +348,7 @@
 	\end{lemma}
 	\prooffor{lem:Adjoint_Triples}
 	\begin{proof}
-		We have adjunctions $GF \dashv GH$ and $\id_A \dashv \id_A$. The unit $\eta\colon \id_A \to GF$ of $F \dashv G$ is a transformation between the left adjoints, and its conjugate is the counit $\varepsilon\colon GH \to \id_A$ of $G \dashv H$: indeed, under the identifications $\Map_A(GFa,a') \simeq \Map_B(Fa,Ha') \simeq \Map_A(a,GHa')$, precomposition with $\eta_a$ corresponds to postcomposition with $\varepsilon_{a'}$, by the triangle identities. Now $F$ is fully faithful if and only if $\eta$ is an isomorphism, and $H$ is fully faithful if and only if $\varepsilon$ is an isomorphism, so the claim follows from \Cref{lem:Conjugate_Transformations}.
+		We have adjunctions $GF \dashv GH$ and $\id_A \dashv \id_A$. The unit $\eta\colon \id_A \to GF$ of $F \dashv G$ is a transformation between the left adjoints, and its conjugate is the counit $\varepsilon\colon GH \to \id_A$ of $G \dashv H$: indeed, under the identifications $\Hom_A(GFa,a') \simeq \Hom_B(Fa,Ha') \simeq \Hom_A(a,GHa')$, precomposition with $\eta_a$ corresponds to postcomposition with $\varepsilon_{a'}$, by the triangle identities. Now $F$ is fully faithful if and only if $\eta$ is an isomorphism, and $H$ is fully faithful if and only if $\varepsilon$ is an isomorphism, so the claim follows from \Cref{lem:Conjugate_Transformations}.
 	\end{proof}
 
 	The following was used in the definition of strongly continuous functors between compactly assembled categories, see \Cref{def:Strongly_Continuous_Compactly_Assembled} and \Cref{rem:Strongly_Continuous_Right_Adjoint}.
@@ -454,13 +454,106 @@
 		\]
 		and the coevaluation $\Sp \to \Ind(C_0) \otimes \Ind(C_0\catop) \simeq \Fun^{\ex}(C_0,\Ind(C_0))$ sends the sphere spectrum to the Yoneda embedding $C_0 \hookrightarrow \Ind(C_0)$.
 	\end{corollary}
+	% Proof of the canonical comparison on compact generators drafted with generative AI (Codex).
 	\prooffor{cor:Compactly_Generated_Dualizable}
 	\begin{proof}
-		We use the criterion \cite[Section~``Symmetric monoidal duality'']{Cnossen_StableHomotopy}: an object $X$ of a closed symmetric monoidal category is dualizable if and only if for every $Z$ the canonical map $Z \otimes \iHom(X,\unit) \to \iHom(X,Z)$, adjoint to $Z \otimes \iHom(X,\unit) \otimes X \xrightarrow{\id \otimes \ev} Z$, is an equivalence. For $X = \Ind(C_0)$ we have $\iHom(X,Z) = \Fun^{\colim}(\Ind(C_0),Z) \simeq \Fun^{\ex}(C_0,Z)$ by \Cref{thm:Ind_Kappa_Universal_Property}(3), and in particular $\iHom(X,\Sp) \simeq \Fun^{\ex}(C_0,\Sp) \simeq \Ind(C_0\catop)$ by \Cref{cor:Ind_As_Exact_Functors}. Under these identifications, $\ev\colon \Ind(C_0\catop) \otimes \Ind(C_0) \to \Sp$ is the colimit-preserving functor restricting on $C_0\catop \times C_0$ to $(a,c) \mapsto \hom_{C_0}(a,c)$, and the canonical map $Z \otimes \Ind(C_0\catop) \to \Fun^{\ex}(C_0,Z)$ agrees with the equivalence of \Cref{prop:Tensor_With_Ind}. Indeed, both are colimit-preserving functors out of $Z \otimes \Ind(C_0\catop)$, hence determined by their restrictions to $Z \times C_0\catop$ by \Cref{thm:Lurie_Tensor_Product} and \Cref{thm:Ind_Kappa_Universal_Property}(3); the canonical map sends $(z,a)$ to $z \otimes \ev(a,-) = z \otimes \hom_{C_0}(a,-)$, and so does the equivalence of \Cref{prop:Tensor_With_Ind}, since the equivalence $C \otimes D \simeq \Fun^{\lim}(C\catop,D)$ of \Cref{thm:Lurie_Tensor_Product} sends an elementary tensor $c \otimes d$ to the functor $c' \mapsto \Map_C(c',c) \otimes d$ \cite[Proof of Proposition~4.8.1.17]{lurie2016HA}.
-		Hence $X$ is dualizable with dual $\Ind(C_0\catop)$ and evaluation as stated. The coevaluation corresponds, under $\iHom(X,X) \simeq X \otimes X^{\vee}$, to the identity of $X$, which under $\Fun^{\colim}(\Ind(C_0),\Ind(C_0)) \simeq \Fun^{\ex}(C_0,\Ind(C_0))$ corresponds to the Yoneda embedding.
+		Put $E=\Ind(C_0\catop)$. For every presentable stable $Z$, \Cref{prop:Tensor_With_Ind,thm:Ind_Kappa_Universal_Property} give equivalences
+		\[
+			\Phi_Z\colon E\otimes Z \simeq \Fun^{\ex}(C_0,Z)
+			\simeq \Fun^{\colim}(C,Z).
+		\]
+		At $Z=\Sp$, \Cref{cor:Ind_As_Exact_Functors} identifies $\Phi_{\Sp}$ with spectral Yoneda on $C_0\catop$. Thus $E$ is the internal Hom from $C$ to $\Sp$, and evaluation on $a\in C_0\catop$, $c\in C_0$ is $\hom_{C_0}(a,c)$.
+
+		We check that $\Phi_Z$ is the map induced by this evaluation. Fix $z\in Z$ and write $t_z\colon\Sp\to Z$ for $M\mapsto M\otimes z$. Its right adjoint is $\hom_Z(z,-)$. Under the limit-preserving diagram model of \Cref{thm:Lurie_Tensor_Product}, the right adjoint of $E\otimes t_z$ acts by postcomposition with $\hom_Z(z,-)$, also after restriction to $C_0$. Both $t_z$ and its right adjoint are exact, so their pointwise adjunction restricts to the categories of exact functors on $C_0$. Taking left adjoints therefore identifies $E\otimes t_z$ with postcomposition by $t_z$ under $\Phi$. In particular, if $y(a)\in E$ denotes the representable associated to $a\in C_0\catop$, then
+		\[
+			\Phi_Z(y(a)\otimes z)(c)\simeq \hom_{C_0}(a,c)\otimes z .
+		\]
+		This identification is natural in $a,c,z$: a map $z\to z'$ gives the pointwise conjugate transformations between the two adjunctions. The displayed formula is also the restriction of the canonical map $E\otimes Z\to\Fun^{\colim}(C,Z)$ adjoint to evaluation. Restriction to $C_0\catop\times Z$ is fully faithful on colimit-preserving functors out of $E\otimes Z$ by the tensor and Ind universal properties. Hence the canonical map is $\Phi_Z$ and is an equivalence for every $Z$.
+
+		The closed monoidal duality criterion now gives $C^\vee\simeq E$ \cite[Section on symmetric monoidal duality]{Cnossen_StableHomotopy}. For $Z=C$ it identifies the coevaluation, after symmetry, with $\id_C$ in $\Fun^{\colim}(C,C)$. Restricting $\id_C$ to $C_0$ gives precisely its Yoneda inclusion into $\Ind(C_0)$.
 	\end{proof}
 
 	\begin{remark}
 		\label[remark]{rem:Tensor_With_Compactly_Generated}
 		In other words, tensoring with $\Ind(C_0)$ in $\PrL_{\st}$ is equivalent to forming the internal hom out of $\Ind(C_0\catop)$.
 	\end{remark}
+
+
+	\section{Tensor products of diagram categories}
+	\label[section]{sec:Cartesian_Strings_And_Tensors}
+
+	% Source: Lurie, Higher Algebra, 2017, and the calculus of mates. Exposition drafted with generative AI (Codex).
+	Tensoring a diagram category with a presentable category commutes with restriction and left Kan extension. This is used in \Cref{app:Flatness_Via_Recollements}.
+
+	\begin{lemma}
+		\label[lemma]{lem:Tensor_Diagrams_And_Evaluation}
+		Let $K$ be a small category and let $C$ and $D$ be presentable categories. Then there is an equivalence
+		\[
+			D\otimes\Fun(K,C)\simeq\Fun(K,D\otimes C)
+		\]
+		which sends $d\otimes H$ to the diagram $k\mapsto d\otimes H(k)$. It is compatible with restriction and left Kan extension along functors $K\to K'$, including the canonical equivalences for composites of such functors.
+	\end{lemma}
+	\prooffor{lem:Tensor_Diagrams_And_Evaluation}
+	\begin{proof}
+		The equivalence $\PSh(K\catop)\otimes C\simeq\Fun(K,C)$ is the presheaf case of \cite[Lemma~4.8.1.16 and Proposition~4.8.1.17]{lurie2016HA}. Under it, the representable presheaf at $k$ tensored with $c\in C$ corresponds to the free diagram $l\mapsto\Hom_K(k,l)\otimes c$, since maps from the latter to a diagram $H$ are maps $c\to H(k)$. Using associativity and symmetry of the tensor product, we obtain
+		\[
+			D\otimes\Fun(K,C)\simeq D\otimes\PSh(K\catop)\otimes C\simeq\PSh(K\catop)\otimes(D\otimes C)\simeq\Fun(K,D\otimes C).
+		\]
+		Both this equivalence and the functor $d\otimes H\mapsto(k\mapsto d\otimes H(k))$ preserve colimits in each variable, and they agree on the free diagrams. By the universal property of the tensor product and \cite[Theorem~5.1.5.6]{lurie2009HTT}, restriction to the free diagrams is fully faithful on colimit-preserving functors and their natural transformations, so the two agree. This proves the formula on elementary tensors, and in particular the compatibility with evaluation at objects of $K$, and hence with restriction along functors $K\to K'$. For left Kan extension along $f\colon K\to K'$, the pointwise formula gives $f_!(d\otimes H)\simeq d\otimes f_!H$, since $d\otimes-$ preserves colimits, and the equivalence identifies the universal maps $H(k)\to(f_!H)(f(k))$ after tensoring with $d$. For two composable functors, the composite of the universal maps is the universal map of the composite left Kan extension, which gives the compatibility with composites.
+	\end{proof}
+
+	\section{Cubes and Čech conerves}
+	\label[section]{sec:Cubes_Cech}
+
+	% Source: Talk 9 (Yiming Wang, 08.12.2026) and Wang's notes, Definition 7.10--Lemma 7.12; the proofs were rewritten by Claude (generative AI).
+	In this section we show that a morphism $x\to y$ along which pushout squares are also pullback squares exhibits $x$ as the totalization of its Čech conerve. This is used in \Cref{chap:Localizing_Invariants_Dualizable}. For a finite set $S$ we write $\Pp(S)$ for the poset of subsets of $S$, and $\Pp_{\neq\varnothing}(S)$ for its full subposet on the nonempty subsets.
+
+	\begin{definition}
+		\label[definition]{def:Cube}
+		Let $D$ be a category and $S$ a finite set. An \emph{$S$-cube} in $D$ is a functor $X\colon\Pp(S)\to D$. It is \emph{cartesian} if the map
+		\[
+			X(\varnothing)\longrightarrow\lim_{U\in\Pp_{\neq\varnothing}(S)}X(U)
+		\]
+		is an isomorphism. For a decomposition $S=T_-\sqcup T\sqcup T_+$, the $T$-cube $U\mapsto X(T_-\sqcup U)$ is called a \emph{$T$-face} of $X$.
+	\end{definition}
+
+	For instance, a cartesian $1$-cube is an isomorphism, and a cartesian $2$-cube is a pullback square.
+
+	\begin{lemma}
+		\label[lemma]{lem:Cartesian_Cube_Faces}
+		Let $X$ be an $S$-cube in a category $D$ with finite limits, and let $T\subseteq S$ be a nonempty subset. If every $T$-face of $X$ is cartesian, then $X$ is cartesian.
+	\end{lemma}
+	\prooffor{lem:Cartesian_Cube_Faces}
+	\begin{proof}
+		We first prove the following claim. Let $s\in S$, put $S':=S\setminus\{s\}$, and consider the two $S'$-cubes $X_0(U):=X(U)$ and $X_1(U):=X(U\sqcup\{s\})$. If $X_1$ is cartesian, then $X$ is cartesian if and only if $X_0$ is.
+
+		To see this, note that the poset $\Pp_{\neq\varnothing}(S)$ is the union of the subposets $\Pp_{\neq\varnothing}(S')$ and $\{U\sqcup\{s\}\}\cong\Pp(S')$, with the only morphisms between them going from $U$ to $V\sqcup\{s\}$ for $U\subseteq V$. In other words, it is the mapping cylinder of the functor $\Pp_{\neq\varnothing}(S')\to\Pp(S')$, $U\mapsto U$, i.e.\ the pushout of $\Pp_{\neq\varnothing}(S')\times[1]$ and $\Pp(S')$ along $\Pp_{\neq\varnothing}(S')\times\{1\}$ \cite[Example~2.4]{Ayala_Francis_Fibrations}. Since functor categories turn this pushout into a pullback, we obtain
+		\[
+			\lim_{\Pp_{\neq\varnothing}(S)}X\simeq\Big(\lim_{\Pp_{\neq\varnothing}(S')}X_0\Big)\times_{\lim_{\Pp_{\neq\varnothing}(S')}X_1}X_1(\varnothing),
+		\]
+		where we used that $\{0\}\subseteq[1]$ is initial, and that $\Pp(S')$ has the initial object $\varnothing$, which corresponds to $\{s\}$. If $X_1$ is cartesian, the projection to the first factor is an isomorphism, so $\lim_{\Pp_{\neq\varnothing}(S)}X\simeq\lim_{\Pp_{\neq\varnothing}(S')}X_0$, compatibly with the maps from $X(\varnothing)=X_0(\varnothing)$. This proves the claim.
+
+		We now prove the lemma by induction on the size of $S\setminus T$. If $S=T$, then $X$ is its own $T$-face. Otherwise, choose $s\in S\setminus T$. Every $T$-face of $X_0$ or $X_1$ is a $T$-face of $X$, so $X_0$ and $X_1$ are cartesian by induction, and hence so is $X$ by the claim.
+	\end{proof}
+
+	Let $f\colon x\to y$ be a morphism in a category $D$ with pushouts. Its \emph{Čech conerve} is the cosimplicial object $y^{\bullet}$ with $y^n=y\sqcup_x\cdots\sqcup_xy$, the pushout of $n+1$ copies of $y$ under $x$, whose structure maps are induced by the maps of finite sets $[n]\to[m]$ on the summands. It is the left Kan extension of $f$, regarded as an augmented cosimplicial object on $\simp_{+,\le0}$, restricted to $\simp$.
+
+	\begin{lemma}
+		\label[lemma]{lem:Cech_Conerve_Tot}
+		Let $D$ be a category with pushouts and finite limits, and let $W$ be a class of morphisms of $D$ which is closed under pushouts and such that every pushout square along a morphism of $W$ is also a pullback square. Then for every $f\colon x\to y$ in $W$ and every $n\ge1$, the map $x\to\lim_{\simp_{\le n}}y^{\bullet}$ is an isomorphism. In particular, $x\simeq\lim_{\simp}y^{\bullet}$ if $D$ admits these limits. This applies to every morphism in a stable category, with $W$ the class of all morphisms.
+	\end{lemma}
+	\prooffor{lem:Cech_Conerve_Tot}
+	\begin{proof}
+		Let $S=[n]$, and consider the $S$-cube $X$ with $X(\varnothing)=x$ and $X(U)=y^{\sqcup_x U}$, the pushout of copies of $y$ indexed by $U$, for $U\ne\varnothing$. Formally, $X$ is the restriction of the augmented Čech conerve along the functor $\Pp(S)\to\simp_{+,\le n}$ which sends $U$ to the ordinal $U$, with its order from $[n]$. For $T=\{i,j\}$ and a decomposition $S=T_-\sqcup T\sqcup T_+$, the $T$-face of $X$ is the square
+		\[
+			\begin{tikzcd}
+				z\rar\dar & z\sqcup_xy\dar\\
+				z\sqcup_xy\rar & z\sqcup_xy\sqcup_xy,
+			\end{tikzcd}
+		\]
+		where $z=X(T_-)$. This is a pushout square, and its vertical maps are pushouts of $f$, so it is a pullback square by assumption. By \Cref{lem:Cartesian_Cube_Faces}, $X$ is cartesian. Finally, the functor $\Pp_{\neq\varnothing}([n])\to\simp_{\le n}$ sending $U$ to $[|U|-1]$ is initial \cite[Lemma~1.2.4.17]{lurie2016HA}, and $X$ restricted to $\Pp_{\neq\varnothing}([n])$ is the composite of $y^{\bullet}$ with this functor. Hence
+		\[
+			\lim_{\simp_{\le n}}y^{\bullet}\simeq\lim_{\Pp_{\neq\varnothing}([n])}X\simeq X(\varnothing)=x.
+		\]
+		Since $\simp$ is the union of the $\simp_{\le n}$, the totalization is the limit of the $\lim_{\simp_{\le n}}y^{\bullet}$, which is constant at $x$ for $n\ge1$.
+	\end{proof}

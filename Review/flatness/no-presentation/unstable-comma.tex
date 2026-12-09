@@ -1,0 +1,70 @@
+% AI-drafted by Codex, 2 December 2026. Replace Section 10.7 from "Fix a
+% presentable category" to the end, including the final example.
+% Source: Talk 8 for the question, Efimov v3 after Proposition 2.3 for
+% the stable analogue. The following universal-arrow argument is new here.
+Fix a presentable category $D$. Regard $D\otimes C$ as the full subcategory of $\Fun(D\catop,C)$ on the functors preserving small limits, and write $j_C$ for its inclusion. The ambient functor category is formed in a larger universe. For an accessible functor $F\colon C\to E$ and $a\in D\otimes C$, we seek a universal map
+\[
+	\eta_{F,a}\colon F\circ j_Ca\longrightarrow j_E(F_Da).
+\]
+Thus precomposition with $\eta_{F,a}$ should give an equivalence
+\begin{equation}
+	\label{eq:Tensor_Universal_Arrow}
+	\Hom_{D\otimes E}(F_Da,b)
+	\simeq \Hom_{\Fun(D\catop,E)}(F\circ j_Ca,j_Eb)
+\end{equation}
+for every $b\in D\otimes E$.
+
+Let $T_F$ be the comma category of triples $(x,y,Fx\to y)$, with projections $p$ and $q$ to $C$ and $E$. It is accessible by \Cref{thm:Limits_Of_Accessible_Categories}, using the pullback of $\Fun([1],E)$ along $F$ at the source. Limits are computed at both vertices: the arrow of a limit is $F(\lim x)\to\lim Fx\to\lim y$, and a cone to the triples is precisely a pair of cones compatible with their arrows. For a colimit use $\colim x$ and the pushout $\colim y\amalg_{\colim Fx}F(\colim x)$, whose maps to another triple are precisely cocones. Thus $T_F$ is presentable. Both projections are accessible and preserve limits, so both are right adjoints. The left adjoint of $p$ is $s(x)=(x,Fx,\id)$: a map from $s(x)$ to a triple is determined by the map out of $x$. The left adjoint of $q$ sends $y$ to $(\varnothing,F\varnothing\amalg y,\mathrm{in}_1)$, by the coproduct property. In particular $F=qs$ for every accessible $F$.
+
+Define $F_D$ as the composite
+\[
+	D\otimes C\xrightarrow{\ D\otimes s\ }D\otimes T_F
+	\xrightarrow{\ D\otimes^{\mathrm R}q\ }D\otimes E .
+\]
+It is accessible as a composite of adjoints between presentable categories. By pointwise computation of limits, an object of $D\otimes T_F$ consists of $a\in D\otimes C$, $b\in D\otimes E$ and an arbitrary transformation $F\circ j_Ca\to j_Eb$. This description includes maps and their homotopies by the functor-category universal property of the comma pullback. By \Cref{constr:Tensor_On_Adjoint_Strings}, the first projection is right adjoint to $D\otimes s$. The unit of this adjunction identifies the first vertex of $(D\otimes s)a$ with $a$: indeed $p$ is also a left adjoint, with right adjoint $x\mapsto(x,1,!)$, and $ps\simeq\id$. By the pointwise adjunction for a functor preserving limits and colimits, postcomposition by $p$ agrees with $D\otimes p$, with the unit of $s\dashv p$ carried to its tensored unit. The structure arrow of $(D\otimes s)a$ now gives $\eta_{F,a}$.
+
+For a triple $(a,b,h)$ take the fiber over $\id_a$ in the mapping-anima adjunction from $(D\otimes s)a$ to this triple. The fiber is contractible. In the comma description it is precisely the fiber over $h$ of precomposition by $\eta_{F,a}$ on the left side of \eqref{eq:Tensor_Universal_Arrow}. This holds for every $h$, proving \eqref{eq:Tensor_Universal_Arrow}, naturally in $a,b$. In particular the functor and its universal arrow determine one another by this property.
+
+For example, if $D=\PSh(A)$, restriction to representables identifies $F_D$ with ordinary postcomposition on $\Fun(A\catop,C)$. Indeed, a limit-preserving diagram is right Kan extended from the representables, since every presheaf is the colimit of its representables over its category of elements. Thus maps into $j_Eb$ are computed after restriction to $A\catop$, even when the source is $Fj_Ca$. Likewise, if $D$ is compactly generated, every limit-preserving diagram is right Kan extended from the opposites of the compact objects, by the filtered-colimit description of $D$. In this case a left exact $F$ preserves the finite-limit condition on the restriction, so $F_D$ is postcomposition on that finite-limit-preserving diagram category \cite[Observations~2.9 and~2.10]{haine2021nonabelian}.
+
+\begin{lemma}
+	\label[lemma]{lem:Flat_Tensor_Comma_Comparison}
+	Let $F\colon C\to E$ and $G\colon E\to B$ be accessible functors. There is a unique transformation $(GF)_D\to G_DF_D$ corresponding under \eqref{eq:Tensor_Universal_Arrow} to the pasting
+	\[
+		GFj_Ca\xrightarrow{G\eta_{F,a}}Gj_E(F_Da)
+		\xrightarrow{\eta_{G,F_Da}}j_B(G_DF_Da).
+	\]
+	If $D\otimes-$ preserves fully faithful left adjoints between presentable categories, this transformation is invertible.
+\end{lemma}
+\prooffor{lem:Flat_Tensor_Comma_Comparison}
+\begin{proof}
+	Let $T_{F,G}=T_F\times_E T_G$, where the two maps are the adjacent vertex projections. It is presentable by the same tuple calculation, taking the pushout for colimits successively at the second and third vertices. Composition gives $r\colon T_{F,G}\to T_{GF}$. Its left adjoint $u$ inserts $Fx$ as the middle vertex with first structure map $\id_{Fx}$. Indeed, given maps of the outer vertices to those of a target tuple, the first square determines the middle map and its homotopy, and the second square then expresses compatibility of the outer maps with the composites. This gives the adjunction on mapping animae. Its unit is invertible since $ru\simeq\id$ with this unit.
+
+	The right adjoint of $D\otimes u$ is postcomposition with $r$. In the diagram description it pastes the two structure arrows. The free tuple over $a$ for $GF$ is $(a,(GF)_Da,\eta_{GF,a})$. The free tuple over $a$ for $(F,G)$ has vertices $(a,F_Da,G_DF_Da)$ and the two universal arrows. Indeed, maps from this tuple to a given tuple are maps from $a$ to its first vertex: after specifying one, apply \eqref{eq:Tensor_Universal_Arrow} twice to obtain the subsequent maps and commuting squares. Since $r$ preserves the first vertex, the adjunction sends the first free tuple by $D\otimes u$ to the second. Its unit at the first free tuple is therefore the unique arrow over $\id_a$ to the tuple with the two universal arrows pasted. At the last vertex this is precisely the transformation in the statement. By the hypothesis $D\otimes u$ is fully faithful, so its unit is invertible.
+\end{proof}
+
+\prooffor{rem:Flatness_Unstable}
+\begin{proof}[Proof of \Cref{rem:Flatness_Unstable}]
+	Assume the stated preservation of fully faithful left adjoints. By \Cref{lem:Flat_Tensor_Comma_Comparison}, pasting two universal arrows gives a universal arrow for the composite. The identity transformation of $j_C$ is universal for $\id_C$ by full faithfulness.
+
+	We spell out how this gives a $2$-functor. Consider the $2$-category whose objects are the inclusions $j_C$. A morphism from $j_C$ to $j_E$ consists of accessible functors $F\colon C\to E$ and $f\colon D\otimes C\to D\otimes E$ and a cell
+	\[
+		(F\circ-)j_C\longrightarrow j_E f .
+	\]
+	Formally take the $2$-category of arrows of large categories with squares of this orientation and modifications. Pull its target evaluation back along the $2$-functor $C\mapsto\Fun(D\catop,C)$ on presentable categories and accessible functors. Take the indicated objects, the squares with accessible $f$, and all their $2$-cells. This specifies composition and its coherences by pasting squares. In the convention of \cite[Definition~2.11]{Cnossen_Higher_Category_Theory} the squares of this orientation are oplax transformations between the arrows $j_C$ and $j_E$.
+
+	Take the locally full sub-$2$-category of the squares whose cell is universal at every $a$. The preceding pasting and identity assertions make this a sub-$2$-category. Projection to $F$ is an equivalence. Indeed it is the identity on the indexing objects and essentially surjective on each Hom category by the construction of $F_D$. For squares $(F,f,\eta)$ and $(G,g,\nu)$, a lift of $\tau\colon F\to G$ consists of $\sigma\colon f\to g$ and a homotopy $(j_E\sigma)\eta\simeq\nu(\tau j_C)$. The anima of such lifts is contractible. To see the required naturality in $a$, use the functorial equivalences
+	\[
+		\Hom_{D\otimes E}(f(a),g(a'))\simeq
+		\Hom_{\Fun(D\catop,E)}(Fj_Ca,j_Eg(a'))
+	\]
+	and take the end in $a,a'$ that computes natural transformations. The resulting equivalence on mapping animae has the asserted lift anima as its fiber. This proves full faithfulness. Inverting the projection and evaluating a square at $f$ constructs the required $2$-functor, with all higher compatibilities.
+
+	For $L\dashv R$, the right side of \eqref{eq:Tensor_Universal_Arrow} for $F=L$ is $\Hom_{D\otimes C}(a,R\circ j_E b)$ by pointwise adjunction and full faithfulness. Hence $L_D\simeq D\otimes L$ by \Cref{constr:Tensor_On_Adjoint_Strings}. The universal cell for $L$ is the pointwise transpose of the unit $j_Ca\to R\circ j_E((D\otimes L)a)$. Units for composite adjunctions paste, and the conjugate-transformation formula of \Cref{constr:Tensor_On_Adjoint_Strings} identifies the lift of any cell of left adjoints with its tensor. These mapping-category adjunctions are natural also in families, so these squares lift the given left tensor action through the equivalence just proved. For a right adjoint $R$, its postcomposition already takes values in limit-preserving diagrams and the identity cell is universal. This identifies the restriction to right adjoints as well.
+
+	Conversely, an extension sends the adjunction of any fully faithful left adjoint $L$ to an adjunction with invertible unit by \Cref{lem:Two_Functors_And_Adjunction_Data}. Its left adjoint is $D\otimes L$, which is therefore fully faithful.
+\end{proof}
+
+Let us explain the obstruction for spectra mentioned in \Cref{rem:Flatness_Unstable}. For any pointed presentable $D$, every limit-preserving functor $D\catop\to[1]$ is constant at $1$, since it sends $0$ to $1$ and there is a map $0\to d$ for every $d$. Thus $D\otimes[1]\simeq *$. Let $p\colon\An\times[1]\to\An$ be the projection. Its right adjoint sends $a$ to $(a,1)$, and postcomposition with it is an equivalence on limit-preserving diagrams, by the product decomposition. Hence $D\otimes p$ is an equivalence.
+
+For $k=0,1$ let $s_k(a)=(a,k)$. Under an extension to accessible functors the images of both sections would be inverse to $D\otimes p$. Let $H\colon\An\times[1]\to\An$ classify the transformation from the constant initial functor to the identity. Then $Hs_0$ is constant initial and $Hs_1$ is the identity. Both are left adjoints. Tensoring the former gives the constant initial endofunctor of $D$, since it factors by left adjoints through $*$ and $D\otimes *\simeq *$. Tensoring the latter gives $\id_D$. Since the two sections have equivalent images, these endofunctors must be equivalent, forcing $D\simeq *$. Taking $D=\Sp$ gives the assertion.

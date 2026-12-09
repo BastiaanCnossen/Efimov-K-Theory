@@ -1,0 +1,15 @@
+% AI-drafted by Codex, 2 December 2026. Replace the proof of the lemma
+% and the concluding proof of the theorem.
+\prooffor{lem:Tensor_Of_AB6_Square}
+\begin{proof}
+	Apply \Cref{lem:Tensor_Diagrams_And_Evaluation} with diagram shapes $\coprod_iJ_i$, $I$, $J$ and $*$. Under the resulting equivalences, restriction along $I\to *$ gives the diagonal, left Kan extension along $\coprod_iJ_i\to I$ gives the family of colimits, and left Kan extension along $J\to *$ gives $\colim_J$. The $i$-th component of the remaining functor is left Kan extension along $p_i$. This identifies all four functors in \eqref{eq:Flatness_Left_Adjoint_Square}.
+
+	The $i$-th component of $\theta_{\Sp}^{-1}$ identifies the colimit of the left Kan extension along $p_i$ with the colimit of the original diagram, by composition of their universal cocones. Tensoring with $d\in D$ preserves these cocones since $d\otimes-\colon\Sp\to D$ preserves colimits. Thus on $d\otimes H$ this gives the $i$-th component of $\theta_D^{-1}$, naturally in $d$ and $H\in\Fun(J,\Sp)$. By \Cref{constr:Tensor_On_Adjoint_Strings} this restriction determines the tensored transformation. The projections of the product jointly determine the cell, also for the empty product.
+\end{proof}
+
+\prooffor{thm:Dualizability_And_Flatness}
+\begin{proof}[Conclusion of the proof of \Cref{thm:Dualizability_And_Flatness}]
+	Suppose that $D$ is flat. By \Cref{prop:Flatness_Binary_Compositors}, $D\otimes^{\acc}-$ is a $2$-functor. Its restriction to left adjoints sends the square \eqref{eq:Flatness_Left_Adjoint_Square} and $\theta_{\Sp}$ to the corresponding square and $\theta_D$ by \Cref{prop:Accessible_Tensor_Restrictions,lem:Tensor_Of_AB6_Square}. It also sends the two vertical adjunctions to adjunctions. Identify their right adjoints with the right adjoints of the identified left adjoints, by the unique equivalences compatible with their counits. These equivalences identify the units as well, by the triangle identities. Applying the $2$-functor to the unit, cell and counit in \eqref{eq:Flatness_Unit_Cell_Counit} therefore gives the mate $\beta_D$ of $\theta_D$ by \Cref{lem:Two_Functors_And_Adjunction_Data,lem:Flatness_AB6_Mate}.
+
+	Since $\Sp$ is dualizable, it satisfies (AB6) by \Cref{prop:Dualizable_AB6}. Thus $\beta_{\Sp}$ is invertible and so is its image $\beta_D$. This proves (AB6) for $D$, hence dualizability by \Cref{prop:Dualizable_AB6}. The converse was proved in \Cref{sec:Flat_Stable_Categories}.
+\end{proof}

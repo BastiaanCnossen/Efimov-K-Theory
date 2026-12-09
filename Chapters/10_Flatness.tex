@@ -1,4 +1,274 @@
 	\chapter{Dualizability and flatness}
 	\label[chapter]{chap:Flatness}
 
-	% TODO
+	% Source: Talk 8 (Marc Hoyois, 01.12.2026) and Efimov, arXiv v3 and v4. The proof using reflections was drafted with generative AI (Codex); the chapter was rewritten by Claude (09.12.2026) to rely on Appendix B instead of the higher categories notes.
+	In this chapter we prove yet another characterization of dualizable categories, due to Efimov: a presentable stable category $D$ is dualizable if and only if tensoring with $D$ preserves fully faithful functors. This result is not used elsewhere in the notes, but its proof is interesting in its own right.
+
+	The idea is to extend tensoring with $D$ from colimit-preserving functors to all accessible exact functors. On right adjoints, tensoring with $D$ is simply postcomposition on limit-preserving diagrams. For an arbitrary accessible functor we define its tensor product with $D$ by a universal property. These tensor products always exist, but they are compatible with composition precisely when $D$ is flat. In that case they form a $2$-functor, and this $2$-functor transports the (AB6) property from spectra to $D$. Throughout, $2$-category means $(\infty,2)$-category; the $2$-categorical background is collected in \Cref{app:Presentable_Two_Category}. In \Cref{app:Flatness_Via_Recollements} we construct the oplax tensor action via recollements.
+
+	\section{Flatness}
+	\label[section]{sec:Flat_Stable_Categories}
+
+	% Source: Talk 8 (Marc Hoyois, 01.12.2026)
+	\begin{definition}
+		\label[definition]{def:Flat_Stable_Category}
+		A presentable stable category $D$ is \emph{flat} if for every fully faithful colimit-preserving functor $L\colon C\to E$ between presentable stable categories, the functor $D\otimes L\colon D\otimes C\to D\otimes E$ is fully faithful.
+	\end{definition}
+
+	\begin{theorem}[{\cite[Theorem~5.2]{Efimov_Large_Categories}}]
+		\label[theorem]{thm:Dualizability_And_Flatness}
+		A presentable stable category is dualizable if and only if it is flat.
+	\end{theorem}
+
+	\prooffor{thm:Dualizability_And_Flatness}[dualizable-implies-flat]
+	\begin{proof}[Proof that dualizability implies flatness]
+		Let $D^\vee$ be a dual of $D$. By closed monoidal duality and \Cref{thm:Lurie_Tensor_Product},
+		\[
+			D\otimes C\simeq\Fun^{\colim}(D^\vee,C),
+		\]
+		naturally in colimit-preserving functors $C\to E$ between presentable stable categories. Postcomposition with a fully faithful functor is fully faithful on functor categories, and hence on their full subcategories of colimit-preserving functors. Thus $D$ is flat.
+	\end{proof}
+
+	For the converse we use the characterization of dualizable categories by (AB6) (\Cref{prop:Dualizable_AB6}). Let $I$ be a small set, and let $(J_i)_{i\in I}$ be a family of small filtered categories, with product $J := \prod_i J_i$ and projections $p_i\colon J\to J_i$. For a presentable stable category $C$, consider the square
+	\begin{equation}
+		\label{eq:Flatness_AB6_Square}
+		\begin{tikzcd}[column sep=huge,row sep=large]
+			\prod_i\Fun(J_i,C) \rar{\prod_i\colim_{J_i}} \dar[swap]{(F_i)_i\,\mapsto\,\prod_ip_i^*F_i} & \prod_i C \dar{\prod} \\
+			\Fun(J,C) \rar[swap]{\colim_J} & C.
+		\end{tikzcd}
+	\end{equation}
+	For a family of functors $F_i\colon J_i\to C$, the canonical comparison between the two composites in this square is
+	\[
+		\colim_{(j_i)_i\in\prod_{i\in I}J_i}\prod_{i\in I}F_i(j_i)
+		\longrightarrow\prod_{i\in I}\colim_{j_i\in J_i}F_i(j_i).
+	\]
+	The axiom (AB6) says that this map is an isomorphism for every such family.
+
+	The vertical functors in \eqref{eq:Flatness_AB6_Square} are right adjoints. The horizontal colimit functors have constant-diagram functors as right adjoints, and these commute with the vertical product functors. In \Cref{sec:Flatness_AB6_Mate} we will identify the comparison map of (AB6) as the mate of this commutation.
+
+	Since $\Sp$ is dualizable, it satisfies (AB6). To deduce (AB6) for $D$, we will transport the comparison map for $\Sp$ along tensoring with $D$. Its description as a mate involves both left and right adjoints, including their units and counits. The separate tensor constructions on left and right adjoints do not yet provide compatibility with mixed compositions such as $\prod\circ\prod_i\colim_{J_i}$. We will show that flatness allows us to combine them into a single $2$-functor on accessible exact functors. This $2$-functor preserves adjunctions and mates, and carries the comparison map for $\Sp$ to that for $D$.
+
+	The recollement construction is developed in \Cref{app:Flatness_Via_Recollements}.
+
+	The criterion for extending tensoring to all presentable categories is given in \Cref{rem:Flatness_Unstable}; \Cref{ex:Pointed_Tensor_Obstruction} explains why stability of the input categories is essential even when $D=\Sp$.
+
+	\section{Tensoring accessible functors}
+	\label[section]{sec:Flatness_Universal_Arrows}
+
+	Fix a presentable category $D$. We will extend tensoring with $D$ to accessible functors by constructing reflections and checking that they are closed under pasting. By \Cref{thm:Lurie_Tensor_Product}, we may identify $D\otimes C$ with the full subcategory of $\Fun(D\catop,C)$ consisting of limit-preserving functors. Write
+	\[
+		j_C\colon D\otimes C\hookrightarrow\Fun(D\catop,C)
+	\]
+	for the inclusion.
+
+	Recall that a \emph{reflection} of an object $X$ into a full subcategory $B\subseteq A$ is an object $Y\in B$ with a map $X\to Y$ inducing isomorphisms $\Hom_B(Y,Z)\simeq\Hom_A(X,Z)$ for all $Z\in B$ (\Cref{def:Universal_Arrow}). For an accessible functor $F\colon C\to E$ and $a\in D\otimes C$, we seek a reflection of $F\circ j_{C}a$ into $D\otimes E$. Its value will be denoted by $(D\otimes^{\acc}F)(a)$, with unit
+	\[
+		\eta_{F,a}\colon F\circ j_{C}a\longrightarrow j_E\big((D\otimes^{\acc}F)(a)\big).
+	\]
+	When $F$ is a right adjoint, $F\circ j_{C}a$ already preserves limits, so its reflection is itself. This recovers tensoring right adjoints by postcomposition.
+
+	We first construct these reflections and the resulting accessible functor $D\otimes^{\acc}F$. We then consider composable functors $F\colon C\to E$ and $G\colon E\to B$: applying $G$ to the reflection unit for $F$ and following it by the reflection unit for $G$ should again give a reflection. We will prove this closure under pasting when tensoring with $D$ preserves the fully faithful left adjoints that occur in the construction. \Cref{thm:Universal_Arrows_Two_Functor} then supplies the required $2$-functor. The individual reflections exist without flatness or stability assumptions; for exact functors between stable categories, flatness of $D$ will give the required compatibility with composition.
+
+	\subsection{Reflections for an individual functor}
+	\label[subsection]{subsec:Flatness_Individual_Reflections}
+
+	% Source: stable analogue in Efimov, arXiv v3, after Proposition 2.3. The comma-category construction and proof were drafted with generative AI (Codex) and revised by Claude.
+	Let $F\colon C\to E$ be accessible. To construct the reflection of $F\circ j_{C}a$, we factor $F$ as a left adjoint followed by a right adjoint, since we already know how to tensor each of these. The comma category of arrows $Fx\to y$ provides this factorization. The adjoints in the following lemma will also show that the tensored factorization has the required reflection property.
+
+	\begin{lemma}
+		\label[lemma]{lem:Accessible_Functor_Comma_Category}
+		Let $F\colon C\to E$ be an accessible functor between presentable categories. The comma category $T_F$ of triples $(x,y,Fx\to y)$ is presentable, and its projections $p\colon T_F\to C$ and $q\colon T_F\to E$ preserve limits. There is an adjoint string
+		\[
+			s\dashv p\dashv r,\qquad s(x)=(x,Fx,\id),\qquad r(x)=(x,*,Fx\to *).
+		\]
+		The functors $s$ and $r$ are fully faithful, and $F=q\circ s$.
+	\end{lemma}
+	\prooffor{lem:Accessible_Functor_Comma_Category}
+	\begin{proof}
+		The category $T_F=C\times_{E,\mathrm{ev}_0}\Fun([1],E)$ is accessible by \Cref{thm:Limits_Of_Accessible_Categories}. Limits are computed on both vertices: the structure map of a limit is $F(\lim x)\to\lim Fx\to\lim y$, and a cone to the triples is precisely a pair of cones compatible with their structure maps. Colimits exist as well: their first vertex is $\colim x$ and their second vertex is
+		\[
+			\colim y\amalg_{\colim Fx}F(\colim x),
+		\]
+		with structure map the pushout inclusion. Maps out of this triple are precisely cocones. Thus $T_F$ is presentable, and $p$ and $q$ are accessible limit-preserving functors, hence right adjoints \cite[Corollary~5.5.2.9]{lurie2009HTT}.
+
+		A map from $s(x)$ to a triple is determined by its first component, as is a map from a triple to $r(x)$. These observations give $s\dashv p\dashv r$, and the unit of $s\dashv p$ and the counit of $p\dashv r$ are invertible. Finally, $q\circ s=F$ by construction.
+	\end{proof}
+
+	For stable $C$ and $E$ and exact $F$, this comma category is the gluing $E\oplus_F C$ of \Cref{constr:Semiorthogonal_Gluing}. Indeed, taking the cofiber of $Fx\to y$ gives an arrow $v\to\Sigma Fx$, and taking the fiber of the latter recovers $y$. Under this identification, $s=i_C$, $p=i_C^R$ and $q=i_E^R$. Thus the presentability and these adjunctions are already part of that construction in the stable case; the lemma also applies without stability.
+
+	We now tensor the factorization $F=q\circ s$. The adjunction $s\dashv p$ will give the reflection property, while the further right adjoint $r$ will ensure that $D\otimes s$ is fully faithful.
+
+	\begin{proposition}
+		\label[proposition]{prop:Accessible_Tensor_Universal_Arrow}
+		For every accessible functor $F\colon C\to E$ between presentable categories, there is an accessible functor $D\otimes^{\acc}F\colon D\otimes C\to D\otimes E$ together with a natural transformation
+		\[
+			\eta_F\colon F\circ j_C\longrightarrow j_E\circ(D\otimes^{\acc}F)
+		\]
+		of functors $D\otimes C\to\Fun(D\catop,E)$ whose component at $a$ exhibits $(D\otimes^{\acc}F)(a)$ as a reflection of $F\circ j_{C}a$ into $D\otimes E$: precomposition with $\eta_{F,a}$ induces an isomorphism
+		\begin{equation}
+			\label{eq:Tensor_Universal_Arrow}
+			\Hom_{D\otimes E}\big((D\otimes^{\acc}F)(a),b\big)\simeq\Hom_{\Fun(D\catop,E)}(F\circ j_Ca,j_Eb)
+		\end{equation}
+		for all $a\in D\otimes C$ and $b\in D\otimes E$.
+	\end{proposition}
+	\prooffor{prop:Accessible_Tensor_Universal_Arrow}
+	\begin{proof}
+		We use the functors of \Cref{lem:Accessible_Functor_Comma_Category}. Since limits in $T_F$ are computed on the vertices, a functor $D\catop\to T_F$ preserves limits if and only if its two components do. Hence $D\otimes T_F$ is the category of triples $(a,b,h)$, where $a\in D\otimes C$, $b\in D\otimes E$ and $h\colon F\circ j_Ca\to j_Eb$ is a natural transformation. By \Cref{lem:Right_Tensor_As_Postcomposition}, the functors $D\otimes^{\mathrm R}p$ and $D\otimes^{\mathrm R}q$ are the two projections, and $D\otimes s$ is left adjoint to the first projection. The functor $D\otimes s$ is fully faithful. Indeed, $p\dashv r$ is an adjunction in $\bbPrR$, so by \Cref{lem:Two_Functors_And_Adjunction_Data} applied to the $2$-functor $D\otimes^{\mathrm R}-$ of \Cref{constr:Right_Tensor_Two_Functor}, the functor $D\otimes^{\mathrm R}p$ has right adjoint $D\otimes^{\mathrm R}r$, that is, postcomposition with $r$. This is fully faithful since $r$ is, and so \Cref{lem:Adjoint_Triples} applies.
+
+		Since the unit of $D\otimes s\dashv D\otimes^{\mathrm R}p$ is invertible, the first component of $(D\otimes s)(a)$ is identified with $a$. We define $D\otimes^{\acc}F(a)$ to be its second component and $\eta_{F,a}$ to be its third component; that is, $D\otimes^{\acc}F=(D\otimes^{\mathrm R}q)\circ(D\otimes s)$, and $\eta_F$ is obtained by applying the tautological transformation $h$ to the functor $D\otimes s$. The functor $D\otimes^{\acc}F$ is accessible as a composite of adjoints between presentable categories.
+
+		Fix $a\in D\otimes C$ and a triple $(a,b,h)$. By the adjunction, the fiber over $\id_a$ of
+		\[
+			\Hom_{D\otimes T_F}\big((D\otimes s)a,(a,b,h)\big)\longrightarrow\Hom_{D\otimes C}(a,a)
+		\]
+		is contractible. In the description by triples, this is precisely the fiber over $h$ of precomposition with $\eta_{F,a}$ in \eqref{eq:Tensor_Universal_Arrow}. Since this holds for every $h$, that map is an isomorphism.
+	\end{proof}
+
+	\begin{remark}
+		\label[remark]{rem:Tensor_Accessible_Examples}
+		If $F$ is a right adjoint, then $F\circ j_Ca$ already preserves limits, so the identity exhibits it as its own reflection and $D\otimes^{\acc}F$ is postcomposition with $F$. If $D=\PSh(A)$ for a small category $A$, then every limit-preserving functor on $D\catop$ is the right Kan extension of its restriction along the Yoneda embedding, since every presheaf is the colimit of representables over its category of elements. Hence maps into $j_Eb$ can be computed after restriction to $A\catop$, and under the identification $D\otimes C\simeq\Fun(A\catop,C)$ the functor $D\otimes^{\acc}F$ is again postcomposition with $F$. Similarly, if $D$ is compactly generated and $F$ is left exact, then $D\otimes^{\acc}F$ is postcomposition with $F$ in the model by finite-limit-preserving functors on $(D^{\omega})\catop$, as in \cite[Observations~2.9 and~2.10, published version]{haine2021nonabelian}. In the stable case, the identification $T_F\simeq E\oplus_F C$ above gives $D\otimes^{\acc}F\simeq(D\otimes i_E)^R(D\otimes i_C)$.
+	\end{remark}
+
+	\subsection{Compatibility with composition}
+	\label[subsection]{sec:Flatness_Composition}
+
+	% Source: the comparison via the free middle vertex was drafted with generative AI (Codex).
+	We next ask whether the reflection for a composite $GF$ agrees with first reflecting along $F$ and then along $G$. The reflection property gives a natural transformation $D\otimes^{\acc}(GF)\to(D\otimes^{\acc}G)\circ(D\otimes^{\acc}F)$. We will show that it is invertible if tensoring with $D$ preserves the full faithfulness of a left adjoint between the corresponding comma categories.
+
+	For accessible functors $F\colon C\to E$ and $G\colon E\to B$ between presentable categories, let $T_{F,G}=T_F\times_E T_G$. Its objects are tuples $(x,y,z,Fx\to y,Gy\to z)$. The functor $u\colon T_{GF}\to T_{F,G}$ inserts $Fx$ as the middle vertex, with first structure map the identity.
+
+	\begin{lemma}
+		\label[lemma]{lem:Flat_Tensor_Comma_Comparison}
+		Let $F\colon C\to E$ and $G\colon E\to B$ be accessible functors between presentable categories. There is a unique natural transformation $D\otimes^{\acc}(GF)\to (D\otimes^{\acc}G)\circ(D\otimes^{\acc}F)$ which corresponds under \eqref{eq:Tensor_Universal_Arrow}, for $a\in D\otimes C$, to the composite
+		\[
+			G\circ F\circ j_Ca\xrightarrow{\;G\eta_{F,a}\;}G\circ j_Eb\xrightarrow{\;\eta_{G,b}\;}j_Bc,
+		\]
+		where $b=(D\otimes^{\acc}F)(a)$ and $c=(D\otimes^{\acc}G)(b)$. If $D\otimes u$ is fully faithful, this transformation is invertible, and hence the composite displayed above exhibits $c$ as a reflection of $GF\circ j_{C}a$ into $D\otimes B$.
+	\end{lemma}
+	\prooffor{lem:Flat_Tensor_Comma_Comparison}
+	\begin{proof}
+		The first statement follows from \eqref{eq:Tensor_Universal_Arrow} and \Cref{lem:Universal_Arrows_In_Functor_Categories}. By the same argument as for $T_F$, the category $T_{F,G}$ is presentable, with limits computed on the vertices; for colimits, take pushouts successively at the second and third vertex. Composing the two structure maps gives a functor $r\colon T_{F,G}\to T_{GF}$. It has a fully faithful left adjoint $u$. Indeed, a map from $u(x,z,h)=(x,Fx,z,\id_{Fx},h)$ to a tuple $(x',y',z',f',g')$ consists of maps of the outer vertices compatible with the composite structure maps: the middle component is forced to be $Fx\to Fx'\xrightarrow{f'}y'$, together with its commuting square. This computes the mapping animae, and shows that the unit of $u\dashv r$ is invertible.
+
+		By \Cref{lem:Right_Tensor_As_Postcomposition}, the right adjoint of $D\otimes u$ is postcomposition with $r$; in the description of $D\otimes T_{F,G}$ by tuples of limit-preserving functors and natural transformations, it composes the two transformations. Fix $a\in D\otimes C$. The object $(D\otimes s)a=(a,(D\otimes^{\acc}(GF))(a),\eta_{GF,a})$ of $D\otimes T_{GF}$ corepresents maps out of $a$ in the first vertex, as shown in the proof of \Cref{prop:Accessible_Tensor_Universal_Arrow}. Likewise, with $b$ and $c$ as in the statement, the tuple $(a,b,c,\eta_{F,a},\eta_{G,b})$ in $D\otimes T_{F,G}$ corepresents maps out of $a$ in the first vertex: given such a map, two applications of \eqref{eq:Tensor_Universal_Arrow} produce the remaining components and commuting squares. Since $r$ does not change the first vertex, $D\otimes u$ sends the first object to the second, and the unit of the adjunction at the first object is the unique morphism over $\id_a$ to the image of the second under $r$, that is, to the tuple with the composite of the two reflection units. At the last vertex, this unit is precisely the transformation in the statement. If $D\otimes u$ is fully faithful, its unit is invertible.
+	\end{proof}
+
+	When $F$ and $G$ are exact between stable categories, finite limits and finite colimits of tuples are computed at the vertices: the pushout correction for a colimit is trivial since the functors preserve finite colimits. The tuple categories have pointwise zero objects, and a square is a pullback if and only if it is a pushout, as can be checked at the vertices. Thus $u$ is a fully faithful left adjoint between presentable stable categories. Moreover, $D\otimes^{\acc}F$ is exact, since both adjoints defining it are functors between stable categories.
+
+	% Source: the application of thm:Universal_Arrows_Two_Functor was drafted with generative AI (Codex) and rewritten by Claude (09.12.2026).
+	\begin{proposition}
+		\label[proposition]{prop:Flatness_Universal_Extension}
+		Let $D$ be a presentable category, and suppose that $D\otimes u$ is fully faithful for all composable accessible functors $F$ and $G$ between presentable categories, where $u$ is as in \Cref{lem:Flat_Tensor_Comma_Comparison}. Then there is a $2$-functor
+		\[
+			D\otimes^{\acc}-\colon\bbPr^{\acc}\longrightarrow\bbPr^{\acc}
+		\]
+		with the following properties: it sends $C$ to $D\otimes C$ and every accessible functor $F$ to $D\otimes^{\acc}F$, its restriction to $\bbPrR$ is $D\otimes^{\mathrm R}-$, and it sends every left adjoint $L$ to $D\otimes L$. The same holds with $\bbPr^{\acc}_{\st}$, $\bbPrR_{\st}$ and presentable stable categories in place of $\bbPr^{\acc}$, $\bbPrR$ and presentable categories, if $D$ is stable and the hypothesis is only imposed for exact $F$ and $G$ between presentable stable categories.
+
+		Conversely, suppose that there is a $2$-functor $\bbPr^{\acc}\to\bbPr^{\acc}$, respectively $\bbPr^{\acc}_{\st}\to\bbPr^{\acc}_{\st}$, which sends every object $C$ to $D\otimes C$ and every left adjoint $L$ to $D\otimes L$. Then $D\otimes-$ preserves fully faithful left adjoints between presentable categories, respectively presentable stable categories.
+	\end{proposition}
+	\prooffor{prop:Flatness_Universal_Extension}
+	\begin{proof}
+		We apply \Cref{thm:Universal_Arrows_Two_Functor} to the restriction $V$ of the $2$-functor $\Fun(D\catop,-)$ to $\bbPr^{\acc}$ and to the full subcategories $j_C\colon D\otimes C\hookrightarrow\Fun(D\catop,C)$. An isomorphism in $\bbPr^{\acc}$ is an equivalence of categories, and so preserves limit-preserving functors. For an accessible functor $F\colon C\to E$ and $a\in D\otimes C$, a reflection over $F$ is a reflection of $F\circ j_Ca$ into $D\otimes E$. Such reflections exist by \Cref{prop:Accessible_Tensor_Universal_Arrow}, and by \Cref{lem:Flat_Tensor_Comma_Comparison} and our hypothesis they are closed under pasting. We obtain a $2$-functor $\bbPr^{\acc}\to\widehat{\bbCat}$, which sends $C$ to $D\otimes C$. By the pointwise reflection property in the theorem and the uniqueness in \Cref{lem:Universal_Arrows_In_Functor_Categories}, it sends $F$ to $D\otimes^{\acc}F$, which is accessible; since the sub-$2$-category $\bbPr^{\acc}$ of $\widehat{\bbCat}$ is locally full, it is a $2$-functor $\bbPr^{\acc}\to\bbPr^{\acc}$.
+
+		For a right adjoint $R\colon C\to E$, postcomposition with $R$ carries $D\otimes C$ into $D\otimes E$. By the final assertion of the theorem, the restriction of our $2$-functor to $\bbPrR$ is the $2$-functor of \Cref{lem:Two_Subfunctors}, that is, $D\otimes^{\mathrm R}-$ (\Cref{constr:Right_Tensor_Two_Functor}). Now let $L$ be a left adjoint with right adjoint $R$. By \Cref{lem:Two_Functors_And_Adjunction_Data}, the image of $L$ is left adjoint to the image of $R$, which is $D\otimes^{\mathrm R}R$. By \Cref{lem:Right_Tensor_As_Postcomposition}, so is $D\otimes L$, and hence the image of $L$ is $D\otimes L$.
+
+		In the stable case we apply the same argument to the restriction of $\Fun(D\catop,-)$ to $\bbPr^{\acc}_{\st}$. The hypothesis is then only needed for exact $F$ and $G$, and the resulting $2$-functor takes values in $\bbPr^{\acc}_{\st}$, since $D\otimes C$ is stable for stable $C$ and $D\otimes^{\acc}F$ is exact for exact $F$.
+
+		For the converse, let $L$ be a fully faithful left adjoint with right adjoint $R$. By \Cref{lem:Two_Functors_And_Adjunction_Data}, the given $2$-functor sends the adjunction $L\dashv R$ to an adjunction with invertible unit, whose left adjoint is $D\otimes L$. Hence $D\otimes L$ is fully faithful.
+	\end{proof}
+
+	Full faithfulness of the functors $D\otimes u$ was only used to show that reflections are closed under pasting. Hence, if $D$ is stable but not flat, at least one of the comparison maps $D\otimes^{\acc}(GF)\to (D\otimes^{\acc}G)\circ(D\otimes^{\acc}F)$ for exact accessible functors fails to be invertible: otherwise the proof would produce a $2$-functor, and $D$ would be flat by the last part of the proposition. In \Cref{app:Flatness_Via_Recollements} the recollement construction organizes these maps into a normalized oplax functor for every $D$.
+
+	% Source: question suggested by Talk 8 (Marc Hoyois, 01.12.2026); the unstable criterion and pointed obstruction were drafted with generative AI (Codex).
+	\begin{remark}[Flatness without stability]
+		\label[remark]{rem:Flatness_Unstable}
+		For a presentable category $D$, there is a $2$-functor $\bbPr^{\acc}\to\bbPr^{\acc}$ sending $C$ to $D\otimes C$ and every left adjoint $L$ to $D\otimes L$ if and only if $D\otimes-$ preserves fully faithful left adjoints between arbitrary presentable categories. In this case the $2$-functor can be chosen to act on right adjoints by postcomposition.
+	\end{remark}
+	\prooffor{rem:Flatness_Unstable}
+	\begin{proof}
+		Each insertion $u\colon T_{GF}\to T_{F,G}$ of \Cref{lem:Flat_Tensor_Comma_Comparison} is a fully faithful left adjoint between presentable categories. Thus preservation of fully faithful left adjoints implies the hypothesis of \Cref{prop:Flatness_Universal_Extension}, which supplies the $2$-functor. The converse is the last assertion of that proposition.
+	\end{proof}
+
+	\begin{example}[Pointed obstruction]
+		\label[example]{ex:Pointed_Tensor_Obstruction}
+		If $D$ is a nonzero pointed presentable category, tensoring with $D$ does not extend to a $2$-functor on $\bbPr^{\acc}$ agreeing with tensoring on objects and left adjoints.
+
+		Regard $[1]=\{0<1\}$ as a presentable category. Every limit-preserving functor $D\catop\to[1]$ is constant at $1$: it sends the zero object to $1$, and the zero object maps to every object of $D\catop$. Hence $D\otimes[1]\simeq *$. The projection $p\colon\An\times[1]\to\An$ has right adjoint $a\mapsto(a,1)$. Postcomposition with this right adjoint is an equivalence on limit-preserving diagrams, since the component in $[1]$ is uniquely determined. Thus $D\otimes p$ is an equivalence.
+
+		The accessible sections $s_0,s_1\colon\An\to\An\times[1]$, given by $s_k(a)=(a,k)$, would therefore have isomorphic images under such an extension: both images would be inverse to $D\otimes p$.
+
+		Now consider the accessible functor $H\colon\An\times[1]\to\An$ given by
+		\[
+			H(a,0)=\varnothing,\qquad H(a,1)=a,
+		\]
+		with transition the canonical map $\varnothing\to a$. The composites $Hs_0$ and $Hs_1$ are the initial-object functor and $\id_{\An}$, respectively. Both are left adjoints, so their images would be the zero functor and $\id_D$, using $D\otimes\An\simeq D$. For the first identification, factor the initial-object functor through $*$ by left adjoints and use $D\otimes *\simeq *$. Since the two images must be isomorphic, this forces $D\simeq *$, a contradiction.
+
+		In particular, $\Sp$ is flat among presentable stable categories, but its tensor action does not extend to all presentable categories and accessible functors.
+	\end{example}
+
+	\section{Transporting (AB6)}
+	\label[section]{sec:Flatness_AB6_Mate}
+
+	% Source: Talk 8 (Marc Hoyois, 01.12.2026) and Efimov, version 3, square (2.4). The mate argument was drafted with generative AI (Codex and Claude); the direct right-adjoint formulation follows Bastiaan's approved revision (09.12.2026).
+	We now complete the proof that flatness implies dualizability. The $2$-functor constructed in the preceding section will carry the comparison map of (AB6) for spectra to that for $D$. To see this, we express that comparison as a mate of a square of right adjoints.
+
+	Let $(J_i)_{i\in I}$ be a small family of small filtered categories, let $J=\prod_iJ_i$, and let $p_i\colon J\to J_i$ be the projections. For a presentable stable category $C$, consider the square of right adjoints
+	\begin{equation}
+		\label{eq:Flatness_Right_Adjoint_Square}
+		\begin{tikzcd}[column sep=huge,row sep=large]
+			\prod_i C \rar{\prod_i\operatorname{const}_{J_i}} \dar[swap]{\prod} & \prod_i\Fun(J_i,C) \dar{\prod_i p_i^*} \\
+			C \rar[swap]{\operatorname{const}_J} & \Fun(J,C).
+		\end{tikzcd}
+	\end{equation}
+	It commutes via the canonical isomorphism
+	\[
+		\alpha_C\colon\Bigl(\prod_i p_i^*\Bigr)\circ\Bigl(\prod_i\operatorname{const}_{J_i}\Bigr)\simeq\operatorname{const}_J\circ\prod,
+	\]
+	since both composites send $(x_i)_i$ to the constant diagram at $\prod_i x_i$. The horizontal functors have left adjoints $\prod_i\colim_{J_i}$ and $\colim_J$, respectively. Taking the mate of this square reverses the horizontal arrows and recovers the square \eqref{eq:Flatness_AB6_Square}.
+
+	\begin{lemma}
+		\label[lemma]{lem:Flatness_AB6_Mate}
+		The mate of $\alpha_C$ with respect to the horizontal adjunctions in \eqref{eq:Flatness_Right_Adjoint_Square} is a natural transformation
+		\[
+			\beta_C\colon\colim_J\circ\prod_i p_i^*\longrightarrow\prod\circ\prod_i\colim_{J_i}
+		\]
+		of functors $\prod_i\Fun(J_i,C)\to C$, whose value at a family $(F_i)_i$ is the canonical map
+		\[
+			\colim_{(j_i)_i\in J}\prod_i F_i(j_i)\longrightarrow\prod_i\colim_{j_i\in J_i}F_i(j_i)
+		\]
+		of \Cref{def:AB6}.
+	\end{lemma}
+	\prooffor{lem:Flatness_AB6_Mate}
+	\begin{proof}
+		By \Cref{constr:Mates}, the value of the mate at $(F_i)_i$ is adjoint under $\colim_J\dashv\operatorname{const}_J$ to the map
+		\[
+			\prod_i p_i^*F_i\longrightarrow\operatorname{const}_J\Bigl(\prod_i\colim_{J_i}F_i\Bigr)
+		\]
+		obtained by applying $\prod_i p_i^*$ to the colimit cocone maps $F_i\to\operatorname{const}_{J_i}(\colim_{J_i}F_i)$ and then using $\alpha_C$. At $(j_i)_i\in J$, this is the product of the maps $F_i(j_i)\to\colim_{J_i}F_i$. Its adjoint is therefore the comparison map of (AB6).
+	\end{proof}
+
+	The square \eqref{eq:Flatness_Right_Adjoint_Square} involves only restrictions, constant diagrams and products. Tensoring right adjoints carries these constructions for spectra to the corresponding constructions for $D$, and preservation of mates then gives the same assertion for $\beta$.
+
+	\begin{lemma}
+		\label[lemma]{lem:Tensor_Of_AB6_Square}
+		Let $D$ be a presentable stable category, and let $\Phi\colon\bbPr^{\acc}_{\st}\to\bbPr^{\acc}_{\st}$ be a $2$-functor whose restriction to $\bbPrR_{\st}$ is $D\otimes^{\mathrm R}-$. Under the equivalences $D\otimes\Fun(K,\Sp)\simeq\Fun(K,D)$ for small categories $K$, the $2$-functor $\Phi$ carries $\beta_{\Sp}$ to $\beta_D$.
+	\end{lemma}
+	\prooffor{lem:Tensor_Of_AB6_Square}
+	\begin{proof}
+		For a small category $K$, limits in $\Fun(K,\Sp)$ are computed pointwise, so
+		\[
+			\begin{aligned}
+				D\otimes\Fun(K,\Sp)&\simeq\Fun^{\lim}(D\catop,\Fun(K,\Sp))\\
+				&\simeq\Fun(K,\Fun^{\lim}(D\catop,\Sp))\simeq\Fun(K,D),
+			\end{aligned}
+		\]
+		using that $D\otimes\Sp\simeq D$ since $D$ is stable. This also identifies tensors of the products in \eqref{eq:Flatness_Right_Adjoint_Square}, by taking $K=I$ or $K=\coprod_iJ_i$.
+
+		Under these equivalences, postcomposition with restrictions, constant-diagram functors and products corresponds to the same constructions for $D$, since limits of functors are computed pointwise. It also carries $\alpha_{\Sp}$ to $\alpha_D$, the canonical identification of both composites with the constant diagram at the product. Thus $\Phi$ carries the square \eqref{eq:Flatness_Right_Adjoint_Square} for spectra, with its commutation, to the corresponding square for $D$. By \Cref{lem:Two_Functors_And_Adjunction_Data}, it preserves mates, and hence carries $\beta_{\Sp}$ to $\beta_D$.
+	\end{proof}
+
+	\prooffor{thm:Dualizability_And_Flatness}
+	\begin{proof}[Conclusion of the proof of \Cref{thm:Dualizability_And_Flatness}]
+		Suppose that $D$ is flat. By \Cref{sec:Flatness_Universal_Arrows}, tensoring with $D$ extends to a $2$-functor on $\bbPr^{\acc}_{\st}$ whose restriction to $\bbPrR_{\st}$ is $D\otimes^{\mathrm R}-$. By \Cref{lem:Tensor_Of_AB6_Square}, it carries $\beta_{\Sp}$ to $\beta_D$.
+
+		Since $\Sp$ is dualizable, it satisfies (AB6), so $\beta_{\Sp}$ is invertible. Hence $\beta_D$ is invertible for every family $(J_i)_i$, which says that $D$ satisfies (AB6). By \Cref{prop:Dualizable_AB6}, $D$ is dualizable. The converse was proved in \Cref{sec:Flat_Stable_Categories}.
+	\end{proof}

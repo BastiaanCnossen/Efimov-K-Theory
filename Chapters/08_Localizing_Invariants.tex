@@ -1,5 +1,276 @@
 	\chapter{Localizing invariants of dualizable categories}
 	\label[chapter]{chap:Localizing_Invariants_Dualizable}
 
-	% TODO
-	% TODO: prove thm:Tamme_Excision (Chapter 2) here, via prop:Dualizable_Pullbacks(2) and the continuous extension (Efimov, Proposition 8.11), for accessible invariants with accessible targets.
+	% Source: Talk 9 (Yiming Wang, 08.12.2026) and Yiming Wang's written notes of the talk; Mathew, Lecture 5 (MPIM Bonn, 11.09.2024); Efimov, arXiv v4, Section 8.
+	In this chapter we study localizing invariants of dualizable categories, and prove Efimov's theorem that every localizing invariant of small stable categories extends uniquely to dualizable categories (\Cref{thm:Efimov_Continuous_Extension}). The extension is the continuous extension $F^{\cont}$ of \Cref{def:Continuous_Extension}, and the proof is a formal consequence of the fact that continuous Calkin categories turn short exact sequences of dualizable categories into short exact sequences of small categories (\Cref{prop:Calkin_Short_Exact}).
+
+	In \Cref{sec:Continuous_Extension} we prove that $F^{\cont}$ is a localizing invariant extending $F$, and deduce the extension theorem. In \Cref{sec:Excision_Dualizable} we show that localizing invariants of dualizable categories satisfy excision, and use this to prove Tamme's excision theorem (\Cref{thm:Tamme_Excision}) for all localizing invariants. In \Cref{sec:Localizing_Invariants_Sheaves} we show that localizing invariants are sheaves for the topology whose covers are fully faithful functors, and in \Cref{sec:Continuous_Extension_Kan} we use this to show that $F^{\cont}$ is the right Kan extension of $F$ along $\Ind$. The latter characterization gives another reason why $F^{\cont}$ is independent of all choices.
+
+	\section{The continuous extension}
+	\label[section]{sec:Continuous_Extension}
+
+	% Source: Talk 9 (Yiming Wang, 08.12.2026); Wang's notes, Section 7
+	We first define localizing invariants of dualizable categories, and show that the continuous extension of \Cref{def:Continuous_Extension} is one.
+
+	\begin{definition}
+		\label[definition]{def:Localizing_Invariant_Dualizable}
+		Let $\Ee$ be a stable category. A functor $G\colon \Pr^{\dual} \to \Ee$ is a \emph{localizing invariant} if $G(0) \simeq 0$ and $G$ sends short exact sequences of dualizable categories (\Cref{def:Short_Exact_Sequence_Dualizable}) to fiber sequences. For a regular cardinal $\lambda$, we write $\Fun^{\lambda}_{\loc}(\Pr^{\dual},\Ee)$ and $\Fun^{\lambda}_{\loc}(\Cat_{\perf},\Ee)$ for the full subcategories of localizing invariants which preserve $\lambda$-filtered colimits.
+	\end{definition}
+
+	By \Cref{prop:Ind_Compact_Adjunction}(1), the functor $\Ind\colon\Cat_{\perf}\to\Pr^{\dual}$ sends short exact sequences to short exact sequences of dualizable categories. Hence $G\circ\Ind$ is a localizing invariant for every localizing invariant $G$ of dualizable categories. The following vanishing result is the reason why the continuous extension can be described in terms of the Calkin category alone.
+
+	\begin{lemma}[Eilenberg swindle]
+		\label[lemma]{lem:Eilenberg_Swindle}
+		Let $F\colon\Cat_{\perf}\to\Ee$ be a localizing invariant, and let $A\in\Cat_{\perf}$ admit countable coproducts. Then $F(A)\simeq 0$.
+	\end{lemma}
+	\prooffor{lem:Eilenberg_Swindle}
+	\begin{proof}
+		This is the argument of \Cref{ex:Localizing_Calkin}. The exact functor $T := \bigoplus_{\N}\colon A\to A$ satisfies $\id_A\oplus T\simeq T$. Since $F$ is additive (\Cref{ex:Localizing_Additive}), applied to the split sequence $A\to A\oplus A\to A$, it sends the diagonal and the fold functor to the diagonal and the fold map. Writing the direct sum of two exact functors as the composite of the diagonal, their product and the fold, it follows that $F$ sends direct sums of exact functors to sums of maps, so $F(\id_A)+F(T)\simeq F(T)$, and hence $F(\id_A)\simeq 0$.
+	\end{proof}
+
+	Let $F\colon\Cat_{\perf}\to\Ee$ be a localizing invariant, and let $C$ be a dualizable category. The category $C^{\omega_1}$ admits countable coproducts, so $F(C^{\omega_1})\simeq 0$ by \Cref{lem:Eilenberg_Swindle}. The continuous extension of \Cref{def:Continuous_Extension} is therefore
+	\[
+		F^{\cont}(C)\simeq\Omega F\big(\Calk^{\cont}_{\omega_1}(C)\big),
+	\]
+	and it is functorial in strongly continuous functors by \Cref{constr:Calkin_Functoriality}.
+
+	\begin{proposition}
+		\label[proposition]{prop:Continuous_Extension_Localizing}
+		Let $F\colon\Cat_{\perf}\to\Ee$ be a localizing invariant. Then:
+		\begin{enumerate}
+			\item $F^{\cont}\colon\Pr^{\dual}\to\Ee$ is a localizing invariant;
+			\item for every compactly generated category $C$, there is an isomorphism $F^{\cont}(C)\simeq F(C^{\omega})$, natural in functors preserving colimits and compact objects; in particular, $F^{\cont}\circ\Ind\simeq F$.
+		\end{enumerate}
+	\end{proposition}
+	\prooffor{prop:Continuous_Extension_Localizing}
+	\begin{proof}
+		(1) We have $F^{\cont}(0)\simeq 0$. A short exact sequence of dualizable categories is sent to a short exact sequence of continuous Calkin categories by \Cref{prop:Calkin_Short_Exact}, hence to a fiber sequence by $F$, and $\Omega$ preserves fiber sequences.
+
+		(2) Let $C=\Ind(A)$ with $A=C^{\omega}$. By \Cref{rem:Calkin_Small_Vs_Continuous}, $\Calk^{\cont}_{\omega_1}(C)\simeq\Calk_{\omega_1}(A)$, naturally in $A$. By \Cref{ex:Localizing_Calkin}, the short exact sequence $A\to\Ind(A)^{\omega_1}\to\Calk_{\omega_1}(A)$ gives a natural isomorphism $F(A)\simeq\Omega F(\Calk_{\omega_1}(A))\simeq F^{\cont}(C)$.
+	\end{proof}
+
+	\begin{proposition}
+		\label[proposition]{prop:Continuous_Extension_Filtered_Colimits}
+		Let $\lambda$ be a regular cardinal, let $\Ee$ be a stable category with $\lambda$-filtered colimits, and let $F\colon\Cat_{\perf}\to\Ee$ be a localizing invariant preserving $\lambda$-filtered colimits. Then $F^{\cont}$ preserves $\lambda$-filtered colimits.
+	\end{proposition}
+	\prooffor{prop:Continuous_Extension_Filtered_Colimits}
+	\begin{proof}
+		Let $i\mapsto C_i$ be a $\lambda$-filtered diagram in $\Pr^{\dual}$ with colimit $C$, formed in $\PrL_{\st}$ (\Cref{prop:Prdual_Colimits}). The Calkin sequences
+		\[
+			C_i\longrightarrow\Ind(C_i^{\omega_1})\longrightarrow\Ind\big(\Calk^{\cont}_{\omega_1}(C_i)\big)
+		\]
+		are natural in $i$ (\Cref{constr:Calkin_Functoriality}). Their colimit is the sequence
+		\[
+			C\longrightarrow\Ind\Big(\colim_iC_i^{\omega_1}\Big)\longrightarrow\Ind\Big(\colim_i\Calk^{\cont}_{\omega_1}(C_i)\Big),
+		\]
+		where the colimits on the right are formed in $\Cat_{\perf}$, since $\Ind$ preserves colimits (\Cref{prop:Ind_Compact_Adjunction}(1)). By \Cref{prop:Filtered_Colimits_Fully_Faithful}(2), it is again a short exact sequence of dualizable categories. Applying the localizing invariant $F^{\cont}$ and using $F^{\cont}\circ\Ind\simeq F$ (\Cref{prop:Continuous_Extension_Localizing}), we obtain a map of fiber sequences
+		\[
+			\begin{tikzcd}
+				\colim_iF^{\cont}(C_i)\rar\dar & \colim_iF(C_i^{\omega_1})\rar\dar & \colim_iF\big(\Calk^{\cont}_{\omega_1}(C_i)\big)\dar\\
+				F^{\cont}(C)\rar & F\big(\colim_iC_i^{\omega_1}\big)\rar & F\big(\colim_i\Calk^{\cont}_{\omega_1}(C_i)\big),
+			\end{tikzcd}
+		\]
+		where the top row is a fiber sequence since filtered colimits in the stable category $\Ee$ preserve fiber sequences. The middle and right vertical maps are isomorphisms since $F$ preserves $\lambda$-filtered colimits. Hence so is the left one.
+	\end{proof}
+
+	We can now prove the extension theorem stated in the introduction.
+
+	\begin{theorem}
+		\label[theorem]{thm:Continuous_Extension_Equivalence}
+		Let $\lambda$ be a regular cardinal and let $\Ee$ be a stable category with $\lambda$-filtered colimits. Then restriction along $\Ind$ is an equivalence
+		\[
+			-\circ\Ind\colon\Fun^{\lambda}_{\loc}(\Pr^{\dual},\Ee)\iso\Fun^{\lambda}_{\loc}(\Cat_{\perf},\Ee),
+		\]
+		with inverse $F\mapsto F^{\cont}$.
+	\end{theorem}
+	\prooffor{thm:Continuous_Extension_Equivalence}
+	\begin{proof}
+		Restriction along $\Ind$ preserves localizing invariants, and preserves $\lambda$-filtered colimits since $\Ind$ does. Conversely, $F\mapsto F^{\cont}$ lands in $\Fun^{\lambda}_{\loc}(\Pr^{\dual},\Ee)$ by \Cref{prop:Continuous_Extension_Localizing,prop:Continuous_Extension_Filtered_Colimits}, and $F^{\cont}\circ\Ind\simeq F$ naturally in $F$ by \Cref{prop:Continuous_Extension_Localizing}(2). It remains to identify $G$ with $(G\circ\Ind)^{\cont}$ for a localizing invariant $G$ of dualizable categories. Applying $G$ to the Calkin sequence
+		\[
+			C\longrightarrow\Ind(C^{\omega_1})\longrightarrow\Ind\big(\Calk^{\cont}_{\omega_1}(C)\big)
+		\]
+		gives a fiber sequence, natural in $C$. Its middle term $(G\circ\Ind)(C^{\omega_1})$ vanishes by \Cref{lem:Eilenberg_Swindle}, applied to the localizing invariant $G\circ\Ind$. Hence $G(C)\simeq\Omega(G\circ\Ind)(\Calk^{\cont}_{\omega_1}(C))=(G\circ\Ind)^{\cont}(C)$, naturally in $C$ and $G$.
+	\end{proof}
+
+	% Source: Clausen, Lecture 1 (17.07.2023), for the filtered-colimit statement
+	\begin{remark}
+		\label[remark]{rem:Continuous_Extension_Accessible}
+		\Cref{thm:Continuous_Extension_Equivalence} implies the form of \Cref{thm:Efimov_Continuous_Extension} stated in the introduction. Indeed, a functor out of an accessible category is accessible as soon as it preserves $\mu$-filtered colimits for some regular cardinal $\mu$, and both $\Cat_{\perf}$ and $\Pr^{\dual}$ are accessible (\Cref{thm:Dualizable_Kappa_Compact}). Moreover, $F$ preserves filtered colimits if and only if $F^{\cont}$ does: one direction is the case $\lambda=\omega$ of \Cref{prop:Continuous_Extension_Filtered_Colimits}, and the other follows from $F\simeq F^{\cont}\circ\Ind$, since $\Ind$ preserves colimits. In particular, continuous K-theory preserves filtered colimits of dualizable categories.
+	\end{remark}
+
+	\section{Excision}
+	\label[section]{sec:Excision_Dualizable}
+
+	% Source: Talk 9 (Yiming Wang, 08.12.2026), Wang's notes, Proposition 7.9; Mathew, Lecture 5 (MPIM Bonn, 11.09.2024), for the pullback version; proofs drafted with generative AI (Claude)
+	Localizing invariants of dualizable categories turn certain pushout and pullback squares into cartesian squares. Since every localizing invariant of small categories extends to dualizable categories, this gives a short proof of Tamme's excision theorem.
+
+	\begin{proposition}
+		\label[proposition]{prop:Localizing_Pushout_Fully_Faithful}
+		Let $G\colon\Pr^{\dual}\to\Ee$ be a localizing invariant, and let
+		\[
+			\begin{tikzcd}
+				B\rar["H"]\dar[hook,"i"'] & C\dar\\
+				A\rar & A\sqcup_BC
+			\end{tikzcd}
+		\]
+		be a pushout square in $\Pr^{\dual}$ in which $i$ is fully faithful. Then $G$ sends this square to a cartesian square.
+	\end{proposition}
+	\prooffor{prop:Localizing_Pushout_Fully_Faithful}
+	\begin{proof}
+		The functor $i$ is fully faithful and strongly continuous, so its right adjoint preserves colimits, and $B\to A\to A/B$ is a short exact sequence of dualizable categories, where $A/B$ is the cofiber in $\PrL_{\st}$ (\Cref{prop:Localization_Sequences_PrL,lem:Strong_Continuity_Localization_Sequence,prop:Localization_Sequence_Dualizable}). By \Cref{cor:Pushout_Short_Exact}, the sequence $C\to A\sqcup_BC\to A/B$ is short exact as well. The square in the statement induces a map between these two short exact sequences, which is the identity on $A/B$. Applying $G$, we obtain a map of fiber sequences in $\Ee$:
+		\[
+			\begin{tikzcd}
+				G(B)\rar\dar["G(H)"'] & G(A)\rar\dar & G(A/B)\dar[equals]\\
+				G(C)\rar & G(A\sqcup_BC)\rar & G(A/B).
+			\end{tikzcd}
+		\]
+		Since the right vertical map is an isomorphism, the left-hand square is cartesian. Up to transposition, this is the image under $G$ of the square in the statement.
+	\end{proof}
+
+	% Efimov states this for the continuous extension of an accessible localizing invariant; the argument below works for arbitrary localizing invariants (checked by Codex, 09.12.2026).
+	\begin{proposition}[{cf.\ \cite[Proposition~8.11]{Efimov_Large_Categories}}]
+		\label[proposition]{prop:Localizing_Excision_Dualizable}
+		Let $G\colon\Pr^{\dual}\to\Ee$ be a localizing invariant, and let
+		\[
+			\begin{tikzcd}
+				A_1\rar\dar & A_2\dar["p"]\\
+				A_3\rar & A_4
+			\end{tikzcd}
+		\]
+		be a pullback square in $\Pr^{\dual}$ in which $p$ is a localization. Then $G$ sends this square to a cartesian square.
+	\end{proposition}
+	\prooffor{prop:Localizing_Excision_Dualizable}
+	\begin{proof}
+		By \Cref{prop:Dualizable_Pullbacks}(2), the square is also a pullback in $\PrL_{\st}$, and $A_1\to A_3$ is a localization. As the pullback of $p$, it has the same kernel $K := \ker(p)$, embedded into $A_1$ as the pairs $(k,0)$. The two sequences $K\to A_2\to A_4$ and $K\to A_1\to A_3$ are strongly continuous localization sequences by \Cref{lem:Strong_Continuity_Localization_Sequence}, hence short exact sequences of dualizable categories by \Cref{prop:Localization_Sequence_Dualizable}. The square induces a map from the second sequence to the first, which is the identity on $K$. Applying $G$, we obtain a map of fiber sequences in $\Ee$:
+		\[
+			\begin{tikzcd}
+				G(K)\rar\dar[equals] & G(A_1)\rar\dar & G(A_3)\dar\\
+				G(K)\rar & G(A_2)\rar["G(p)"'] & G(A_4).
+			\end{tikzcd}
+		\]
+		Since the left vertical map is an isomorphism, the right-hand square is cartesian. Up to transposition, this is the image under $G$ of the square in the statement.
+	\end{proof}
+
+	We can now prove Tamme's excision theorem, which was stated in \Cref{chap:Localization_Sequences}. Note that the proof applies to all localizing invariants, with values in an arbitrary stable category.
+
+	\prooffor{thm:Tamme_Excision}
+	\begin{proof}[Proof of \Cref{thm:Tamme_Excision}]
+		Let $F\colon\Cat_{\perf}\to\Ee$ be a localizing invariant. By assumption, $\Ind(Q)$ is a pullback square in $\PrL_{\st}$ in which $\Ind(g)$ is a localization, and all functors in it are strongly continuous. By \Cref{prop:Dualizable_Pullbacks}(2), it is also a pullback square in $\Pr^{\dual}$. By \Cref{prop:Localizing_Excision_Dualizable}, applied to the transposed square and the localizing invariant $F^{\cont}$ of \Cref{prop:Continuous_Extension_Localizing}, the square $F^{\cont}(\Ind(Q))$ is cartesian. By \Cref{prop:Continuous_Extension_Localizing}(2), this square is $F(Q)$. As noted after \Cref{thm:Tamme_Excision}, the hypothesis that $\Ind(f)$ is a localization is not needed.
+	\end{proof}
+
+	\section{Localizing invariants as sheaves}
+	\label[section]{sec:Localizing_Invariants_Sheaves}
+
+	% Source: Talk 9 (Yiming Wang, 08.12.2026), Wang's notes, Construction 7.13--Proposition 7.15; Mathew, Lecture 5 (MPIM Bonn, 11.09.2024), Remark on the topology. The proof that pushouts along fully faithful functors are cartesian was drafted with generative AI (Claude).
+	We now explain that localizing invariants satisfy descent along fully faithful functors. The key input is that pushouts along fully faithful functors are also pullbacks, so that a fully faithful functor $A\hookrightarrow B$ exhibits $A$ as the totalization of its Čech conerve.
+
+	\begin{lemma}
+		\label[lemma]{lem:Pushout_Fully_Faithful_Cartesian}
+		In each of $\PrL_{\st}$, $\Pr^{\dual}$ and $\Cat_{\perf}$, every pushout square
+		\[
+			\begin{tikzcd}
+				B\rar["H"]\dar[hook,"i"'] & C\dar["j"]\\
+				A\rar["k"'] & A\sqcup_BC
+			\end{tikzcd}
+		\]
+		along a fully faithful functor $i$ is also a pullback square, and $j$ is again fully faithful.
+	\end{lemma}
+	\prooffor{lem:Pushout_Fully_Faithful_Cartesian}
+	\begin{proof}
+		That $j$ is fully faithful is \Cref{prop:Pushouts_Fully_Faithful} in the first two cases. Consider first $\PrL_{\st}$, and put $P := A\sqcup_BC$. Since limits in $\PrL_{\st}$ are computed in categories and $j$ is fully faithful, the pullback $A\times_PC$ is the full subcategory of $A$ on the objects $a$ such that $k(a)$ lies in the essential image of $j$. This subcategory contains the essential image of $i$, since $ki\simeq jH$. Conversely, by pasting of pushouts, the cofibers of $i$ and $j$ in $\PrL_{\st}$ are identified, compatibly with $k$. If $k(a)$ lies in the image of $j$, then the image of $a$ in $\cofib(i)$ vanishes, so $a$ lies in the image of $i$ by \Cref{prop:Localization_Sequences_PrL}(1). Hence $A\times_PC\simeq B$, as claimed.
+
+		In $\Pr^{\dual}$, pushouts are computed in $\PrL_{\st}$ (\Cref{prop:Prdual_Colimits}), and by \Cref{prop:Dualizable_Pullbacks}(1) the pullback in $\Pr^{\dual}$ is the largest dualizable full subcategory of $A\times_PC\simeq B$ whose projections to $A$ and $C$ are strongly continuous. This is all of $B$.
+
+		In $\Cat_{\perf}$, the functor $\Ind\colon\Cat_{\perf}\to\Pr^{\dual}$ preserves pushouts (\Cref{prop:Ind_Compact_Adjunction}(1)), and $f$ is fully faithful if and only if $\Ind(f)$ is (\Cref{rem:Ind_Fully_Faithful_Localization}). Hence $\Ind$ sends the square to a pushout square in $\Pr^{\dual}$ along a fully faithful functor, which is a pullback square by the previous case. Since $\Ind$ is fully faithful, it reflects limits, so the original square is a pullback square, and $j$ is fully faithful.
+	\end{proof}
+
+	For a morphism $f\colon x\to y$ in a category with pushouts, we write $y^{\bullet}$ for its Čech conerve, i.e.\ the cosimplicial object with $y^n=y\sqcup_x\cdots\sqcup_xy$, the pushout of $n+1$ copies of $y$ (\Cref{sec:Cubes_Cech}).
+
+	\begin{corollary}
+		\label[corollary]{cor:Fully_Faithful_Tot}
+		Let $i\colon A\hookrightarrow B$ be a fully faithful functor in $\PrL_{\st}$, $\Pr^{\dual}$ or $\Cat_{\perf}$, with Čech conerve $B^{\bullet}$. Then $i$ exhibits $A$ as the totalization $\lim_{\simp}B^{\bullet}$.
+	\end{corollary}
+	\prooffor{cor:Fully_Faithful_Tot}
+	\begin{proof}
+		Apply \Cref{lem:Cech_Conerve_Tot} to the class of fully faithful functors: it is closed under pushouts, and pushout squares along fully faithful functors are cartesian, by \Cref{lem:Pushout_Fully_Faithful_Cartesian}.
+	\end{proof}
+
+	\begin{construction}
+		\label[construction]{constr:Fully_Faithful_Topology}
+		We say that a presheaf $\Phi$ on $\Cat_{\perf}\catop$, i.e.\ a functor $\Phi\colon\Cat_{\perf}\to\Ee$, satisfies \emph{descent along fully faithful functors} if for every fully faithful functor $A\hookrightarrow B$ with Čech conerve $B^{\bullet}$, the map $\Phi(A)\to\lim_{\simp}\Phi(B^{\bullet})$ is an isomorphism; similarly for functors $\Pr^{\dual}\to\Ee$. For an uncountable regular cardinal $\kappa$, the category $(\Cat_{\perf})^{\kappa}$ of $\kappa$-compact objects is essentially small and closed under pushouts, and pushouts of fully faithful functors are fully faithful. Hence the fully faithful functors form a pretopology on $((\Cat_{\perf})^{\kappa})\catop$, whose covers are single fully faithful functors $A\hookrightarrow B$; we write $\tau$ for the Grothendieck topology it generates. A presheaf of animae on $((\Cat_{\perf})^{\kappa})\catop$ is a $\tau$-sheaf if and only if it satisfies descent along fully faithful functors between $\kappa$-compact objects. Indeed, by \href{https://animarium.org/tag/028Q/}{[Topos, Proposition~6.15]}, descent along a cover is equivalent to locality with respect to the inclusion $R\subseteq h_A$ of the sieve it generates, and since covers are stable under base change, the same holds for all base changes of this inclusion. Every $\tau$-covering sieve $S$ on $A$ contains such a sieve $R$. Writing $S$ as a colimit of representables, the inclusion $R\subseteq S$ is a colimit of base changes of $R\subseteq h_A$, so a presheaf satisfying descent is local with respect to $R\subseteq S$ and $R\subseteq h_A$, and hence with respect to $S\subseteq h_A$.
+	\end{construction}
+
+	By \Cref{cor:Fully_Faithful_Tot}, every representable functor $\Hom(C,-)$ satisfies descent along fully faithful functors, so the topology $\tau$ is subcanonical.
+
+	\begin{proposition}
+		\label[proposition]{prop:Localizing_Invariants_Descent}
+		Let $\Ee$ be a stable category and $F\colon\Cat_{\perf}\to\Ee$ a localizing invariant. Then $F^{\cont}\colon\Pr^{\dual}\to\Ee$ and $F\colon\Cat_{\perf}\to\Ee$ satisfy descent along fully faithful functors.
+	\end{proposition}
+	\prooffor{prop:Localizing_Invariants_Descent}
+	\begin{proof}
+		Let $C\hookrightarrow D$ be a fully faithful functor in $\Pr^{\dual}$. Each term of its Čech conerve $D^{\bullet}$ is obtained from the previous one by a pushout along a fully faithful functor, by \Cref{lem:Pushout_Fully_Faithful_Cartesian}. Hence by \Cref{prop:Localizing_Pushout_Fully_Faithful}, the canonical map from the Čech conerve of $F^{\cont}(C)\to F^{\cont}(D)$ in $\Ee$ to the cosimplicial object $F^{\cont}(D^{\bullet})$, induced by the universal property of pushouts, is an isomorphism in every degree, hence an isomorphism of cosimplicial objects. Since $\Ee$ is stable, \Cref{lem:Cech_Conerve_Tot} gives $F^{\cont}(C)\simeq\lim_{\simp}F^{\cont}(D^{\bullet})$. For $F$, note that $\Ind$ preserves pushouts and fully faithful functors, as in the proof of \Cref{lem:Pushout_Fully_Faithful_Cartesian}, so it sends Čech conerves of fully faithful functors to Čech conerves of fully faithful functors; and $F\simeq F^{\cont}\circ\Ind$ by \Cref{prop:Continuous_Extension_Localizing}(2).
+	\end{proof}
+
+	\section{The continuous extension as a right Kan extension}
+	\label[section]{sec:Continuous_Extension_Kan}
+
+	% Source: Talk 9 (Yiming Wang, 08.12.2026), Wang's notes, Theorems 7.16 and 7.17; Mathew, Lecture 5, and Efimov, Lecture 9 (MPIM Bonn, 2024); Efimov, arXiv v4, Section 8. The reduction to kappa-compact objects and the observation that no accessibility is needed were drafted with generative AI (Claude).
+	Finally, we characterize $F^{\cont}$ by a universal property: it is the right Kan extension of $F$ along $\Ind$. We use the following description of the $\kappa$-compact dualizable categories, which we will prove in \Cref{chap:Aleph_1_Presentability}.
+
+	\begin{theorem}[{\cite[Theorem~3.6]{Efimov_Large_Categories}; see also \cite[Theorem~3.1]{Ramzi_Dualizable_Presentable}}]
+		\label[theorem]{thm:Dualizable_Kappa_Compact}
+		The category $\Pr^{\dual}$ is $\aleph_1$-presentable. Moreover, for an uncountable regular cardinal $\kappa$ and a dualizable category $C$, the following are equivalent:
+		\begin{enumerate}
+			\item $C$ is a $\kappa$-compact object of $\Pr^{\dual}$;
+			\item $C$ is a $\kappa$-compact object of $\PrL_{\st,\kappa}$;
+			\item $C$ is dualizable in $\PrL_{\st,\kappa}$;
+			\item there is a short exact sequence $C\to\Ind(A)\to\Ind(B)$ of dualizable categories with $A$ and $B$ $\kappa$-compact objects of $\Cat_{\perf}$.
+		\end{enumerate}
+	\end{theorem}
+
+	\begin{lemma}
+		\label[lemma]{lem:Ind_Kappa_Compact}
+		For every regular cardinal $\kappa$, an object $A\in\Cat_{\perf}$ is $\kappa$-compact if and only if $\Ind(A)$ is a $\kappa$-compact object of $\Pr^{\dual}$.
+	\end{lemma}
+	\prooffor{lem:Ind_Kappa_Compact}
+	\begin{proof}
+		By \Cref{prop:Ind_Compact_Adjunction}, $\Ind$ is fully faithful and left adjoint to $(-)^{\omega}$, which preserves filtered colimits by \Cref{prop:Compact_Objects_Filtered_Colimits}. If $A$ is $\kappa$-compact, then $\Hom(\Ind(A),\colim_iC_i)\simeq\Hom(A,\colim_iC_i^{\omega})\simeq\colim_i\Hom(\Ind(A),C_i)$ for $\kappa$-filtered diagrams in $\Pr^{\dual}$. Conversely, if $\Ind(A)$ is $\kappa$-compact, then for a $\kappa$-filtered diagram $A_i$ in $\Cat_{\perf}$ we have $\Hom(A,\colim_iA_i)\simeq\Hom(\Ind(A),\colim_i\Ind(A_i))\simeq\colim_i\Hom(A,A_i)$, using that $\Ind$ is fully faithful and preserves colimits.
+	\end{proof}
+
+	\begin{theorem}
+		\label[theorem]{thm:Continuous_Extension_Right_Kan}
+		Let $\Ee$ be a stable category admitting small limits, and let $F\colon\Cat_{\perf}\to\Ee$ be a localizing invariant. Then $F^{\cont}$ is the right Kan extension of $F$ along $\Ind\colon\Cat_{\perf}\to\Pr^{\dual}$. More precisely, for every dualizable category $C$, the maps $F^{\cont}(C)\to F^{\cont}(\Ind(A))\simeq F(A)$ induced by strongly continuous functors $\varphi\colon C\to\Ind(A)$ exhibit $F^{\cont}(C)$ as the limit of $F(A)$ over the category of pairs $(A,\varphi)$.
+	\end{theorem}
+	\prooffor{thm:Continuous_Extension_Right_Kan}
+	\begin{proof}
+		Fix $C$, and choose an uncountable regular cardinal $\kappa$ such that $C$ is $\kappa$-compact in $\Pr^{\dual}$; this is possible since $\Pr^{\dual}$ is accessible (\Cref{thm:Dualizable_Kappa_Compact}). Write $C\!\downarrow\!\Ind$ for the category of pairs $(A,\varphi)$ as in the statement, and $(C\!\downarrow\!\Ind)^{\kappa}$ for its full subcategory on the pairs with $A$ $\kappa$-compact; the latter is essentially small. We first show that the inclusion $(C\!\downarrow\!\Ind)^{\kappa}\subseteq C\!\downarrow\!\Ind$ is initial, so that both limits agree and exist. Let $(A,\varphi)$ be a pair. Since $\Cat_{\perf}$ is compactly generated \cite[Proposition~1.4(3)]{Efimov_Large_Categories}, $A$ is the colimit of the $\kappa$-filtered diagram of $\kappa$-compact objects $A'$ over $A$. Since $\Ind$ preserves colimits and $C$ is $\kappa$-compact, the induced map
+		\[
+			\colim_{A'\to A}\Hom(C,\Ind(A'))\longrightarrow\Hom(C,\Ind(A))
+		\]
+		is an isomorphism. The category of $\kappa$-compact pairs over $(A,\varphi)$ is the total category of the left fibration over the category of $\kappa$-compact objects $A'\to A$ classifying the functor
+		\[
+			(A'\to A)\longmapsto\fib_{\varphi}\bigl(\Hom(C,\Ind(A'))\to\Hom(C,\Ind(A))\bigr).
+		\]
+		Its classifying anima is the colimit of these fibers. Since colimits of animae are stable under base change, this is the fiber over $\varphi$ of the above isomorphism, which is contractible. By the dual of Quillen's Theorem~A \cite[Theorem~4.1.3.1]{lurie2009HTT}, the inclusion is initial.
+
+		By \Cref{thm:Dualizable_Kappa_Compact}, there is a short exact sequence $C\hookrightarrow D\to\Ind(B)$ with $D=\Ind(D^{\omega})$ and $D^{\omega}$ and $B$ $\kappa$-compact in $\Cat_{\perf}$. Let $D^{\bullet}$ be the Čech conerve of $C\hookrightarrow D$ in $\Pr^{\dual}$. Each $D^n$ receives $n+1$ strongly continuous functors from $D$, whose right adjoints are jointly conservative, since $D^n$ is the limit of these right adjoints in categories. Hence $D^n$ is generated under colimits by the images of the compact objects of $D$, which are compact, so $D^n$ is compactly generated. Moreover, $D^n$ is $\kappa$-compact in $\Pr^{\dual}$, as a finite colimit of $\kappa$-compact objects (\Cref{lem:Ind_Kappa_Compact}). Hence $D^n\simeq\Ind((D^n)^{\omega})$ with $(D^n)^{\omega}$ $\kappa$-compact in $\Cat_{\perf}$, again by \Cref{lem:Ind_Kappa_Compact}.
+
+		Consider the presheaf of animae $\Phi_C(A):=\Hom_{\Pr^{\dual}}(C,\Ind(A))$ on $((\Cat_{\perf})^{\kappa})\catop$. Its category of elements is $(C\!\downarrow\!\Ind)^{\kappa}$, so $\Phi_C$ is the colimit of the representable presheaves $\Hom_{\Cat_{\perf}}(A,-)$ over the opposite of this category. For $x\in\Ee$, let $H_x(A):=\Hom_{\Ee}(x,F(A))$. By the first paragraph, we obtain
+		\[
+			\Hom_{\Ee}\Big(x,\lim_{(A,\varphi)\in C\downarrow\Ind}F(A)\Big)\simeq\lim_{(A,\varphi)\in(C\downarrow\Ind)^{\kappa}}H_x(A)\simeq\Nat(\Phi_C,H_x).
+		\]
+		Both $\Phi_C$ and $H_x$ are $\tau$-sheaves for the topology of \Cref{constr:Fully_Faithful_Topology}: $H_x$ by \Cref{prop:Localizing_Invariants_Descent}, and $\Phi_C$ because $\Ind$ sends Čech conerves of fully faithful functors to Čech conerves of fully faithful functors, which are totalizations by \Cref{cor:Fully_Faithful_Tot}. The functor $C\to D$ defines a map $\Hom_{\Cat_{\perf}}(D^{\omega},-)\simeq\Hom_{\Pr^{\dual}}(D,\Ind(-))\to\Phi_C$ of $\tau$-sheaves, which is locally surjective: given $\varphi\colon C\to\Ind(A)$, the pushout $\Ind(A)\sqcup_CD$ is compactly generated and $\kappa$-compact by the argument of the previous paragraph, so it is $\Ind(A')$ for a $\kappa$-compact $A'$, the functor $A\to A'$ is fully faithful by \Cref{lem:Pushout_Fully_Faithful_Cartesian} and \Cref{rem:Ind_Fully_Faithful_Localization}, and the image of $\varphi$ in $\Phi_C(A')$ factors through $D$. Hence it is an effective epimorphism in the $\infty$-topos of $\tau$-sheaves \href{https://animarium.org/tag/028S/}{[Topos, Lemma~6.17]}, and $\Phi_C$ is the colimit of its Čech nerve in $\tau$-sheaves \cite[Corollary~6.2.3.5]{lurie2009HTT}. The terms of this Čech nerve are representable by the $(D^n)^{\omega}$: for instance,
+		\[
+			\Hom(D,\Ind(A))\times_{\Hom(C,\Ind(A))}\Hom(D,\Ind(A))\simeq\Hom(D\sqcup_CD,\Ind(A))\simeq\Hom_{\Cat_{\perf}}\big((D^1)^{\omega},A\big).
+		\]
+		Consequently,
+		\[
+			\Nat(\Phi_C,H_x)\simeq\lim_{\simp}H_x\big((D^{\bullet})^{\omega}\big)\simeq\lim_{\simp}\Hom_{\Ee}\big(x,F^{\cont}(D^{\bullet})\big)\simeq\Hom_{\Ee}\big(x,F^{\cont}(C)\big),
+		\]
+		using $F\simeq F^{\cont}\circ\Ind$ and \Cref{prop:Localizing_Invariants_Descent} for $F^{\cont}$ in the last step. Unwinding the identifications, the composite isomorphism $\Hom_{\Ee}(x,F^{\cont}(C))\simeq\Hom_{\Ee}(x,\lim_{(A,\varphi)}F(A))$ is induced by the maps in the statement. By the Yoneda lemma, these maps exhibit $F^{\cont}(C)$ as the limit.
+	\end{proof}
+
+	\begin{remark}
+		\label[remark]{rem:Continuous_Extension_Kan_Hypotheses}
+		In Wang's notes, $\Ee$ is assumed presentable and $F$ accessible, and Efimov assumes $\Ee$ accessible and $F$ accessible \cite[Theorem~8.16]{Efimov_Large_Categories}. The proof above uses neither assumption: the cardinal $\kappa$ only needs to be chosen such that $C$ is $\kappa$-compact, separately for each $C$. In particular, \Cref{thm:Continuous_Extension_Right_Kan} gives another proof that a localizing invariant of dualizable categories is determined by its restriction to compactly generated categories.
+	\end{remark}

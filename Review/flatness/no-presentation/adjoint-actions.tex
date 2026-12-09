@@ -1,0 +1,27 @@
+% AI-drafted by Codex, 2 December 2026. Replace the material after the definition
+% of the two adjoint string categories up to the section on recollements.
+% Source: HCT, Construction 5.5 (working revision); Haine, Recollection 1.14.
+\begin{construction}
+	\label[construction]{constr:Tensor_On_Adjoint_Strings}
+	Fix a presentable category $D$. Tensoring with $D$ in the symmetric monoidal $2$-category $\PrL$ gives a $2$-functor $D\otimes-\colon\PrL\to\PrL$ \cite[Construction~5.5]{Cnossen_Higher_Category_Theory}. Indeed, restriction along the universal bilinear functor $D\times C\to D\otimes C$ is an equivalence from $\Fun^{\colim}(D\otimes C,E)$ to the category of bilinear functors to $E$ by \Cref{thm:Lurie_Tensor_Product}. Here and below, bilinear means colimit-preserving in each variable. Applying the same universal property with target $\Fun([m],E)$ identifies families of natural transformations, since colimits there are pointwise. Substitution of bilinear functors and restriction in $[m]$ give the functoriality of the tensor. In particular, for $\tau\colon L\to L'$ between left adjoints $C\to E$, the identification
+	\[
+		(D\otimes\tau)_{d\otimes x}\simeq d\otimes\tau_x
+	\]
+	is natural in $(d,x)$ and determines $D\otimes\tau$ by full faithfulness of restriction.
+
+	On right adjoints we use $D\otimes C\simeq\Fun^{\lim}(D\catop,C)$ and postcomposition, on functors and on natural transformations \cite[Recollection~1.14]{haine2021nonabelian}. To see how the two actions are related, let $Y\in D\otimes E$. Its associated diagram is characterized by
+	\[
+		\Hom_E(e,Y(d))\simeq\Hom_{D\otimes E}(d\otimes e,Y).
+	\]
+	Indeed, the right side is represented in $e$ by the right adjoint of $d\otimes-$ evaluated at $Y$. It sends colimits in $d$ to limits, giving the indicated diagram by Yoneda. This is the equivalence of \cite[Proposition~4.8.1.17]{lurie2016HA}: in its proof the universal bilinear functor is curried by taking the right adjoint in its second variable.
+
+	If $L\colon C\rightleftarrows E\colon R$ is an adjunction, the diagram of $(D\otimes L)^R Y$ satisfies
+	\[
+		\Hom_{D\otimes C}(d\otimes x,(D\otimes L)^R Y)
+		\simeq\Hom_{D\otimes E}(d\otimes Lx,Y)
+		\simeq\Hom_C(x,RY(d)).
+	\]
+	Thus $(D\otimes L)^R$ is postcomposition with $R$. For $\tau\colon L\to L'$, precomposition with $d\otimes\tau_x$ on the middle term corresponds on the right to postcomposition with $\tau^R_{Y(d)}$, where $\tau^R\colon (L')^R\to R$ is its conjugate. Yoneda therefore identifies the conjugate of $D\otimes\tau$ with postcomposition by $\tau^R$. These identifications are natural on mapping categories: they are induced by the adjunction equivalences of mapping animae and evaluation, also for diagrams of transformations. This identifies the postcomposition action $D\otimes^{\mathrm R}-$ with conjugation of the left action under $(\PrL)^{\mathrm{co}\,\mathrm{op}}\simeq\PrR$ (the terminal-source case of \cite[Theorem~5.3.6, arXiv v1]{Abellan_Gagna_Haugseng_Straightening}).
+
+	When $C$ is stable, the limit-preserving diagrams form a stable category: they are closed under zero objects, fibers and cofibers computed pointwise, since limits between stable categories preserve finite colimits. Hence these actions restrict to the stable sub-$2$-categories. For $D$ stable the stable tensor has unit $\Sp$. In our string models, a $2$-functor gives a map of simplicial categories and hence, by unstraightening, a cartesian-morphism-preserving functor over $\simp$. We use the same notation for the resulting functors on $\Str^L$ and $\Str^R$.
+\end{construction}
