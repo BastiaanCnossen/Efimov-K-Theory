@@ -184,7 +184,11 @@
 
 	Now let $V\colon\mathbb{A}\to\bbCat$ be a $2$-functor, and for every object $a$ of $\mathbb{A}$ let $j_a\colon U_a\hookrightarrow V(a)$ be the inclusion of a full subcategory closed under isomorphisms. We assume that $V(e)$ carries $U_a$ into $U_b$ for every isomorphism $e\colon a\to b$ in $\mathbb{A}$.
 
-	For a $1$-cell $p\colon a\to b$ and $x\in U_a$, a reflection of $V(p)x$ into $U_b$ is called a \emph{reflection over $p$}.
+	For a $1$-cell $p\colon a\to b$ and $x\in U_a$, a reflection of $V(p)x$ into $U_b$ is called a \emph{reflection over $p$}. If these exist for every $x\in U_a$, then \Cref{lem:Universal_Arrows_In_Functor_Categories} gives a reflection functor $L_p\colon U_a\to U_b$ with unit
+	\[
+		\eta_p\colon V(p)\circ j_a\longrightarrow j_b\circ L_p,
+	\]
+	whose component at $x$ exhibits $L_p x$ as a reflection of $V(p)x$ into $U_b$.
 
 	The condition needed for composition is that applying the next functor and reflecting again gives a reflection for the composite. More precisely, let $p\colon a\to b$ and $q\colon b\to c$ be composable $1$-cells, and let $x\in U_a$. Suppose that $\eta\colon V(p)x\to u$ exhibits $u$ as a reflection over $p$, and $\nu\colon V(q)u\to v$ exhibits $v$ as a reflection over $q$. We say that \emph{reflections are closed under pasting} if, for every such choice, the composite
 	\[
@@ -194,18 +198,13 @@
 
 	\begin{theorem}
 		\label[theorem]{thm:Universal_Arrows_Two_Functor}
-		In this situation, suppose that reflections over every $1$-cell exist for all objects of the subcategories $U_a$, and that reflections are closed under pasting. Then there is a $2$-functor $U\colon\mathbb{A}\to\bbCat$ with $U(a)=U_a$ for every object $a$, and for every $1$-cell $p\colon a\to b$ a pointwise reflection
+		Suppose that reflections exist over every $1$-cell and are closed under pasting. Then the reflection functors assemble into a $2$-functor
 		\[
-			\eta_p\colon V(p)\circ j_a\longrightarrow j_b\circ U(p).
+			U\colon\mathbb{A}\to\bbCat,\qquad U(a)=U_a,\qquad U(p)=L_p.
 		\]
-		Thus the component at $x\in U_a$ exhibits $U(p)x$ as a reflection of $V(p)x$ into $U_b$.
-
-		Moreover, let $\mathbb{B}\subseteq\mathbb{A}$ be a sub-$2$-category such that $V(p)$ carries $U_a$ into $U_b$ for every $1$-cell $p\colon a\to b$ of $\mathbb{B}$. Then the restriction of $U$ to $\mathbb{B}$ is isomorphic to the $2$-functor of \Cref{lem:Two_Subfunctors} for the restriction of $V$ to $\mathbb{B}$, compatibly with the identification of the values.
 	\end{theorem}
 	\prooffor{thm:Universal_Arrows_Two_Functor}
 	\begin{proof}
-		For every $1$-cell $p\colon a\to b$, \Cref{lem:Universal_Arrows_In_Functor_Categories} gives a functor $L_p\colon U_a\to U_b$ and a pointwise reflection $\eta_p\colon V(p)j_a\to j_{b}L_p$.
-
 		Let $\pi\colon\mathbb{X}\to\mathbb{A}$ be the unstraightening of $V$, and let $\mathbb{U}\subseteq\mathbb{X}$ be the full sub-$2$-category on the objects of the subcategories $U_a$. As in the proof of \Cref{lem:Two_Subfunctors}, these objects are closed under isomorphism in $\mathbb{X}$, and the restriction of $\pi$ to $\mathbb{U}$ has right fibrations on categories of morphisms. For $x\in U_a$, form the composite
 		\[
 			\bar p_x\colon x\longrightarrow V(p)x\xrightarrow{\;\eta_{p,x}\;}L_{p}x
@@ -219,6 +218,11 @@
 		is an isomorphism. Choose a reflection $v$ of $V(q)L_{p}x$ into $U_c$, with unit $\nu$. Precomposition with $\nu$ identifies the source with $\Hom_{U_c}(v,z)$. By closure under pasting, precomposition with $\nu\circ V(q)\eta_{p,x}$ identifies the target with the same anima. Thus the displayed map is an isomorphism.
 
 		Consequently, $\mathbb{U}\to\mathbb{A}$ is a cocartesian fibration in categories. Its straightening $U\colon\mathbb{A}\to\bbCat$ satisfies $U(a)=U_a$ (\Cref{thm:Two_Straightening}). The natural family of cocartesian lifts $\bar p_x$ identifies its transport $U(p)$ with $L_p$, so $\eta_p$ gives the required pointwise reflection.
-
-		If $V(p)$ preserves the chosen subcategories, the reflection units can be taken to be identities, and $\bar p_x$ is a cocartesian lift in $\mathbb{X}$. Over $\mathbb{B}$, the construction is therefore precisely that of \Cref{lem:Two_Subfunctors}. Naturality of straightening in the base gives the final assertion.
 	\end{proof}
+
+	\begin{remark}[Restriction to preserved subcategories]
+		\label[remark]{rem:Reflections_And_Subfunctors}
+		Let $\mathbb{B}\subseteq\mathbb{A}$ be a sub-$2$-category such that $V(p)$ carries $U_a$ into $U_b$ for every $1$-cell $p\colon a\to b$ of $\mathbb{B}$. Then the $2$-functor $U$ constructed above restricts on $\mathbb{B}$ to the subfunctor of $V|_{\mathbb{B}}$ given by \Cref{lem:Two_Subfunctors}, compatibly with the identifications of its values with $U_a$.
+
+		Indeed, over $\mathbb{B}$ the reflection units can be taken to be identities. The lifts $\bar p_x$ in the proof are then cocartesian in $\mathbb{X}$, so the construction agrees with that of \Cref{lem:Two_Subfunctors}. The assertion follows from naturality of straightening in the base.
+	\end{remark}

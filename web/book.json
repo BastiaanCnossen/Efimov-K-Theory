@@ -1414,6 +1414,11 @@
       "Reflections closed under pasting give a 2-functor"
     ],
     [
+      "rem:Reflections_And_Subfunctors",
+      "reflections-on-preserved-subcategories",
+      "Reflections agree with restriction on preserved subcategories"
+    ],
+    [
       "prop:Flatness_Universal_Extension",
       "tensoring-via-universal-squares",
       "Tensoring accessible functors via universal squares"
