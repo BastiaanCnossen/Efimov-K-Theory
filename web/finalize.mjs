@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {validateReaderShell} from '../../../Animarium/publication/reader-shell-v1/install.mjs';
 import crypto from 'node:crypto';
-import {parseAux} from '../../../Animarium/publication/latex-web-v1/source.mjs';
+import {parseAux, uncomment} from '../../../Animarium/publication/latex-web-v1/source.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.resolve(process.argv[2] || path.join(root,'output/web'));
@@ -78,7 +78,25 @@ const proofCount=inventory.chapters.flatMap(chapter=>chapter.proofs).length;
 for(const chapter of inventory.chapters){
   const rendered=chapter.sections.map(section=>fs.readFileSync(path.join(output,'section',chapter.id,section.id,'index.html'),'utf8')).join('');
   if((rendered.match(/<details class="proof"/g)||[]).length!==chapter.proofs.length)throw new Error(`Proof count differs in ${chapter.id}`);
-  const source=fs.readFileSync(path.join(root,chapter.source),'utf8');
+  const source=uncomment(fs.readFileSync(path.join(root,chapter.source),'utf8'));
+  for(const [index,section] of chapter.sections.entries()){
+    const body=fs.readFileSync(path.join(output,'section',chapter.id,section.id,'index.html'),'utf8');
+    const sectionSource=source.slice(section.start,chapter.sections[index+1]?.start??source.length);
+    for(const level of ['subsection','subsubsection']){
+      for(const starred of [false,true]){
+        const command='\\'+level+(starred?'*':'')+'{';
+        const expected=sectionSource.split(command).length-1;
+        const actual=(body.match(new RegExp(`<h[1-6]\\b[^>]*class="${starred?'like':''}${level}Head"`,'g'))||[]).length;
+        if(actual!==expected)throw new Error(`Incomplete ${level} content in section ${section.label}`);
+      }
+    }
+    for(const match of sectionSource.matchAll(/\\label\[(?:sub)+section\]\{([^}]+)\}/g)){
+      if(!body.includes(`id="${match[1]}"`))throw new Error(`Missing subsection anchor ${match[1]}`);
+    }
+    for(const entry of chapter.entries.filter(entry=>entry.sectionId===section.id)){
+      if(!body.includes(`id="${entry.label}"`))throw new Error(`Result missing from its complete section: ${entry.label}`);
+    }
+  }
   for(const match of source.matchAll(/\\label\{([^}]+)\}/g)){
     const label=compiledLabels.get(match[1]);
     if(label?.kind==='equation'&&!rendered.includes(`\\tag{${label.number}}`)&&!rendered.includes(`data-equation-label="${match[1]}" data-equation-number="${label.number}"`))throw new Error(`Equation number not pinned to the PDF: ${match[1]}`);

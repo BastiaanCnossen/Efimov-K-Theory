@@ -75,13 +75,13 @@ for(const descriptor of book.chapters){
   entries.push({label,id:record[1],title:record[2],kind:match[1],number:labels.get(label).number,start:match.index,named:Boolean(name),chapterId:descriptor.id});
  }
  const sections=descriptor.sections.map(([label,id,description,title,level='section'])=>{
-  if(!['section','subsection'].includes(level))throw new Error(`Unsupported heading level ${level}`);
-  const heading='\\'+level;
-  const start=source.indexOf(`\\label[${level}]{${label}}`),command=source.lastIndexOf(heading+'{',start);
+  if(level!=='section')throw new Error(`Only sections have reading pages: ${label}`);
+  const heading='\\section';
+  const start=source.indexOf(`\\label[section]{${label}}`),command=source.lastIndexOf(heading+'{',start);
   if(start<0||command<0||!labels.has(label))throw new Error(`Missing section ${label}`);
   return {label,id,description,level,title:title||group(source,command+heading.length).value,start:command,number:labels.get(label).number,chapterId:descriptor.id};
  });
- if([...source.matchAll(/\\(?:sub)?section\{/g)].length!==sections.length)throw new Error(`Section registry gap in ${descriptor.source}`);
+ if([...source.matchAll(/\\section\{/g)].length!==sections.length)throw new Error(`Section registry gap in ${descriptor.source}`);
  for(const entry of entries)entry.sectionId=sections.findLast(section=>section.start<entry.start)?.id;
  const proofs=[...source.matchAll(/\\prooffor\{([^}]+)\}(?:\[([^\]]+)\])?/g)].map(match=>({label:match[1],variant:match[2]||'proof',start:match.index}));
  if(proofs.length!==[...source.matchAll(/\\begin\{proof\}/g)].length)throw new Error(`Every proof needs explicit ownership in ${descriptor.source}`);

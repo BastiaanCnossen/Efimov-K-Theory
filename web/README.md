@@ -71,9 +71,15 @@ when the mathematical sources have not changed since their compilation.
 The generated `_meta/source-build.json` records source hashes for each build,
 so the converted edition can be checked against the current manuscript.
 
-Numbered subsections can also have reading pages: register them in `sections` with
-a fifth tuple field `"subsection"` (after the display title). Their existing IDs and
-URLs remain stable when a section becomes a subsection.
+Only sections have reading pages and appear in chapter navigation. Numbered and
+unnumbered subsections stay in their parent section, with their headings and
+anchors. Do not register subsections in `sections`. References to a subsection
+or an equation within it point into the complete section page.
+
+When a former section becomes a subsection, remove its section registration and
+record redirects for its published URL and fragments in Animarium's retirement
+registry. The two former subsection pages in Chapter 10 now redirect into
+Section 10.2.
 
 Removed section pages can be kept as `aliases` in `book.json`, with their old
 path and fragments pointing to a current labelled reading context. These pages
@@ -111,7 +117,7 @@ fails the build.
 ## Validation and limits
 
 `finalize.mjs` checks every local link and HTML fragment, exact route coverage,
-result and proof counts, PDF equation numbering, the reader receipt,
+result and proof counts, subsection coverage within each section, PDF equation numbering, the reader receipt,
 non-adjacent proof ownership and multiple proof variants. It rejects conversion
 residue rather than silently ignoring it. Browser checks additionally exercise
 the real MathJax renderer, diagrams and shared reader controls.

@@ -30,3 +30,18 @@ The final PDF build succeeded without undefined references, unresolved citations
 - Shared reader browser tests passed for pointer, touch, keyboard, persistence, denied storage, light/dark modes and formula copying.
 - The manuscript source hashes match the final web build manifest. The committed PDF is the PDF embedded in the validated candidate.
 - Publication preflight and installation preserve all 376 locked routes. Allocation added 60 permanent entry tags; the registry check validated all 3,942 tag routes.
+
+## Follow-up correction, 10 December 2026
+
+The author identified a web hierarchy defect missed by the preceding review: the
+two numbered subsections in Chapter 10 had been registered and split into separate
+reading pages. Section 10.2 consequently contained only its introduction. The nine
+unnumbered subsections in Chapters 1 and 5 were unaffected.
+
+The adapter now splits only at section headings, keeps all subsection headings and
+content in the parent section, and rejects subsection page registrations. The
+chapter page lists only Sections 10.1--10.3. Build validation checks subsection
+coverage and anchors within every section. Browser verification finds all seven
+results and 316 formulas in the complete Section 10.2, matching the combined formula
+count of the three former pages, without MathJax errors. The obsolete URLs and
+their fragments are redirected into Section 10.2 through Animarium's address ledger.

@@ -1798,20 +1798,6 @@
           "Constructing reflections and proving their compatibility with composition to extend tensoring to accessible functors."
         ],
         [
-          "subsec:Flatness_Individual_Reflections",
-          "reflections-for-an-individual-functor",
-          "The comma category constructs the reflection defining the tensor of an accessible functor.",
-          "Reflections for an individual functor",
-          "subsection"
-        ],
-        [
-          "sec:Flatness_Composition",
-          "compatibility-with-composition",
-          "Flatness makes reflections closed under pasting, giving a 2-functor on accessible functors.",
-          "Compatibility with composition",
-          "subsection"
-        ],
-        [
           "sec:Flatness_AB6_Mate",
           "the-proof-of-the-theorem",
           "The (AB6) comparison is a mate of a square of right adjoints, which tensoring carries from spectra to D."
@@ -1942,15 +1928,5 @@
       "ℵ₁-presentability of Prᵈᵘᵃˡ",
       "Chapters/11_Aleph_1_Presentability.tex"
     ]
-  ],
-  "aliases": [
-    {
-      "path": "section/dualizability-and-flatness/tensoring-accessible-functors-without-stability/index.html",
-      "targetLabel": "sec:Flatness_Composition",
-      "title": "Flatness without stability",
-      "fragments": [
-        "sec:Flatness_Without_Stability"
-      ]
-    }
   ]
 }

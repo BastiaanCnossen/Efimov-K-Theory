@@ -29,7 +29,7 @@ for(const chapter of chapters){
  const source=fs.readFileSync(path.join(root,chapter.source),'utf8');
  for(const match of source.matchAll(/\\label(?:\[[^\]]+\])?\{([^}]+)\}/g)){
   if(targets.has(match[1]))continue;
-  const previous=[...source.slice(0,match.index).matchAll(/\\label\[(?:sub)?section\]\{([^}]+)\}/g)].at(-1)?.[1];
+  const previous=[...source.slice(0,match.index).matchAll(/\\label\[section\]\{([^}]+)\}/g)].at(-1)?.[1];
   const section=chapter.sections.find(section=>section.label===previous);
   targets.set(match[1],section?sectionPage(section):chapterPage(chapter));
  }
@@ -97,7 +97,8 @@ for(const chapter of chapters){
  });
  for(const label of labels.keys())html=html.replaceAll(`id="${label.replaceAll(':','_')}"`,`id="${label}"`);
  html=html.replace(/<!--[^]*?-->/g,'');
- const headers=[...html.matchAll(/<h[234]\b[^>]*class="(?:sub)?sectionHead"[^>]*>[^]*?<\/h[234]>/g)];
+ // Subsections belong to their complete section, including their headings.
+ const headers=[...html.matchAll(/<h[234]\b[^>]*class="sectionHead"[^>]*>[^]*?<\/h[234]>/g)];
  if(headers.length!==chapter.sections.length)throw new Error(`Section heading count differs in ${chapter.id}`);
  const introduction=html.slice(0,headers[0]?.index??html.length).replace(/<h2\b[^>]*class="chapterHead"[^>]*>[^]*?<\/h2>/g,'');
  const bodies=chapter.sections.map((section,index)=>({...section,html:html.slice(headers[index].index+headers[index][0].length,headers[index+1]?.index??html.length)}));
