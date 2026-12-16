@@ -4,6 +4,14 @@ Review of 4 November 2026: see `TODO-review.md` for arguments checked, correctio
 
 The [26 November Codex report](Review/codex-check-2026-11-26-report.md) follows the numbering in the handoff.
 
+## Talk 10 (Roxanne Huang, 15.12.2026): sheaves on the real line and K-theory of products
+
+1. [ ] Review [Sections 8.5 and 8.6](Chapters/08_Localizing_Invariants.tex), drafted by Claude and revised by Codex from `Talk 10.md`, Roxanne Huang's written notes and Efimov v4, §§8.4–8.5. Both applications follow §8.1 directly. Keep the general theory of sheaves for Chapter 9. (checked by Codex, 16.12.2026, [report](Review/codex-check-talk10-2026-12-16-report.md), Recommendation and §D).
+   - [ ] Author review of the revised proofs, especially the pointwise finite sums in `lem:Rational_Graded_K_Equivalence`, chain covers in `prop:Gamma_Pullback`, and the passage from the right to the left orthogonal in `prop:Half_Line_SOD`. The original pair gives a recollement. The inclusion of the right orthogonal fails to be strongly continuous. Also check the reduction to idempotent completions in §8.6 and the example in `rem:K_Theory_Products_History`. (checked by Codex, 16.12.2026, report §§B1–B13).
+   - [ ] The revised swindle is on compact objects. `Z` is not strongly continuous, as `rem:Skyscraper_Section` shows. The paragraph following `lem:Gamma_Sheaves` explains continuous stabilization. (checked by Codex, 16.12.2026, report §§A1, B3–B6).
+   - [ ] References checked against Efimov v4, SAG, HTT, Kasprowski–Winges and Hebestreit–Lachmann–Steimle. In particular Efimov 8.18 is a proposition and 8.29 uses the opposite adjunctions. The text now points to Corollary 8.30 and gives the special case directly. (checked by Codex, 16.12.2026, report §§A1–A6).
+   - [ ] The seminar schedule confirms 15 December 2026. Huang's handout is dated 14 December. (checked by Codex, 16.12.2026, report §A).
+
 ## Review before publication (9 December 2026)
 
 - Reviewed the full change set, including Chapters 8 and 10 and Appendices B--C: no blocking mathematical issue found. See [the release review](Review/release-review-2026-12-09.md) for scope, publication fixes, and validation. Existing author-review tasks remain open.

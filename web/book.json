@@ -1504,6 +1504,86 @@
       "On the hypotheses of the Kan extension theorem"
     ],
     [
+      "thm:Half_Line_Vanishing",
+      "localizing-invariants-of-sheaves-on-a-half-open-interval",
+      "Localizing invariants of sheaves on a half-open interval vanish"
+    ],
+    [
+      "cor:Real_Line_Desuspension",
+      "sheaves-on-the-real-line-desuspend",
+      "Sheaves on the real line categorify desuspension"
+    ],
+    [
+      "def:Gamma_Topology",
+      "gamma-topologies",
+      "The γ-topologies on intervals"
+    ],
+    [
+      "lem:Gamma_Sheaves",
+      "sheaves-for-the-gamma-topology",
+      "Sheaves for the γ-topology"
+    ],
+    [
+      "lem:Rational_Skyscrapers",
+      "skyscrapers-on-the-rationals",
+      "Skyscrapers on the rationals"
+    ],
+    [
+      "def:K_Equivalence",
+      "k-equivalences",
+      "K-equivalences"
+    ],
+    [
+      "lem:K_Equivalence_Inverted",
+      "localizing-invariants-invert-k-equivalences",
+      "Localizing invariants invert K-equivalences"
+    ],
+    [
+      "lem:Rational_Graded_K_Equivalence",
+      "the-graded-functor-is-a-k-equivalence",
+      "The associated graded functor is a K-equivalence"
+    ],
+    [
+      "rem:Skyscraper_Section",
+      "the-skyscraper-section",
+      "The skyscraper section does not preserve compact objects"
+    ],
+    [
+      "prop:Gamma_Pullback",
+      "pullback-from-the-gamma-topology",
+      "Pullback from the γ-topology is fully faithful"
+    ],
+    [
+      "prop:Half_Line_SOD",
+      "a-semiorthogonal-decomposition-of-sheaves-on-a-half-open-interval",
+      "A semiorthogonal decomposition of sheaves on a half-open interval"
+    ],
+    [
+      "rem:Half_Line_Finitary",
+      "the-finitary-case",
+      "The finitary case"
+    ],
+    [
+      "lem:K_0_Products",
+      "k0-commutes-with-products",
+      "K₀ commutes with products"
+    ],
+    [
+      "thm:Localizing_Pi_0_Detection",
+      "localizing-invariants-are-detected-on-pi0",
+      "Maps of localizing invariants are detected on π₀"
+    ],
+    [
+      "cor:K_Theory_Products",
+      "k-theory-commutes-with-products",
+      "K-theory commutes with infinite products"
+    ],
+    [
+      "rem:K_Theory_Products_History",
+      "products-in-the-literature",
+      "K-theory of products in the literature"
+    ],
+    [
       "def:Cube",
       "cubes",
       "Cubes"
@@ -1761,7 +1841,7 @@
       "label": "chap:Localizing_Invariants_Dualizable",
       "source": "Chapters/08_Localizing_Invariants.tex",
       "title": "Localizing invariants of dualizable categories",
-      "description": "The continuous extension of a localizing invariant, Efimov’s extension theorem, excision, descent along fully faithful functors and the right Kan extension property.",
+      "description": "The continuous extension of a localizing invariant, Efimov’s extension theorem, excision, descent along fully faithful functors, the right Kan extension property, sheaves on the real line and K-theory of infinite products.",
       "sections": [
         [
           "sec:Continuous_Extension",
@@ -1782,6 +1862,16 @@
           "sec:Continuous_Extension_Kan",
           "the-continuous-extension-as-a-right-kan-extension",
           "The continuous extension is the right Kan extension along Ind."
+        ],
+        [
+          "sec:Sheaves_Real_Line",
+          "sheaves-on-the-real-line",
+          "Localizing invariants vanish on sheaves on a half-open interval, so sheaves on the real line desuspend them."
+        ],
+        [
+          "sec:Infinite_Products_K_Theory",
+          "k-theory-of-infinite-products",
+          "K-theory of small and of dualizable categories commutes with infinite products."
         ]
       ]
     },

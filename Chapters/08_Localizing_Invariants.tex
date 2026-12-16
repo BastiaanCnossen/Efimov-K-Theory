@@ -1,10 +1,12 @@
 	\chapter{Localizing invariants of dualizable categories}
 	\label[chapter]{chap:Localizing_Invariants_Dualizable}
 
-	% Source: Talk 9 (Yiming Wang, 08.12.2026) and Yiming Wang's written notes of the talk; Mathew, Lecture 5 (MPIM Bonn, 11.09.2024); Efimov, arXiv v4, Section 8.
-	In this chapter we study localizing invariants of dualizable categories, and prove Efimov's theorem that every localizing invariant of small stable categories extends uniquely to dualizable categories (\Cref{thm:Efimov_Continuous_Extension}). The extension is the continuous extension $F^{\cont}$ of \Cref{def:Continuous_Extension}, and the proof is a formal consequence of the fact that continuous Calkin categories turn short exact sequences of dualizable categories into short exact sequences of small categories (\Cref{prop:Calkin_Short_Exact}).
+	% Source: Talk 9 (Yiming Wang, 08.12.2026) and Yiming Wang's written notes of the talk; Talk 10 (Roxanne Huang, 15.12.2026) and Roxanne Huang's written notes; Mathew, Lecture 5 (MPIM Bonn, 11.09.2024); Efimov, arXiv v4, Section 8.
+	In this chapter we study localizing invariants of dualizable categories and prove that every localizing invariant of small idempotent complete stable categories extends uniquely to dualizable categories. In particular we obtain Efimov's extension theorem (\Cref{thm:Efimov_Continuous_Extension}). The extension is the continuous extension $F^{\cont}$ of \Cref{def:Continuous_Extension}, and the proof is a formal consequence of the fact that continuous Calkin categories turn short exact sequences of dualizable categories into short exact sequences of small categories (\Cref{prop:Calkin_Short_Exact}).
 
 	In \Cref{sec:Continuous_Extension} we prove that $F^{\cont}$ is a localizing invariant extending $F$, and deduce the extension theorem. In \Cref{sec:Excision_Dualizable} we show that localizing invariants of dualizable categories satisfy excision, and use this to prove Tamme's excision theorem (\Cref{thm:Tamme_Excision}) for all localizing invariants. In \Cref{sec:Localizing_Invariants_Sheaves} we show that localizing invariants are sheaves for the topology whose covers are fully faithful functors, and in \Cref{sec:Continuous_Extension_Kan} we use this to show that $F^{\cont}$ is the right Kan extension of $F$ along $\Ind$. The latter characterization gives another reason why $F^{\cont}$ is independent of all choices.
+
+	The last two sections can be read directly after \Cref{sec:Continuous_Extension}. We show that K-theory commutes with infinite products by reducing the question to $K_0$ (\Cref{sec:Infinite_Products_K_Theory}). The Calkin construction already gives the reduction for the negative K-groups. For the positive K-groups we need a construction that shifts degrees in the other direction. This is the role of sheaves on the real line (\Cref{sec:Sheaves_Real_Line}).
 
 	\section{The continuous extension}
 	\label[section]{sec:Continuous_Extension}
@@ -261,7 +263,11 @@
 		\]
 		Both $\Phi_C$ and $H_x$ are $\tau$-sheaves for the topology of \Cref{constr:Fully_Faithful_Topology}: $H_x$ by \Cref{prop:Localizing_Invariants_Descent}, and $\Phi_C$ because $\Ind$ sends Čech conerves of fully faithful functors to Čech conerves of fully faithful functors, which are totalizations by \Cref{cor:Fully_Faithful_Tot}. The functor $C\to D$ defines a map $\Hom_{\Cat_{\perf}}(D^{\omega},-)\simeq\Hom_{\Pr^{\dual}}(D,\Ind(-))\to\Phi_C$ of $\tau$-sheaves, which is locally surjective: given $\varphi\colon C\to\Ind(A)$, the pushout $\Ind(A)\sqcup_CD$ is compactly generated and $\kappa$-compact by the argument of the previous paragraph, so it is $\Ind(A')$ for a $\kappa$-compact $A'$, the functor $A\to A'$ is fully faithful by \Cref{lem:Pushout_Fully_Faithful_Cartesian} and \Cref{rem:Ind_Fully_Faithful_Localization}, and the image of $\varphi$ in $\Phi_C(A')$ factors through $D$. Hence it is an effective epimorphism in the $\infty$-topos of $\tau$-sheaves \href{https://animarium.org/tag/028S/}{[Topos, Lemma~6.17]}, and $\Phi_C$ is the colimit of its Čech nerve in $\tau$-sheaves \cite[Corollary~6.2.3.5]{lurie2009HTT}. The terms of this Čech nerve are representable by the $(D^n)^{\omega}$: for instance,
 		\[
-			\Hom(D,\Ind(A))\times_{\Hom(C,\Ind(A))}\Hom(D,\Ind(A))\simeq\Hom(D\sqcup_CD,\Ind(A))\simeq\Hom_{\Cat_{\perf}}\big((D^1)^{\omega},A\big).
+			\begin{aligned}
+				\Hom(D,\Ind(A))\times_{\Hom(C,\Ind(A))}\Hom(D,\Ind(A))
+				&\simeq\Hom(D\sqcup_CD,\Ind(A))\\
+				&\simeq\Hom_{\Cat_{\perf}}\big((D^1)^{\omega},A\big).
+			\end{aligned}
 		\]
 		Consequently,
 		\[
@@ -273,4 +279,371 @@
 	\begin{remark}
 		\label[remark]{rem:Continuous_Extension_Kan_Hypotheses}
 		In Wang's notes, $\Ee$ is assumed presentable and $F$ accessible, and Efimov assumes $\Ee$ accessible and $F$ accessible \cite[Theorem~8.16]{Efimov_Large_Categories}. The proof above uses neither assumption: the cardinal $\kappa$ only needs to be chosen such that $C$ is $\kappa$-compact, separately for each $C$. In particular, \Cref{thm:Continuous_Extension_Right_Kan} gives another proof that a localizing invariant of dualizable categories is determined by its restriction to compactly generated categories.
+	\end{remark}
+
+	\section{Sheaves on the real line}
+	\label[section]{sec:Sheaves_Real_Line}
+
+	% Source: Talk 10 (Roxanne Huang, 15.12.2026) and Huang's notes, Section 1. Adapted from Efimov, arXiv v4, Sections 8.4 and 8.5, with generative AI (Claude and Codex).
+	The category $\Shv(\R;C)$ plays for desuspension the role that the Calkin category plays for suspension. Indeed, the open complement of $0$ in $[0,1)$ is homeomorphic to $\R$. Applying a localizing invariant to the resulting localization sequence will give the desired shift once we know that the middle term has vanishing localizing invariants.
+
+	For a topological space $X$, we write $\Shv(X)=\Shv(X;\Sp)$ for the category of sheaves of spectra on $X$, i.e.\ of functors $\Open(X)\catop\to\Sp$ satisfying descent for open covers. For a presentable stable category $C$, we write $\Shv(X;C):=\Shv(X)\otimes C$. This is the category of $C$-valued sheaves on $X$ by \cite[Remark~1.3.1.6 and Corollary~1.3.1.8]{SAG}, since $\Sp\otimes C\simeq C$. If $\Shv(X)$ is dualizable, then so is $\Shv(X;C)$ for every dualizable $C$, since tensor products of dualizable categories are dualizable.
+
+	% Source: Talk 10 (Roxanne Huang, 15.12.2026), following Efimov, Proposition 8.18 and Remark 8.22; Roxanne Huang's notes, Theorem 1.2.
+	\begin{theorem}[{cf.\ \cite[Proposition~8.18 and Remark~8.22]{Efimov_Large_Categories}}]
+		\label[theorem]{thm:Half_Line_Vanishing}
+		Let $C$ be dualizable. Then $\Shv([0,1);C)$ is dualizable. For every localizing invariant $G\colon\Pr^{\dual}\to\Ee$ we have
+		\[
+			G(\Shv([0,1);C))\simeq 0.
+		\]
+	\end{theorem}
+
+	The proof occupies the rest of this section. Before giving it, we deduce the consequences for the open and the closed interval. For the closed point $0\in[0,1)$ with open complement $(0,1)$, \Cref{ex:Recollement_Sheaves} gives a recollement
+	\[
+		\begin{tikzcd}[column sep=huge]
+			\Shv((0,1)) \arrow[r,shift left=2.5,"j_!"] \arrow[r,shift right=2.5,"j_*"'] & \Shv([0,1)) \arrow[l,"j^*"{description}] \arrow[r,shift left=2.5,"i^*"] \arrow[r,shift right=2.5,"i^!"'] & \Sp, \arrow[l,"i_*"{description}]
+		\end{tikzcd}
+	\]
+	with adjunctions $j_!\dashv j^*\dashv j_*$ and $i^*\dashv i_*\dashv i^!$. Here $i^*$ is the stalk at $0$, given by $i^*F\simeq\colim_{b\to0}F([0,b))$, and its right adjoint $i_*$ is fully faithful. The functor $j_!$ is fully faithful, and its essential image is the kernel of $i^*$. Since $j^*$ and $i_*$ both preserve colimits, the sequence $\Shv((0,1))\to\Shv([0,1))\to\Sp$ is a strongly continuous localization sequence. Similarly, the closed point $1\in[0,1]$ with open complement $[0,1)$ gives a strongly continuous localization sequence $\Shv([0,1))\to\Shv([0,1])\to\Sp$.
+
+	\begin{corollary}
+		\label[corollary]{cor:Real_Line_Desuspension}
+		Let $C$ be a dualizable category. Then $\Shv((0,1);C)$ and $\Shv([0,1];C)$ are dualizable, and for every localizing invariant $G\colon\Pr^{\dual}\to\Ee$ there are isomorphisms
+		\[
+			G(\Shv((0,1);C))\simeq\Omega G(C),\qquad G(\Shv([0,1];C))\simeq G(C),
+		\]
+		natural in $C$ and $G$. In particular, $K^{\cont}(\Shv(\R;C))\simeq\Omega K^{\cont}(C)$.
+	\end{corollary}
+	\prooffor{cor:Real_Line_Desuspension}
+	\begin{proof}
+		Tensoring with $C$ preserves colimits, fully faithful functors (since $C$ is flat, by the easy half of \Cref{thm:Dualizability_And_Flatness}) and strong continuity (since $C\otimes-$ preserves adjunctions in $\bbPrL_{\st}$). Tensoring the two strongly continuous localization sequences above with $C$ therefore gives strongly continuous localization sequences
+		\[
+			\Shv((0,1);C)\to\Shv([0,1);C)\to C,\qquad\Shv([0,1);C)\to\Shv([0,1];C)\to C.
+		\]
+		The middle term of the first sequence is dualizable by \Cref{thm:Half_Line_Vanishing}, so it is a short exact sequence of dualizable categories by \Cref{prop:Localization_Sequence_Dualizable}. Applying $G$ and \Cref{thm:Half_Line_Vanishing} gives $G(\Shv((0,1);C))\simeq\Omega G(C)$.
+
+		For the second sequence, we show that $\Shv([0,1])$ is dualizable. Let $U=[0,1)$ and $V=(0,1]$, with extension-by-zero functors $j_{U!}$, $j_{V!}$ and $j_{U\cap V!}$ into $\Shv([0,1])$. These are strongly continuous by \Cref{lem:Recollement_Strong_Continuity}, and every sheaf $F$ on $[0,1]$ sits in the Mayer--Vietoris cofiber sequence
+		\[
+			j_{U\cap V!}(F|_{U\cap V})\longrightarrow j_{U!}(F|_U)\oplus j_{V!}(F|_V)\longrightarrow F.
+		\]
+		Since $j_{U\cap V!}$ factors through $j_{U!}$, $\Shv([0,1])$ is generated under colimits by the images of $j_{U!}$ and $j_{V!}$. Since $\Shv(V)\simeq\Shv(U)$ by the reflection $x\mapsto1-x$, both sources are dualizable by \Cref{thm:Half_Line_Vanishing}, so $\Shv([0,1])$ is dualizable by \Cref{prop:Generation_Dualizable}. Hence so is $\Shv([0,1];C)$, and the second sequence is a short exact sequence of dualizable categories. Applying $G$ and \Cref{thm:Half_Line_Vanishing} gives the second isomorphism.
+	\end{proof}
+
+	\subsection*{Sheaves for the two coarser topologies}
+
+	% Source: Efimov, arXiv v4, discussion preceding Proposition 8.20 (the gamma-topology); terminology from microlocal sheaf theory, see Kashiwara--Schapira.
+	The proof of \Cref{thm:Half_Line_Vanishing} uses two coarser topologies on the intervals, which only remember initial or final segments.
+
+	\begin{definition}
+		\label[definition]{def:Gamma_Topology}
+		We write $[0,1)_{\gamma}$ for the set $[0,1)$ with the topology whose open subsets are the intervals $[0,b)$, $0\le b\le 1$. Similarly, $(0,1)_{\gamma}$ is the set $(0,1)$ with the open subsets $(0,b)$, and $(0,1)_{-\gamma}$ is the set $(0,1)$ with the open subsets $(a,1)$, for $0\le a,b\le1$.
+	\end{definition}
+
+	These topologies are coarser than the usual ones, so the identity maps
+	\[
+		\varphi\colon[0,1)\to[0,1)_{\gamma},\qquad\psi\colon(0,1)\to(0,1)_{-\gamma}
+	\]
+	are continuous. The frames of open subsets of $[0,1)_{\gamma}$ and $(0,1)_{\gamma}$ are both isomorphic to the poset $[0,1]$, via $b\mapsto[0,b)$ and $b\mapsto(0,b)$, so their categories of sheaves are equivalent. The reflection $x\mapsto1-x$ is a homeomorphism $(0,1)_{-\gamma}\cong(0,1)_{\gamma}$. The categories of sheaves on these spaces have the following explicit description.
+
+	\begin{lemma}
+		\label[lemma]{lem:Gamma_Sheaves}
+		Evaluation on the open subsets $[0,b)$ identifies $\Shv([0,1)_{\gamma})$ with the full subcategory of $\Fun((0,1]\catop,\Sp)$ on the functors $f$ for which the map
+		\[
+			f(b)\longrightarrow\lim_{c<b}f(c)
+		\]
+		is an isomorphism for every $b\in(0,1]$. Thus $\Shv([0,1)_{\gamma})\simeq\Shv((0,1)_{\gamma})\simeq\Shv((0,1)_{-\gamma})$.
+	\end{lemma}
+	\prooffor{lem:Gamma_Sheaves}
+	\begin{proof}
+		A sieve on $[0,b)$ is a downward closed subset $S\subseteq[0,b]$, consisting of the $c$ with $[0,c)\in S$. It is a covering sieve if and only if $\sup S=b$. If $b\notin S$, this means that $S=[0,b)$, since $S$ is downward closed. Thus the covering sieves are the maximal sieves and, for $b>0$, the sieve $[0,b)$. For $b=0$, the empty sieve covers $[0,0)=\varnothing$. The sheaf condition for the empty sieve says that $f(0)\simeq0$. For $b>0$, it says that $f(b)\simeq\lim_{0\le c<b}f(c)$, and this limit may be computed over $0<c<b$ since that subposet is initial. Restricting to $(0,1]$ therefore gives the asserted equivalence. The second statement follows from the isomorphisms of frames noted above.
+	\end{proof}
+
+	% Source: Talk 10 and Huang's notes, Lemma 1.4, Proposition 1.9 and Remark 1.10. See Efimov, arXiv v4, Section 2.4 and Proposition 8.20. The adjoints and the density argument were expanded with generative AI (Claude and Codex).
+	This description also explains the notation $\mathrm{Stab}^{\cont}((0,1])$ for $\Shv([0,1)_{\gamma})$ in \cite[Sections~2.4 and~8.4]{Efimov_Large_Categories}. The continuous stabilization of a compactly assembled accessible category $D$ consists of the functors $D\catop\to\Sp$ preserving cofiltered limits. By \cite[Proposition~2.33]{Efimov_Large_Categories} this construction is left adjoint to the forgetful functor from dualizable categories to compactly assembled categories with strongly continuous functors. For $D=(0,1]$, a directed subset with supremum $b$ either contains $b$ or is cofinal below $b$, giving precisely the condition of \Cref{lem:Gamma_Sheaves}.
+
+	We can describe the same category using only countably many intervals. Put $P=\Q\cap(0,1)$. For $b>0$, the rational numbers strictly between $0$ and $b$ are cofinal in $(0,b)$, hence initial after passage to opposites. Thus every $f$ as in \Cref{lem:Gamma_Sheaves} is right Kan extended from $P\catop$. Conversely, suppose $X\colon P\catop\to\Sp$ satisfies
+	\[
+		X(\alpha)\iso\lim_{\beta<\alpha}X(\beta)\qquad(\alpha\in P),
+	\]
+	where $\beta$ ranges over $P$. Its right Kan extension has value $\lim_{\beta<b}X(\beta)$ at every $b\in(0,1]$. For rational $b$ this uses the displayed condition. By the same cofinality argument this extension satisfies \Cref{lem:Gamma_Sheaves}.
+
+	For $\alpha\in P$, the \emph{skyscraper} at $\alpha$ with value $c\in\Sp$ is the functor $P\catop\to\Sp$ with value $c$ at $\alpha$ and $0$ elsewhere. For a family $(c_\alpha)_{\alpha\in P}$ of spectra, let $Z((c_\alpha)_\alpha)$ be the sum of the skyscrapers at $\alpha$ with values $c_\alpha$. Its value at $\alpha$ is $c_\alpha$, and all its nonidentity transition maps are zero. This defines a functor
+	\[
+		Z\colon\prod_{P}\Sp\longrightarrow\Fun(P\catop,\Sp).
+	\]
+
+	\begin{lemma}
+		\label[lemma]{lem:Rational_Skyscrapers}
+		The functor $Z$ is fully faithful, and it has a left adjoint $Z^L$ and a right adjoint $Z^R$, given at $\alpha\in P$ by
+		\[
+			Z^L(X)_\alpha\simeq\cofib\Big(\colim_{\gamma>\alpha}X(\gamma)\to X(\alpha)\Big),\qquad Z^R(X)_\alpha\simeq\fib\Big(X(\alpha)\to\lim_{\beta<\alpha}X(\beta)\Big).
+		\]
+		Consequently, there is a short exact sequence of dualizable categories
+		\[
+			\ker(Z^L)\longrightarrow\Fun(P\catop,\Sp)\xrightarrow{\;Z^L\;}\prod_P\Sp,
+		\]
+		and $\ker(Z^L)\simeq\Shv([0,1)_{\gamma})$. In particular, $\Shv([0,1)_{\gamma})$ is dualizable.
+	\end{lemma}
+	\prooffor{lem:Rational_Skyscrapers}
+	\begin{proof}
+		It suffices to treat a single skyscraper functor $Z_\alpha\colon\Sp\to\Fun(P\catop,\Sp)$, since $Z$ is the sum of the functors $Z_\alpha\circ\mathrm{pr}_\alpha$, and also their product. Evaluation at $\alpha$ has the left adjoint $c\mapsto h_\alpha\otimes c$, where $h_\alpha$ is the representable functor, with value $\S$ on $\beta\le\alpha$ and $0$ elsewhere. It also has a right adjoint $c\mapsto R_\alpha(c)$, with value $c$ on $\beta\ge\alpha$ and $0$ elsewhere. Since $P$ is dense, we have
+		\[
+			\colim_{\beta<\alpha}h_\beta\simeq h_{<\alpha},\qquad\lim_{\gamma>\alpha}R_\gamma(c)\simeq R_{>\alpha}(c),
+		\]
+		where $h_{<\alpha}$ is $\S$ on $\beta<\alpha$ and $R_{>\alpha}(c)$ is $c$ on $\beta>\alpha$, both being $0$ elsewhere. Hence
+		\[
+			Z_\alpha(c)\simeq c\otimes\cofib(h_{<\alpha}\to h_\alpha)\simeq\fib\big(R_\alpha(c)\to R_{>\alpha}(c)\big).
+		\]
+		The first formula shows that $\Hom(Z_\alpha(c),X)\simeq\Hom\big(c,\fib(X(\alpha)\to\lim_{\beta<\alpha}X(\beta))\big)$, and the second that $\Hom(X,Z_\alpha(c))\simeq\Hom\big(\cofib(\colim_{\gamma>\alpha}X(\gamma)\to X(\alpha)),c\big)$. This proves the formulas for the adjoints. For a family $(c_\gamma)_\gamma$, the colimit $\colim_{\gamma>\alpha}Z((c_\gamma)_\gamma)(\gamma)$ vanishes, since all nonidentity transition maps vanish and $\{\gamma>\alpha\}$ has no smallest element. So $Z^LZ\simeq\id$, and $Z$ is fully faithful.
+
+		The functor $Z^L$ is a localization, since its right adjoint $Z$ is fully faithful, and it is strongly continuous, since $Z$ preserves colimits. The right adjoint of the inclusion of $\ker(Z^L)$ is $X\mapsto\fib(X\to ZZ^LX)$, which preserves colimits. Hence the displayed sequence is a strongly continuous localization sequence. Its middle term is compactly generated, so it is a short exact sequence of dualizable categories by \Cref{prop:Localization_Sequence_Dualizable}.
+
+		The kernel of $Z^R$ is $\Shv([0,1)_{\gamma})$, by the description preceding the lemma. Since $Z$ has a right adjoint, the inclusion of $\ker(Z^R)$, the right orthogonal of the image of $Z$, has the left adjoint $X\mapsto\cofib(ZZ^RX\to X)$. Its restriction to $\ker(Z^L)$, the left orthogonal of the image of $Z$, is an equivalence $\ker(Z^L)\simeq\ker(Z^R)$. Indeed, it is fully faithful since $\Hom(K,\cofib(ZZ^RX\to X))\simeq\Hom(K,X)$ for $K\in\ker(Z^L)$, and an object $X\in\ker(Z^R)$ is the image of $\fib(X\to ZZ^LX)\in\ker(Z^L)$.
+	\end{proof}
+
+	\subsection*{A K-equivalence on compact objects}
+
+	% Source: Huang's notes, Theorem 1.13, and Efimov, Proposition 8.31.
+	Let $G$ be a localizing invariant of dualizable categories. By \Cref{lem:Rational_Skyscrapers}, $G(\Shv([0,1)_{\gamma}))\simeq0$ if and only if $G(Z^L)$ is an isomorphism. Since $Z$ preserves colimits, its left adjoint $Z^L$ preserves compact objects. Thus $Z^L\simeq\Ind(q)$, where
+	\[
+		q\colon\Fun(P\catop,\Sp)^{\omega}\longrightarrow\Big(\prod_P\Sp\Big)^{\omega}\simeq\bigoplus_P\Sp^{\omega}
+	\]
+	is the restriction of $Z^L$ to compact objects. Here the compact objects of $\prod_P\Sp$ are the families of finite spectra with finite support.
+
+	The functor $q$ has a section. Indeed, $Z^L\circ(h_\alpha\otimes-)$ is left adjoint to $\ev_\alpha\circ Z=\mathrm{pr}_\alpha$, so it places a spectrum in the $\alpha$-summand. We can therefore send a finite spectrum $c$ in this summand to $h_\alpha\otimes c$. We will show that this section becomes inverse to $q$ after applying any localizing invariant of small stable categories, in particular $G\circ\Ind$.
+
+	\begin{definition}[{\cite[Definition~8.4]{Efimov_Large_Categories}}]
+		\label[definition]{def:K_Equivalence}
+		An exact functor $q\colon A\to B$ in $\Cat_{\perf}$ is a \emph{$K$-equivalence} if there is an exact functor $g\colon B\to A$ such that $[q\circ g]=[\id_B]$ in $K_0(\Fun^{\ex}(B,B))$ and $[g\circ q]=[\id_A]$ in $K_0(\Fun^{\ex}(A,A))$.
+	\end{definition}
+
+	% Source: Roxanne Huang's notes, Lemma 1.12 (cf. Hebestreit--Lachmann--Steimle, Proposition 2.4); proof adapted with generative AI (Claude).
+	\begin{lemma}
+		\label[lemma]{lem:K_Equivalence_Inverted}
+		Every localizing invariant $F\colon\Cat_{\perf}\to\Ee$ sends $K$-equivalences to isomorphisms.
+	\end{lemma}
+	\prooffor{lem:K_Equivalence_Inverted}
+	\begin{proof}
+		For $A,B\in\Cat_{\perf}$, we show that $\Phi\mapsto F(\Phi)$ induces a homomorphism $K_0(\Fun^{\ex}(A,B))\to\pi_0\Hom_{\Ee}(F(A),F(B))$. Since this is compatible with composition of functors, the lemma follows.
+
+		Let $\Phi_1\to\Phi_2\to\Phi_3$ be a cofiber sequence of exact functors $A\to B$. It defines an exact functor $S\colon A\to\Fun([1],B)$, $a\mapsto(\Phi_1(a)\to\Phi_2(a))$. Let $s,t,c\colon\Fun([1],B)\to B$ be the source, the target and the cofiber, so that $sS=\Phi_1$, $tS=\Phi_2$ and $cS=\Phi_3$. Put $e_1(x)=(x\xrightarrow{\id}x)$ and $e_2(x)=(0\to x)$. Since $\hom(e_1(x),e_2(y))\simeq 0$ and every arrow $u$ sits in a cofiber sequence $e_1(su)\to u\to e_2(cu)$, we have $\Fun([1],B)=\lra{e_2(B),e_1(B)}$.
+
+		By \Cref{ex:Localizing_Additive}, the map $(F(e_1),F(e_2))\colon F(B)\oplus F(B)\to F(\Fun([1],B))$ is an isomorphism. Now $te_1\simeq te_2\simeq\id_B$, while $se_1\simeq\id_B$, $se_2\simeq0$, $ce_1\simeq0$ and $ce_2\simeq\id_B$. Since $F$ is additive, $F(0)=0$, and hence $F(t)$ and $F(s)+F(c)$ agree after precomposition with the isomorphism $(F(e_1),F(e_2))$. Thus $F(t)=F(s)+F(c)$, and precomposing with $F(S)$ gives $F(\Phi_2)=F(\Phi_1)+F(\Phi_3)$.
+	\end{proof}
+
+	% Source: Talk 10, Huang's notes, Theorem 1.13, and Efimov, arXiv v4, Proposition 8.29, Corollary 8.30 and Proposition 8.31. The pointwise finite argument on diagrams was adapted with generative AI (Codex) from the swindle in Proposition 8.29.
+	\begin{lemma}
+		\label[lemma]{lem:Rational_Graded_K_Equivalence}
+		The functor $q\colon\Fun(P\catop,\Sp)^{\omega}\to\bigoplus_P\Sp^{\omega}$ is a $K$-equivalence.
+	\end{lemma}
+	\prooffor{lem:Rational_Graded_K_Equivalence}
+	\begin{proof}
+		Write $A:=\Fun(P\catop,\Sp)^{\omega}$ and $B:=\bigoplus_P\Sp^{\omega}$, and let $g\colon B\to A$ be the exact functor sending $c$ in the summand indexed by $\alpha$ to $h_\alpha\otimes c$. Then $q\circ g\simeq\id_B$ by the computation preceding \Cref{def:K_Equivalence}. It remains to show that $[g\circ q]=[\id_A]$ in $K_0(\Fun^{\ex}(A,A))$.
+
+		Restriction along $Y\colon P\to A$, $\alpha\mapsto h_\alpha$, gives an equivalence
+		\[
+			\Fun^{\ex}(A,A)\simeq\Fun(P,A).
+		\]
+		Indeed, $\Ind(A)=\Fun(P\catop,\Sp)$ is the free presentable stable category on $P$. A colimit-preserving endofunctor preserves compact objects if and only if it sends each $h_\alpha$ to a compact object, since the $h_\alpha$ generate $A$ under finite colimits, desuspensions and retracts. Now apply \Cref{thm:Ind_Kappa_Universal_Property}(3).
+
+		Under this equivalence $\id_A$ corresponds to $Y$ and $gq$ to $gqY$. These two diagrams agree on objects, whereas $gqY$ sends every strict inequality to zero, since the images under $q$ lie in different summands. We show that the class of any $W\colon P\to A$ in $K_0(\Fun(P,A))$ depends only on its values on objects. On a finite chain this follows from additivity. One can then apply \cite[Corollary~8.30]{Efimov_Large_Categories} to the tower of restrictions to finite subposets, since each restriction has a fully faithful right adjoint given by right Kan extension. We give the argument directly.
+
+		Enumerate $P=\{\alpha_0,\alpha_1,\ldots\}$ and put $P_{-1}=\varnothing$ and $P_n=\{\alpha_0,\ldots,\alpha_n\}$. Let $T_nW$ be the left Kan extension of $W|_{P_n}$ to $P$, and set $T_{-1}W=0$. Thus $T_nW(\alpha)$ is the value of $W$ at the largest element of $P_n$ below or equal to $\alpha$, or zero if there is none. Write
+		\[
+			D_nW=\cofib(T_{n-1}W\to T_nW),\qquad R_nW=\cofib(T_{n-1}W\to W).
+		\]
+		There are cofiber sequences $D_nW\to R_nW\to R_{n+1}W$. At $\alpha_m$ all three terms vanish for $n>m$. Hence we may take their direct sum over $n\ge0$, even though $A$ need only admit finite sums. Putting $R=\bigoplus_{n\ge1}R_nW$ and using $R_0W=W$, we obtain a single cofiber sequence
+		\[
+			\bigoplus_{n\ge0}D_nW\longrightarrow W\oplus R\longrightarrow R.
+		\]
+		Canceling $[R]$ gives
+		\[
+			[W]=\Big[\bigoplus_{n\ge0}D_nW\Big]\qquad\text{in } K_0(\Fun(P,A)).
+		\]
+
+		To compute the right hand side, let $E_n\colon A\to\Fun(P,A)$ take an object to the left Kan extension from $P_n$ of the diagram supported at $\alpha_n$ with that value. By transitivity of left Kan extension, $D_nW$ is left Kan extended from $P_n$. On $P_{n-1}$ it vanishes, and at $\alpha_n$ its value is $\cofib(W(\alpha_n^-)\to W(\alpha_n))$, where $\alpha_n^-$ is the largest element of $P_{n-1}$ strictly below $\alpha_n$. We interpret $W(\alpha_n^-)$ as zero when there is no such element. Thus there is a cofiber sequence
+		\[
+			\bigoplus_{n\ge0}E_nW(\alpha_n^-)\longrightarrow
+			\bigoplus_{n\ge0}E_nW(\alpha_n)\longrightarrow
+			\bigoplus_{n\ge0}D_nW.
+		\]
+		Again the sums are pointwise finite, since $E_n$ vanishes on $P_{n-1}$. For $W=Y$ and $W=gqY$ the first terms are isomorphic, and so are the second terms. Hence $[Y]=[gqY]$, as desired.
+	\end{proof}
+
+	% Source: Huang's notes, proof of Theorem 1.13. The counterexample was added with generative AI (Codex).
+	\begin{remark}
+		\label[remark]{rem:Skyscraper_Section}
+		Since $Z^LZ\simeq\id$, one might try to use $Z$ as a section of $q$ and prove $[ZZ^L]=[\id_A]$ by a swindle. But $ZZ^L$ sends the compact object $h_\alpha$ to the noncompact skyscraper $Z_\alpha(\S)$. Indeed, the functor $\hom(Z_\alpha(\S),-)\simeq Z^R(-)_\alpha$ vanishes on each $h_\beta$ with $\beta<\alpha$, whereas on their filtered colimit $h_{<\alpha}$ it takes the value $\fib(0\to\S)\simeq\Omega\S$. Thus $Z$ is not strongly continuous and $ZZ^L$ has no class in $K_0(\Fun^{\ex}(A,A))$.
+	\end{remark}
+
+	\subsection*{A semiorthogonal decomposition on the half-open interval}
+
+	% Source: Talk 10, Huang's notes, Lemma 1.5 and Proposition 1.8. Compare Efimov, arXiv v4, Proposition 8.21 and the proof of Proposition 8.18. The proof using chain covers was expanded with generative AI (Claude and Codex).
+	The two coarser topologies give rise to two full subcategories of $\Shv([0,1))$. We first describe the pullback functors. For the real line this is related to the description of sheaves with prescribed singular support due to Kashiwara and Schapira, cf.\ \cite[Proposition~8.21]{Efimov_Large_Categories}.
+
+	\begin{proposition}
+		\label[proposition]{prop:Gamma_Pullback}
+		The functor $\varphi^*\colon\Shv([0,1)_{\gamma})\to\Shv([0,1))$ is fully faithful. Its essential image consists of the sheaves $F$ for which all restriction maps $F([0,b))\to F((a,b))$, $0\le a<b\le1$, are isomorphisms. Similarly, $\psi^*\colon\Shv((0,1)_{-\gamma})\to\Shv((0,1))$ is fully faithful, with essential image the sheaves $F$ for which all restriction maps $F((a,1))\to F((a,b))$ are isomorphisms.
+	\end{proposition}
+	\prooffor{prop:Gamma_Pullback}
+	\begin{proof}
+		We treat $\varphi$. The case of $\psi$ is the same after the reflection $x\mapsto1-x$, with $[0,1)$ replaced by $(0,1)$. The right adjoint $\varphi_*$ is restriction to the open subsets $[0,b)$. Let $G\in\Shv([0,1)_{\gamma})$. Then $\varphi^*G$ is the sheafification of the presheaf pullback $\tilde G(U):=\colim_{[0,c)\supseteq U}G([0,c))$. For a nonempty open interval $U$ with supremum $b$, the colimit has the final term $c=b$, so $\tilde G([0,b))\simeq\tilde G((a,b))\simeq G([0,b))$.
+
+		Recall that sheafification of presheaves of animae is computed by transfinitely iterating the construction
+		\[
+			Q^\dagger(U)=\colim_S\lim_{V\in S\catop}Q(V),
+		\]
+		where $S$ runs through the covering sieves of $U$ ordered by reverse inclusion \cite[Remark~6.2.2.12 and proof of Proposition~6.2.2.7]{lurie2009HTT}. The same formula works for spectra. Indeed, the functors $\Omega^\infty\Sigma^n$ for $n\ge0$ preserve limits and filtered colimits, so the iteration computes sheafification levelwise on spectrum objects. Since sheafification of animae is left exact, it preserves the loop isomorphisms defining a spectrum object.
+
+		Suppose a presheaf $Q$ satisfies the following conditions for all $0\le a<b\le1$.
+		\begin{enumerate}
+			\item[(a)] The restriction $Q([0,b))\to Q((a,b))$ is an isomorphism.
+			\item[(b)] The map $Q([0,b))\to\lim_{0<c<b}Q([0,c))$ is an isomorphism.
+		\end{enumerate}
+		We claim that $Q\to Q^\dagger$ is an isomorphism on every nonempty open interval, including those containing $0$.
+
+		Let $U=(a,b)$ or $[0,b)$. Every covering sieve of $U$ admits a refinement by a \emph{chain cover} $(U_i)_i$ of open intervals, indexed from left to right by $\Z$ or $\N$, respectively. Consecutive intervals overlap, nonconsecutive intervals are disjoint, and the right ends $y_i$ increase strictly to $b$. Indeed, subdivide $U$ into a locally finite chain of compact intervals meeting at their ends. By the Lebesgue number lemma we can subdivide each of these into finitely many closed intervals subordinate to the cover. Enlarge each resulting interval slightly inside a member of the cover, by less than a third of the length of each adjacent interval. This gives the desired chain. The sieves so obtained are cofinal, since we can apply the same construction to any finite intersection of covering sieves.
+
+		For the sieve $S$ generated by such a chain we may compute the limit over the zigzag
+		\[
+			\cdots\longleftarrow Q(U_i)
+			\longrightarrow Q(U_i\cap U_{i+1})\longleftarrow Q(U_{i+1})\longrightarrow\cdots .
+		\]
+		Indeed, the subposet of the $U_i$ and their consecutive intersections is initial in $S\catop$. For each nonempty $V\in S$ the members containing $V$ have a smallest member under inclusion. For $V=\varnothing$ we get the entire zigzag, which is contractible. By (a) the map from $Q(U_i)$ to $Q(U_i\cap U_{i+1})$ identifies with the identity of $Q([0,y_i))$, and the map from $Q(U_{i+1})$ with restriction from $[0,y_{i+1})$. Thus the map from $Q(U)$ to the limit identifies with
+		\[
+			Q([0,b))\longrightarrow\lim_i Q([0,y_i)),
+		\]
+		which is an isomorphism by (b). Taking the filtered colimit proves the claim.
+
+		Now $\tilde G$ satisfies (a) and (b). At every successor stage the claim leaves all interval values and restriction maps unchanged. At a limit ordinal the diagram on each interval is therefore constant, so (a) and (b) still hold. It follows that the unit $G\to\varphi_*\varphi^*G$ is an isomorphism and $\varphi^*G$ satisfies (a).
+
+		It remains to identify the essential image. We have already shown that it consists of sheaves satisfying the condition. Conversely, let $F$ satisfy the condition, and consider the counit $\varphi^*\varphi_*F\to F$. On the intervals $[0,b)$ it is an isomorphism by the triangle identity, since the unit is an isomorphism. On the intervals $(a,b)$ it is an isomorphism as well, since both sides restrict isomorphically from $[0,b)$. Every open subset of $[0,1)$ is the disjoint union of its connected components, which are intervals of these two forms, and a sheaf sends disjoint unions to products. Hence the counit is an isomorphism.
+	\end{proof}
+
+	% Source: Talk 10, Huang's notes, Proposition 1.8, and Efimov, proof of Proposition 8.18. The distinction between the two orthogonals was made explicit with generative AI (Codex).
+	\begin{proposition}
+		\label[proposition]{prop:Half_Line_SOD}
+		Write $D=\Shv_{\gamma}([0,1))$ and $B=\Shv_{-\gamma}([0,1))$ for the essential images of $\varphi^*$ and $j_!\psi^*$ in $E=\Shv([0,1))$, respectively. Then $B=D^\perp$ consists of the sheaves $F$ with $F([0,b))\simeq0$ for all $b$. The left orthogonal ${}^\perp D$ is equivalent to $B$, and there is a semiorthogonal decomposition
+		\[
+			E=\lra{D,{}^\perp D}.
+		\]
+		In particular, $\Shv([0,1))$ is dualizable.
+	\end{proposition}
+	\prooffor{prop:Half_Line_SOD}
+	\begin{proof}
+		The essential image of $j_!$ consists of sheaves with stalk $F_0=\colim_{b\to0}F([0,b))\simeq0$ at $0$. By \Cref{prop:Gamma_Pullback}, a sheaf $F$ therefore lies in $B$ if and only if $F_0\simeq0$ and the maps $F((a,1))\to F((a,b))$ are isomorphisms for $0\le a<b\le1$. For $0\le a<b\le 1$, the sheaf condition for the cover $[0,1)=[0,b)\cup(a,1)$ gives a pullback square
+		\[
+			\begin{tikzcd}
+				F([0,1)) \rar\dar & F((a,1))\dar\\
+				F([0,b)) \rar & F((a,b)).
+			\end{tikzcd}
+		\]
+		If the right vertical map is an isomorphism for all such $a$ and $b$, then so is the left one, so $F([0,b))\simeq F([0,1))$ for all $b>0$. The colimit computing $F_0$ is then constant, and $F_0\simeq0$ implies $F([0,b))\simeq0$ for all $b$. Conversely, if $F([0,b))\simeq0$ for all $b$, then $F_0\simeq0$, and the square shows that $F((a,1))\to F((a,b))$ is an isomorphism.
+
+		Consequently $B=\ker(\varphi_*)=D^\perp$. The counit for the inclusion $i\colon D\hookrightarrow E$ gives a cofiber sequence
+		\[
+			ii^RF\longrightarrow F\longrightarrow L_BF
+		\]
+		with $L_BF\in B$. By orthogonality $L_B$ is left adjoint to the inclusion of $B$. Both $D$ and $B$ are closed under colimits, being images of fully faithful left adjoints. Hence $\lra{B,D}$ is a recollement in the sense of \Cref{def:Recollement}, and $i$ is strongly continuous by \Cref{lem:Recollement_Strong_Continuity}.
+
+		To obtain a semiorthogonal decomposition we use the other orthogonal of $D$. By \Cref{prop:Gamma_Pullback} membership in $D$ is expressed by certain restriction maps being isomorphisms. Since limits of sheaves are computed pointwise, $D$ is closed under limits. By the adjoint functor theorem $i$ also admits a left adjoint $i^L$. Put $A={}^\perp D=\ker(i^L)$. The unit gives a cofiber sequence
+		\[
+			R_AF\longrightarrow F\longrightarrow ii^LF
+		\]
+		with $R_AF\in A$. By orthogonality $R_A$ is right adjoint to the inclusion of $A$, and it preserves colimits since $ii^L$ does. Thus the inclusion of $A$ is strongly continuous.
+
+		As in \Cref{lem:Rational_Skyscrapers}, the restrictions $L_B\colon A\to B$ and $R_A\colon B\to A$ are inverse equivalences. Indeed, applying $R_A$ to the first sequence and $L_B$ to the second gives $R_A\simeq R_AL_B$ and $L_BR_A\simeq L_B$, since both functors vanish on $D$. In particular $A$ is presentable. The second sequence now exhibits $E=\lra{D,A}$ as a semiorthogonal decomposition. Both pieces are equivalent to $\Shv([0,1)_{\gamma})$ by \Cref{lem:Gamma_Sheaves}, hence dualizable by \Cref{lem:Rational_Skyscrapers}. The result follows from \Cref{prop:SOD_Dualizable}.
+	\end{proof}
+
+	% Source: example added with generative AI (Codex), by analogy with Example ex:Recollement_Sheaves.
+	Why did we pass from $D^\perp$ to ${}^\perp D$? The inclusion $j_!\psi^*$ of the first of these has right adjoint $\psi_*j^*$, which fails to preserve coproducts. Indeed, let $F_n$ be the skyscraper sheaf with value $\S$ at $1-1/n$ for $n\ge2$. These points form a closed discrete subset of $[0,1)$, so $\bigoplus_n F_n$ is also their product, as can be checked on a cover by opens meeting at most one of the points. Every neighborhood of $1/4$ in $(0,1)_{-\gamma}$ contains all these points. Thus on the stalk at $1/4$ the map
+	\[
+		\bigoplus_n\psi_*j^*F_n\longrightarrow\psi_*j^*\Big(\bigoplus_n F_n\Big)
+	\]
+	identifies with $\bigoplus_n\S\to\prod_n\S$.
+
+	\prooffor{thm:Half_Line_Vanishing}
+	\begin{proof}[Proof of \Cref{thm:Half_Line_Vanishing}]
+		The functor $G_C:=G(-\otimes C)$ is again a localizing invariant of dualizable categories, since tensoring with the dualizable category $C$ preserves dualizable categories and strongly continuous localization sequences, as in the proof of \Cref{cor:Real_Line_Desuspension}. We may therefore assume that $C=\Sp$, replacing $G$ by $G_C$. By \Cref{prop:Half_Line_SOD}, $\Shv([0,1))$ is dualizable, and by \Cref{prop:Two_Term_SOD}(3) and \Cref{lem:Gamma_Sheaves}, $G(\Shv([0,1)))$ is isomorphic to the direct sum of two copies of $G(\Shv([0,1)_{\gamma}))$. By \Cref{lem:Rational_Skyscrapers}, we have a fiber sequence
+		\[
+			G(\Shv([0,1)_{\gamma}))\longrightarrow G(\Ind(A))\xrightarrow{\;G(\Ind(q))\;}G(\Ind(B)),
+		\]
+		with $A$, $B$ and $q$ as in \Cref{lem:Rational_Graded_K_Equivalence}. The functor $G\circ\Ind$ is a localizing invariant of small stable categories, so $G(\Ind(q))$ is an isomorphism by \Cref{lem:K_Equivalence_Inverted,lem:Rational_Graded_K_Equivalence}. Hence $G(\Shv([0,1)_{\gamma}))\simeq0$, and so $G(\Shv([0,1)))\simeq0$.
+	\end{proof}
+
+	% Source: Efimov, Section 8.4, for finitary invariants.
+	\begin{remark}
+		\label[remark]{rem:Half_Line_Finitary}
+		For localizing invariants preserving filtered colimits, there is a simpler proof that $q$ is inverted. With the notation of \Cref{lem:Rational_Graded_K_Equivalence}, the category $\Fun(P\catop,\Sp)^{\omega}$ is the filtered colimit of the categories $\Fun(P_n\catop,\Sp)^{\omega}$, along left Kan extension, and $q$ is the colimit of the corresponding functors $\Fun(P_n\catop,\Sp)^{\omega}\to\bigoplus_{P_n}\Sp^{\omega}$. Indeed, left Kan extension carries representables to representables, and at each finite stage the corresponding functor sends the representable at $\alpha$ to the sphere in the $\alpha$-summand. Ordered by $P_n$, the representables give a finite semiorthogonal decomposition into copies of $\Sp^\omega$. The assertion thus follows from \Cref{ex:Localizing_Additive}. This argument does not apply to $\prod_IK$ for an infinite set $I$.
+	\end{remark}
+
+	\section{K-theory of infinite products}
+	\label[section]{sec:Infinite_Products_K_Theory}
+
+	% Source: Talk 10 (Roxanne Huang, 15.12.2026) and Roxanne Huang's notes, Section 2; Efimov, arXiv v4, Section 8.5. The reduction to small categories through Calkin categories was drafted with generative AI (Claude).
+	We now show, following Efimov, that K-theory commutes with infinite products, both for small stable categories and for dualizable categories. The idea is to reduce to $K_0$, where the statement is elementary, by using the Calkin construction to shift degrees down and sheaves on the real line to shift degrees up.
+
+	% Source: Huang's notes, Lemma 2.1, Efimov, Proposition 8.26 and Corollary 8.27, and Kasprowski--Winges, Lemmas 2.12 and 5.1. The reduction to idempotent complete categories was added with generative AI (Codex).
+	Recall that for a small stable category $A$ we take $K(A)=K(A^{\idem})$. Idempotent completion commutes with products \cite[Lemma~5.3]{Kasprowski_Winges_Products}. Indeed, $\prod_i A_i^{\idem}$ is idempotent complete, and each of its objects is a retract of an object of $\prod_i A_i$ by taking the retractions componentwise.
+
+	\begin{lemma}[{\cite[Lemma~5.1]{Kasprowski_Winges_Products}}]
+		\label[lemma]{lem:K_0_Products}
+		For every family $(A_i)_{i\in I}$ of small stable categories, the map $K_0(\prod_iA_i)\to\prod_iK_0(A_i)$ is an isomorphism.
+	\end{lemma}
+	\prooffor{lem:K_0_Products}
+	\begin{proof}
+		By the preceding observation we may assume that each $A_i$ is idempotent complete. For a small idempotent complete stable category $A$, write $x\approx y$ if there exist $u,v,w\in A$ and cofiber sequences
+		\[
+			u\longrightarrow x\oplus v\longrightarrow w,\qquad
+			u\longrightarrow y\oplus v\longrightarrow w.
+		\]
+		Heller's criterion \cite[Lemma~2.12]{Kasprowski_Winges_Products} says that $[x]=[y]$ in $K_0(A)$ if and only if $x\approx y$. The point is that two cofiber sequences suffice, independently of $A$, $x$ and $y$. Thus witnesses in all the $A_i$ assemble into a witness in the product, proving injectivity. Surjectivity follows since every element is the class of an object, using $-[x]=[\Sigma x]$.
+
+		We prove the criterion. Clearly $x\approx y$ implies $[x]=[y]$. The relation $\approx$ is reflexive and symmetric. For transitivity, suppose $x\approx y$ is witnessed by $(u,v,w)$ and $y\approx z$ by $(u',v',w')$. The sums of the cofiber sequences $u\to x\oplus v\to w$ and $u'\to y\oplus v'\to w'$, and of $u\to y\oplus v\to w$ and $u'\to z\oplus v'\to w'$, witness $x\approx z$, with $v\oplus y\oplus v'$ in place of $v$. It is compatible with direct sums, since one may add the split sequence $0\to t\xrightarrow{\id}t$ to both witnesses.
+
+		For every cofiber sequence $x\to y\to z$, the cofiber sequences $x\to y\to z$ and $x\to x\oplus z\to z$ show that $y\approx x\oplus z$. Hence the set of equivalence classes of objects is a commutative monoid under $\oplus$, in which $x\oplus\Sigma x\approx0$. It is therefore a group, and it satisfies the relations defining $K_0(A)$. So $[x]=[y]$ implies $x\approx y$.
+	\end{proof}
+
+	% Source: Efimov, Theorem 8.28; Roxanne Huang's notes, Proposition 2.2.
+	\begin{theorem}
+		\label[theorem]{thm:Localizing_Pi_0_Detection}
+		Let $\phi\colon F\to F'$ be a natural transformation of localizing invariants $\Cat_{\perf}\to\Sp$ such that $\pi_0\phi_A$ is an isomorphism for every small idempotent complete stable category $A$. Then $\phi_A$ is an isomorphism for every $A$, and $\phi^{\cont}_C\colon F^{\cont}(C)\to F'^{\cont}(C)$ is an isomorphism for every dualizable category $C$.
+	\end{theorem}
+	\prooffor{thm:Localizing_Pi_0_Detection}
+	\begin{proof}
+		Since $F\simeq F^{\cont}\circ\Ind$, it suffices to prove the statement about dualizable categories. We show that $\pi_n\phi^{\cont}_C$ is an isomorphism for all $n\in\Z$, by two shifting arguments, both natural in the localizing invariant.
+
+		First, by the formula preceding \Cref{prop:Continuous_Extension_Localizing}, we have $F^{\cont}(C)\simeq\Omega F(\Calk^{\cont}_{\omega_1}(C))$. Hence $\pi_n F^{\cont}(C)\cong\pi_{n+1}F(\Calk^{\cont}_{\omega_1}(C))$, compatibly with $\phi$. For $n=-1$ this shows that $\pi_{-1}\phi^{\cont}_C$ is an isomorphism for every dualizable $C$. Since $F(A)\simeq F^{\cont}(\Ind(A))$, induction on $-n$ shows that $\pi_n\phi^{\cont}_C$ is an isomorphism for all $n\le-1$.
+
+		Second, let $S(C):=\Shv((0,1);C)$. By \Cref{cor:Real_Line_Desuspension}, applied to the localizing invariants $F^{\cont}$ and $F'^{\cont}$, we have $F^{\cont}(S(C))\simeq\Omega F^{\cont}(C)$, naturally in $F$. Hence $\pi_n F^{\cont}(C)\cong\pi_{n-1}F^{\cont}(S(C))$, and induction on $n$ shows that $\pi_n\phi^{\cont}_C\cong\pi_{-1}\phi^{\cont}_{S^{n+1}(C)}$ is an isomorphism for all $n\ge0$.
+	\end{proof}
+
+	\begin{corollary}
+		\label[corollary]{cor:K_Theory_Products}
+		Nonconnective K-theory commutes with products.
+		\begin{enumerate}
+			\item For every family $(A_i)_{i\in I}$ of small stable categories, the map $K(\prod_iA_i)\to\prod_iK(A_i)$ is an isomorphism.
+			\item For every family $(C_i)_{i\in I}$ of dualizable categories, the map $K^{\cont}(\prod^{\dual}_iC_i)\to\prod_iK^{\cont}(C_i)$ is an isomorphism.
+		\end{enumerate}
+	\end{corollary}
+	\prooffor{cor:K_Theory_Products}
+	\begin{proof}
+		Fix a set $I$, and consider the localizing invariants $F(A):=K(\prod_IA)$ and $F'(A):=\prod_IK(A)$, with the comparison map $\phi\colon F\to F'$. The functor $F$ is localizing since products preserve short exact sequences in $\Cat_{\perf}$ (\Cref{prop:Products_Small_Projections}), and $F'$ is localizing since products preserve fiber sequences. By \Cref{lem:K_0_Products}, $\pi_0\phi$ is an isomorphism. By \Cref{thm:Localizing_Pi_0_Detection}, $\phi$ and $\phi^{\cont}$ are isomorphisms.
+
+		The functor $C\mapsto K^{\cont}(\prod^{\dual}_IC)$ is a localizing invariant of dualizable categories by \Cref{prop:Exact_Products_AB6_Dualizable}, and its restriction along $\Ind$ is $F$, since $\prod^{\dual}_I\Ind(A)\simeq\Ind(\prod_IA)$ by \Cref{cor:Products_Dualizable_Calkin}. By the proof of \Cref{thm:Continuous_Extension_Equivalence}, it is therefore equivalent to $F^{\cont}$. Similarly, $\prod_IK^{\cont}$ is equivalent to $F'^{\cont}$. Under these identifications the map induced by the projections agrees with $\phi^{\cont}$ by naturality in the invariant, since it restricts to $\phi$ on compactly generated categories. This proves both statements for constant families.
+
+		For a general family of small stable categories we may again pass to idempotent completions. Let $D$ denote the corresponding product, $\prod_iA_i$ or $\prod^{\dual}_iC_i$. Each factor is a retract of $D$, via the projection and the inclusion that is zero in the other factors. Thus the family is a retract of the constant family with value $D$ in the category of $I$-indexed families. By naturality its comparison map is a retract of the comparison map for the constant family with value $D$, and so it is an isomorphism.
+	\end{proof}
+
+	% Source: Efimov, Section 8.5 and Appendix B.
+	\begin{remark}
+		\label[remark]{rem:K_Theory_Products_History}
+		For small stable categories, \Cref{cor:K_Theory_Products}(1) is a theorem of Kasprowski and Winges \cite{Kasprowski_Winges_Products}. Efimov proves statement~(2) and a version of \Cref{thm:Localizing_Pi_0_Detection} for accessible localizing invariants with values in an accessible stable category with a nondegenerate t-structure \cite[Theorem~8.28]{Efimov_Large_Categories}.
+
+		% Source: example added with generative AI (Codex).
+		For infinite $I$, $\prod_IK$ is a localizing invariant that does not preserve filtered colimits, so the argument uses \Cref{thm:Half_Line_Vanishing} beyond the finitary case. For instance, take the filtered colimit of the finite subsums of $\bigoplus_I\Sp^\omega$. On $\pi_0$ the map for $\prod_I K$ is
+		\[
+			\colim_{J\subseteq I\text{ finite}}\prod_I\Z^J\longrightarrow\prod_I\bigoplus_I\Z.
+		\]
+		The family of standard basis vectors has no common finite support, so it is not in the image.
 	\end{remark}

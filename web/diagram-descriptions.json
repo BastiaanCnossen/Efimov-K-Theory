@@ -34,5 +34,7 @@
   "94a12cda67f1adb06e03": "A pushout square with H from B to C, a fully faithful inclusion i from B to A, and maps j and k to A amalgamated with C over B; the square is also a pullback and j is fully faithful.",
   "5adc837e980ed681dd05": "Conjugate natural transformations correspond under the adjunction isomorphisms: precomposition by phi on Hom in B agrees with postcomposition by its conjugate on Hom in A.",
   "01cf68abe9620c66fcdd": "A two-dimensional face of the Cech conerve cube: adjoining a copy of y under x to z in each direction gives a pushout square which is also a pullback.",
-  "d2a96678e97ceafb51a5": "The square of morphism categories defining a cocartesian 1-cell f: precomposition by f in X and by pi(f) in A, with vertical functors induced by pi, is a pullback."
+  "d2a96678e97ceafb51a5": "The square of morphism categories defining a cocartesian 1-cell f: precomposition by f in X and by pi(f) in A, with vertical functors induced by pi, is a pullback.",
+  "0d27c0e16571d2eab13e": "Recollement of sheaves on the half-open interval: sheaves on the open interval (0,1) on the left, sheaves on [0,1) in the middle and spectra, as sheaves on the point 0, on the right. The functors j-lower-shriek and j-lower-star go from left to middle above and below, j-upper-star goes back; i-upper-star and i-upper-shriek go from middle to right above and below, and i-lower-star goes back.",
+  "a1951fc9f894a7652b63": "Mayer–Vietoris pullback square: F([0,1)) maps to F((a,1)) and to F([0,b)), both of which map to F((a,b))."
 }
